@@ -1,0 +1,54 @@
+# --- Python / environment (patterns apply at any depth) ---
+.venv/
+**/.venv/
+venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# --- Local environment / secrets (templates in configs/*.example.* stay tracked) ---
+.env
+.env.*
+**/.env
+**/.env.*
+!**/*.example.env
+*.local.env
+
+# --- Raw organizer inputs: kept local, never committed ---
+# The whole supplied-data folder is excluded (the GitHub repo is public and the
+# competition forbids sharing labels/data between teams).
+raw/
+**/raw/
+*.npy
+**/*.npy
+*.npz
+
+# --- Generated feature caches and model binaries ---
+cache/
+**/cache/
+features/
+**/features/
+*.parquet
+*.feather
+*.pkl
+*.pickle
+*.joblib
+*.pt
+*.pth
+*.onnx
+*.h5
+*.ckpt
+*.cbm
+*.lgb
+*.xgb
+models/
+**/models/
+
+# --- Editor / OS noise ---
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

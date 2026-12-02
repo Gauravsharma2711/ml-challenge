@@ -1,0 +1,1202 @@
+{
+  "started_at": "2026-12-02T19:19:04+05:30",
+  "finished_at": "2026-12-02T19:19:06+05:30",
+  "data_dir_source": "env",
+  "data_dir_name": "factory_doctor_round1",
+  "required_errors": 0,
+  "result": "PASS",
+  "model_metrics": {
+    "accuracy": "NOT RUN",
+    "macro_f1": "NOT RUN"
+  },
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  },
+  "summary_lines": [
+    "PASS PROBLEM_STATEMENT.md: complete text read (8370 bytes, 8336 chars)",
+    "PASS starter_notebook.ipynb: 11 cells; 5 code cells parsed; execution skipped",
+    "PASS bearings.csv: (6, 5)",
+    "PASS train_machines.csv: (20000, 10)",
+    "PASS test_machines.csv: (10000, 9)",
+    "PASS sample_submission.csv: (10000, 2); test ID order matches",
+    "PASS train_vibration.npy: (20000, 2048), float16; all values scanned",
+    "PASS test_vibration.npy: (10000, 2048), float16; all values scanned"
+  ],
+  "checks": [
+    {
+      "check": "PROBLEM_STATEMENT.md: bytes read",
+      "status": "PASS",
+      "required": true,
+      "expected": 8370,
+      "observed": 8370,
+      "detail": ""
+    },
+    {
+      "check": "PROBLEM_STATEMENT.md: strict UTF-8 decode",
+      "status": "PASS",
+      "required": true,
+      "expected": "valid UTF-8",
+      "observed": "8336 characters",
+      "detail": ""
+    },
+    {
+      "check": "PROBLEM_STATEMENT.md: lines",
+      "status": "INFO",
+      "required": false,
+      "expected": null,
+      "observed": 148,
+      "detail": ""
+    },
+    {
+      "check": "starter_notebook.ipynb: bytes",
+      "status": "PASS",
+      "required": true,
+      "expected": 6801,
+      "observed": 6801,
+      "detail": ""
+    },
+    {
+      "check": "starter_notebook.ipynb: nbformat",
+      "status": "PASS",
+      "required": true,
+      "expected": "4.5",
+      "observed": "4.5",
+      "detail": ""
+    },
+    {
+      "check": "starter_notebook.ipynb: cell count",
+      "status": "PASS",
+      "required": true,
+      "expected": 11,
+      "observed": 11,
+      "detail": ""
+    },
+    {
+      "check": "starter_notebook.ipynb: code cell count",
+      "status": "PASS",
+      "required": true,
+      "expected": 5,
+      "observed": 5,
+      "detail": ""
+    },
+    {
+      "check": "starter_notebook.ipynb: code cells statically parsed",
+      "status": "PASS",
+      "required": true,
+      "expected": 5,
+      "observed": 5,
+      "detail": ""
+    },
+    {
+      "check": "starter_notebook.ipynb: execution",
+      "status": "INFO",
+      "required": false,
+      "expected": null,
+      "observed": "skipped",
+      "detail": "Parsing is not execution; no cell was run."
+    },
+    {
+      "check": "bearings.csv: bytes",
+      "status": "PASS",
+      "required": true,
+      "expected": 225,
+      "observed": 225,
+      "detail": ""
+    },
+    {
+      "check": "bearings.csv: columns (exact, ordered)",
+      "status": "PASS",
+      "required": true,
+      "expected": [
+        "bearing_model",
+        "bpfo_order",
+        "bpfi_order",
+        "bsf_order",
+        "ftf_order"
+      ],
+      "observed": [
+        "bearing_model",
+        "bpfo_order",
+        "bpfi_order",
+        "bsf_order",
+        "ftf_order"
+      ],
+      "detail": ""
+    },
+    {
+      "check": "bearings.csv: shape",
+      "status": "PASS",
+      "required": true,
+      "expected": [
+        6,
+        5
+      ],
+      "observed": [
+        6,
+        5
+      ],
+      "detail": ""
+    },
+    {
+      "check": "bearings.csv: missing values",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "bearings.csv: bearing_model read as string",
+      "status": "PASS",
+      "required": true,
+      "expected": "string",
+      "observed": "str",
+      "detail": ""
+    },
+    {
+      "check": "bearings.csv: bpfo_order numeric dtype",
+      "status": "PASS",
+      "required": true,
+      "expected": "numeric",
+      "observed": "float64",
+      "detail": ""
+    },
+    {
+      "check": "bearings.csv: bpfo_order finite",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "bearings.csv: bpfo_order range",
+      "status": "INFO",
+      "required": false,
+      "expected": null,
+      "observed": [
+        3.064,
+        5.32
+      ],
+      "detail": ""
+    },
+    {
+      "check": "bearings.csv: bpfi_order numeric dtype",
+      "status": "PASS",
+      "required": true,
+      "expected": "numeric",
+      "observed": "float64",
+      "detail": ""
+    },
+    {
+      "check": "bearings.csv: bpfi_order finite",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "bearings.csv: bpfi_order range",
+      "status": "INFO",
+      "required": false,
+      "expected": null,
+      "observed": [
+        4.909,
+        7.68
+      ],
+      "detail": ""
+    },
+    {
+      "check": "bearings.csv: bsf_order numeric dtype",
+      "status": "PASS",
+      "required": true,
+      "expected": "numeric",
+      "observed": "float64",
+      "detail": ""
+    },
+    {
+      "check": "bearings.csv: bsf_order finite",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "bearings.csv: bsf_order range",
+      "status": "INFO",
+      "required": false,
+      "expected": null,
+      "observed": [
+        2.004,
+        2.68
+      ],
+      "detail": ""
+    },
+    {
+      "check": "bearings.csv: ftf_order numeric dtype",
+      "status": "PASS",
+      "required": true,
+      "expected": "numeric",
+      "observed": "float64",
+      "detail": ""
+    },
+    {
+      "check": "bearings.csv: ftf_order finite",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "bearings.csv: ftf_order range",
+      "status": "INFO",
+      "required": false,
+      "expected": null,
+      "observed": [
+        0.38,
+        0.409
+      ],
+      "detail": ""
+    },
+    {
+      "check": "bearings.csv: bearing_model unique",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "bearings.csv: bearing_model values",
+      "status": "INFO",
+      "required": false,
+      "expected": null,
+      "observed": [
+        "6205",
+        "6206",
+        "6305",
+        "6308",
+        "NU206",
+        "22310"
+      ],
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: bytes",
+      "status": "PASS",
+      "required": true,
+      "expected": 1404868,
+      "observed": 1404868,
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: columns (exact, ordered)",
+      "status": "PASS",
+      "required": true,
+      "expected": [
+        "id",
+        "machine_type",
+        "rpm",
+        "load_pct",
+        "power_kw",
+        "bearing_model",
+        "sensor_mount",
+        "age_years",
+        "temperature_c",
+        "label"
+      ],
+      "observed": [
+        "id",
+        "machine_type",
+        "rpm",
+        "load_pct",
+        "power_kw",
+        "bearing_model",
+        "sensor_mount",
+        "age_years",
+        "temperature_c",
+        "label"
+      ],
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: shape",
+      "status": "PASS",
+      "required": true,
+      "expected": [
+        20000,
+        10
+      ],
+      "observed": [
+        20000,
+        10
+      ],
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: missing values",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: id read as string",
+      "status": "PASS",
+      "required": true,
+      "expected": "string",
+      "observed": "str",
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: bearing_model read as string",
+      "status": "PASS",
+      "required": true,
+      "expected": "string",
+      "observed": "str",
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: rpm numeric dtype",
+      "status": "PASS",
+      "required": true,
+      "expected": "numeric",
+      "observed": "int64",
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: rpm finite",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: rpm range",
+      "status": "INFO",
+      "required": false,
+      "expected": null,
+      "observed": [
+        696.0,
+        3613.0
+      ],
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: load_pct numeric dtype",
+      "status": "PASS",
+      "required": true,
+      "expected": "numeric",
+      "observed": "int64",
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: load_pct finite",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: load_pct range",
+      "status": "INFO",
+      "required": false,
+      "expected": null,
+      "observed": [
+        20.0,
+        100.0
+      ],
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: power_kw numeric dtype",
+      "status": "PASS",
+      "required": true,
+      "expected": "numeric",
+      "observed": "float64",
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: power_kw finite",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: power_kw range",
+      "status": "INFO",
+      "required": false,
+      "expected": null,
+      "observed": [
+        1.5,
+        75.0
+      ],
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: age_years numeric dtype",
+      "status": "PASS",
+      "required": true,
+      "expected": "numeric",
+      "observed": "float64",
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: age_years finite",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: age_years range",
+      "status": "INFO",
+      "required": false,
+      "expected": null,
+      "observed": [
+        0.0,
+        32.9
+      ],
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: temperature_c numeric dtype",
+      "status": "PASS",
+      "required": true,
+      "expected": "numeric",
+      "observed": "float64",
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: temperature_c finite",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: temperature_c range",
+      "status": "INFO",
+      "required": false,
+      "expected": null,
+      "observed": [
+        20.3,
+        79.3
+      ],
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: machine_type values allowed",
+      "status": "PASS",
+      "required": true,
+      "expected": [
+        "pump",
+        "fan",
+        "compressor",
+        "conveyor_motor"
+      ],
+      "observed": "all allowed",
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: machine_type counts",
+      "status": "INFO",
+      "required": false,
+      "expected": null,
+      "observed": {
+        "pump": 6402,
+        "fan": 5202,
+        "conveyor_motor": 4396,
+        "compressor": 4000
+      },
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: sensor_mount values allowed",
+      "status": "PASS",
+      "required": true,
+      "expected": [
+        "bearing_housing",
+        "motor_base"
+      ],
+      "observed": "all allowed",
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: sensor_mount counts",
+      "status": "INFO",
+      "required": false,
+      "expected": null,
+      "observed": {
+        "bearing_housing": 14026,
+        "motor_base": 5974
+      },
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: label values allowed",
+      "status": "PASS",
+      "required": true,
+      "expected": [
+        "healthy",
+        "imbalance",
+        "misalignment",
+        "bearing_fault",
+        "looseness"
+      ],
+      "observed": "all allowed",
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: label counts",
+      "status": "INFO",
+      "required": false,
+      "expected": null,
+      "observed": {
+        "healthy": 5821,
+        "imbalance": 3945,
+        "bearing_fault": 3675,
+        "misalignment": 3553,
+        "looseness": 3006
+      },
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: id unique",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: label counts",
+      "status": "PASS",
+      "required": true,
+      "expected": {
+        "healthy": 5821,
+        "imbalance": 3945,
+        "bearing_fault": 3675,
+        "misalignment": 3553,
+        "looseness": 3006
+      },
+      "observed": {
+        "healthy": 5821,
+        "imbalance": 3945,
+        "bearing_fault": 3675,
+        "misalignment": 3553,
+        "looseness": 3006
+      },
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: all bearing_model resolve",
+      "status": "PASS",
+      "required": true,
+      "expected": "all resolve",
+      "observed": "all resolve",
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: bearing lookup many-to-one, order-preserving",
+      "status": "PASS",
+      "required": true,
+      "expected": "20000 rows in original order",
+      "observed": "20000 rows, order kept",
+      "detail": ""
+    },
+    {
+      "check": "train_machines.csv: bearing lookup no unmatched rows",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "test_machines.csv: bytes",
+      "status": "PASS",
+      "required": true,
+      "expected": 595726,
+      "observed": 595726,
+      "detail": ""
+    },
+    {
+      "check": "test_machines.csv: columns (exact, ordered)",
+      "status": "PASS",
+      "required": true,
+      "expected": [
+        "id",
+        "machine_type",
+        "rpm",
+        "load_pct",
+        "power_kw",
+        "bearing_model",
+        "sensor_mount",
+        "age_years",
+        "temperature_c"
+      ],
+      "observed": [
+        "id",
+        "machine_type",
+        "rpm",
+        "load_pct",
+        "power_kw",
+        "bearing_model",
+        "sensor_mount",
+        "age_years",
+        "temperature_c"
+      ],
+      "detail": ""
+    },
+    {
+      "check": "test_machines.csv: shape",
+      "status": "PASS",
+      "required": true,
+      "expected": [
+        10000,
+        9
+      ],
+      "observed": [
+        10000,
+        9
+      ],
+      "detail": ""
+    },
+    {
+      "check": "test_machines.csv: missing values",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "test_machines.csv: id read as string",
+      "status": "PASS",
+      "required": true,
+      "expected": "string",
+      "observed": "str",
+      "detail": ""
+    },
+    {
+      "check": "test_machines.csv: bearing_model read as string",
+      "status": "PASS",
+      "required": true,
+      "expected": "string",
+      "observed": "str",
+      "detail": ""
+    },
+    {
+      "check": "test_machines.csv: rpm numeric dtype",
+      "status": "PASS",
+      "required": true,
+      "expected": "numeric",
+      "observed": "int64",
+      "detail": ""
+    },
+    {
+      "check": "test_machines.csv: rpm finite",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "test_machines.csv: rpm range",
+      "status": "INFO",
+      "required": false,
+      "expected": null,
+      "observed": [
+        696.0,
+        3602.0
+      ],
+      "detail": ""
+    },
+    {
+      "check": "test_machines.csv: load_pct numeric dtype",
+      "status": "PASS",
+      "required": true,
+      "expected": "numeric",
+      "observed": "int64",
+      "detail": ""
+    },
+    {
+      "check": "test_machines.csv: load_pct finite",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "test_machines.csv: load_pct range",
+      "status": "INFO",
+      "required": false,
+      "expected": null,
+      "observed": [
+        20.0,
+        100.0
+      ],
+      "detail": ""
+    },
+    {
+      "check": "test_machines.csv: power_kw numeric dtype",
+      "status": "PASS",
+      "required": true,
+      "expected": "numeric",
+      "observed": "float64",
+      "detail": ""
+    },
+    {
+      "check": "test_machines.csv: power_kw finite",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "test_machines.csv: power_kw range",
+      "status": "INFO",
+      "required": false,
+      "expected": null,
+      "observed": [
+        1.5,
+        75.0
+      ],
+      "detail": ""
+    },
+    {
+      "check": "test_machines.csv: age_years numeric dtype",
+      "status": "PASS",
+      "required": true,
+      "expected": "numeric",
+      "observed": "float64",
+      "detail": ""
+    },
+    {
+      "check": "test_machines.csv: age_years finite",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "test_machines.csv: age_years range",
+      "status": "INFO",
+      "required": false,
+      "expected": null,
+      "observed": [
+        0.0,
+        27.2
+      ],
+      "detail": ""
+    },
+    {
+      "check": "test_machines.csv: temperature_c numeric dtype",
+      "status": "PASS",
+      "required": true,
+      "expected": "numeric",
+      "observed": "float64",
+      "detail": ""
+    },
+    {
+      "check": "test_machines.csv: temperature_c finite",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "test_machines.csv: temperature_c range",
+      "status": "INFO",
+      "required": false,
+      "expected": null,
+      "observed": [
+        19.5,
+        77.7
+      ],
+      "detail": ""
+    },
+    {
+      "check": "test_machines.csv: machine_type values allowed",
+      "status": "PASS",
+      "required": true,
+      "expected": [
+        "pump",
+        "fan",
+        "compressor",
+        "conveyor_motor"
+      ],
+      "observed": "all allowed",
+      "detail": ""
+    },
+    {
+      "check": "test_machines.csv: machine_type counts",
+      "status": "INFO",
+      "required": false,
+      "expected": null,
+      "observed": {
+        "pump": 3194,
+        "fan": 2609,
+        "conveyor_motor": 2239,
+        "compressor": 1958
+      },
+      "detail": ""
+    },
+    {
+      "check": "test_machines.csv: sensor_mount values allowed",
+      "status": "PASS",
+      "required": true,
+      "expected": [
+        "bearing_housing",
+        "motor_base"
+      ],
+      "observed": "all allowed",
+      "detail": ""
+    },
+    {
+      "check": "test_machines.csv: sensor_mount counts",
+      "status": "INFO",
+      "required": false,
+      "expected": null,
+      "observed": {
+        "bearing_housing": 7002,
+        "motor_base": 2998
+      },
+      "detail": ""
+    },
+    {
+      "check": "test_machines.csv: id unique",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "test_machines.csv: all bearing_model resolve",
+      "status": "PASS",
+      "required": true,
+      "expected": "all resolve",
+      "observed": "all resolve",
+      "detail": ""
+    },
+    {
+      "check": "test_machines.csv: bearing lookup many-to-one, order-preserving",
+      "status": "PASS",
+      "required": true,
+      "expected": "10000 rows in original order",
+      "observed": "10000 rows, order kept",
+      "detail": ""
+    },
+    {
+      "check": "test_machines.csv: bearing lookup no unmatched rows",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "train/test id disjoint",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "sample_submission.csv: bytes",
+      "status": "PASS",
+      "required": true,
+      "expected": 180009,
+      "observed": 180009,
+      "detail": ""
+    },
+    {
+      "check": "sample_submission.csv: columns (exact, ordered)",
+      "status": "PASS",
+      "required": true,
+      "expected": [
+        "id",
+        "label"
+      ],
+      "observed": [
+        "id",
+        "label"
+      ],
+      "detail": ""
+    },
+    {
+      "check": "sample_submission.csv: shape",
+      "status": "PASS",
+      "required": true,
+      "expected": [
+        10000,
+        2
+      ],
+      "observed": [
+        10000,
+        2
+      ],
+      "detail": ""
+    },
+    {
+      "check": "sample_submission.csv: missing values",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "sample_submission.csv: id read as string",
+      "status": "PASS",
+      "required": true,
+      "expected": "string",
+      "observed": "str",
+      "detail": ""
+    },
+    {
+      "check": "sample_submission.csv: label values allowed",
+      "status": "PASS",
+      "required": true,
+      "expected": [
+        "healthy",
+        "imbalance",
+        "misalignment",
+        "bearing_fault",
+        "looseness"
+      ],
+      "observed": "all allowed",
+      "detail": ""
+    },
+    {
+      "check": "sample_submission.csv: label counts",
+      "status": "INFO",
+      "required": false,
+      "expected": null,
+      "observed": {
+        "healthy": 10000
+      },
+      "detail": "Placeholder labels only; NOT test ground truth."
+    },
+    {
+      "check": "sample_submission.csv: ids equal test ids in order",
+      "status": "PASS",
+      "required": true,
+      "expected": "identical sequence",
+      "observed": "identical",
+      "detail": ""
+    },
+    {
+      "check": "train_vibration.npy: bytes",
+      "status": "PASS",
+      "required": true,
+      "expected": 81920128,
+      "observed": 81920128,
+      "detail": ""
+    },
+    {
+      "check": "train_vibration.npy: shape",
+      "status": "PASS",
+      "required": true,
+      "expected": [
+        20000,
+        2048
+      ],
+      "observed": [
+        20000,
+        2048
+      ],
+      "detail": ""
+    },
+    {
+      "check": "train_vibration.npy: dtype",
+      "status": "PASS",
+      "required": true,
+      "expected": "float16",
+      "observed": "float16",
+      "detail": ""
+    },
+    {
+      "check": "train_vibration.npy: rows match CSV rows",
+      "status": "PASS",
+      "required": true,
+      "expected": 20000,
+      "observed": 20000,
+      "detail": ""
+    },
+    {
+      "check": "train_vibration.npy: all elements scanned",
+      "status": "PASS",
+      "required": true,
+      "expected": 40960000,
+      "observed": 40960000,
+      "detail": ""
+    },
+    {
+      "check": "train_vibration.npy: finite values",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "train_vibration.npy: non-constant signals",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "train_vibration.npy: no exact duplicate rows within file",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "train_vibration.npy: float32 global stats",
+      "status": "INFO",
+      "required": false,
+      "expected": null,
+      "observed": {
+        "min": -1.6357421875,
+        "max": 1.298828125,
+        "mean": -0.0006622783690690995
+      },
+      "detail": ""
+    },
+    {
+      "check": "test_vibration.npy: bytes",
+      "status": "PASS",
+      "required": true,
+      "expected": 40960128,
+      "observed": 40960128,
+      "detail": ""
+    },
+    {
+      "check": "test_vibration.npy: shape",
+      "status": "PASS",
+      "required": true,
+      "expected": [
+        10000,
+        2048
+      ],
+      "observed": [
+        10000,
+        2048
+      ],
+      "detail": ""
+    },
+    {
+      "check": "test_vibration.npy: dtype",
+      "status": "PASS",
+      "required": true,
+      "expected": "float16",
+      "observed": "float16",
+      "detail": ""
+    },
+    {
+      "check": "test_vibration.npy: rows match CSV rows",
+      "status": "PASS",
+      "required": true,
+      "expected": 10000,
+      "observed": 10000,
+      "detail": ""
+    },
+    {
+      "check": "test_vibration.npy: all elements scanned",
+      "status": "PASS",
+      "required": true,
+      "expected": 20480000,
+      "observed": 20480000,
+      "detail": ""
+    },
+    {
+      "check": "test_vibration.npy: finite values",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "test_vibration.npy: non-constant signals",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "test_vibration.npy: no exact duplicate rows within file",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "test_vibration.npy: float32 global stats",
+      "status": "INFO",
+      "required": false,
+      "expected": null,
+      "observed": {
+        "min": -1.8486328125,
+        "max": 1.6181640625,
+        "mean": -0.0006356443651864538
+      },
+      "detail": ""
+    },
+    {
+      "check": "train/test: no exact duplicate signals across splits",
+      "status": "PASS",
+      "required": true,
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "check": "row alignment",
+      "status": "INFO",
+      "required": false,
+      "expected": null,
+      "observed": "positional",
+      "detail": "CSV row i is paired with NPY row i by specification. Row-count equality does NOT independently prove semantic alignment (NPY files carry no IDs). Original row order preserved."
+    },
+    {
+      "check": "leakage scope",
+      "status": "INFO",
+      "required": false,
+      "expected": null,
+      "observed": "exact-duplicate only",
+      "detail": "Duplicate checks cover byte-identical signals only; they do not prove absence of all leakage (near-duplicates, shared machines, metadata leaks are not tested)."
+    }
+  ]
+}

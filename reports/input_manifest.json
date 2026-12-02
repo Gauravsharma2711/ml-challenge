@@ -1,0 +1,39 @@
+{
+  "generated_at": "2026-12-02T19:19:04+05:30",
+  "algorithm": "sha256",
+  "files": {
+    "PROBLEM_STATEMENT.md": {
+      "bytes": 8370,
+      "sha256": "711ebceebaff20caf10b373f97da28a852f26fcc15ee0ca5ae0942c06bb295ae"
+    },
+    "starter_notebook.ipynb": {
+      "bytes": 6801,
+      "sha256": "a0e3d72ccafb65aabefc1cddeb8e0b3f0f20bc26ba7f8ac42089fae30f18f66b"
+    },
+    "bearings.csv": {
+      "bytes": 225,
+      "sha256": "f49ded83206c3fae9a7b1decab30298a41638e581d92affa27ad922ab77c9a7a"
+    },
+    "train_machines.csv": {
+      "bytes": 1404868,
+      "sha256": "ade6de6f6ebc9b079636e808424255b2b886a337da47603e3e882f9e32a0b575"
+    },
+    "test_machines.csv": {
+      "bytes": 595726,
+      "sha256": "d646866e728e8f66d6a61bfc580c93be03b638bfb3bfdaadb38c94564e9d58f0"
+    },
+    "sample_submission.csv": {
+      "bytes": 180009,
+      "sha256": "8e9522bdd1f9301aa6be2c4530b243f2e34594254b3646a6b7d1c89bde7986ba"
+    },
+    "train_vibration.npy": {
+      "bytes": 81920128,
+      "sha256": "bc0befaa933abd303f59a7b847ea7cdfb42d35954b07534060edd473dfe90ca7"
+    },
+    "test_vibration.npy": {
+      "bytes": 40960128,
+      "sha256": "742a86016486578f10c34d67b3afc6c94ca459a58a0bc48eec108cc9c1359eca"
+    }
+  },
+  "manifest_hash": "e6e64f9c2998f72401b0a5bd374e3899e9cda8c2bf64152286fbbe8eec583c31"
+}

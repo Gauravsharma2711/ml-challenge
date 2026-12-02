@@ -1,0 +1,23 @@
+{
+  "_comment": "Expected organizer inputs from the pre-setup audit. Values are expectations; scripts/verify_inputs.py checks them locally.",
+  "files": {
+    "PROBLEM_STATEMENT.md": {"bytes": 8370},
+    "starter_notebook.ipynb": {"bytes": 6801, "nbformat": "4.5", "cells": 11, "code_cells": 5},
+    "bearings.csv": {"bytes": 225, "shape": [6, 5],
+      "columns": ["bearing_model", "bpfo_order", "bpfi_order", "bsf_order", "ftf_order"]},
+    "train_machines.csv": {"bytes": 1404868, "shape": [20000, 10],
+      "columns": ["id", "machine_type", "rpm", "load_pct", "power_kw", "bearing_model", "sensor_mount", "age_years", "temperature_c", "label"]},
+    "test_machines.csv": {"bytes": 595726, "shape": [10000, 9],
+      "columns": ["id", "machine_type", "rpm", "load_pct", "power_kw", "bearing_model", "sensor_mount", "age_years", "temperature_c"]},
+    "sample_submission.csv": {"bytes": 180009, "shape": [10000, 2], "columns": ["id", "label"]},
+    "train_vibration.npy": {"bytes": 81920128, "shape": [20000, 2048], "dtype": "float16"},
+    "test_vibration.npy": {"bytes": 40960128, "shape": [10000, 2048], "dtype": "float16"}
+  },
+  "labels": ["healthy", "imbalance", "misalignment", "bearing_fault", "looseness"],
+  "class_counts": {"healthy": 5821, "imbalance": 3945, "bearing_fault": 3675, "misalignment": 3553, "looseness": 3006},
+  "machine_types": ["pump", "fan", "compressor", "conveyor_motor"],
+  "sensor_mounts": ["bearing_housing", "motor_base"],
+  "numeric_columns": ["rpm", "load_pct", "power_kw", "age_years", "temperature_c"],
+  "bearing_numeric_columns": ["bpfo_order", "bpfi_order", "bsf_order", "ftf_order"],
+  "signal": {"samples": 2048, "sample_rate_hz": 2048, "units": "g", "channels": 1}
+}
