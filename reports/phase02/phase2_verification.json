@@ -1,0 +1,545 @@
+{
+  "run_at": "2026-12-02T19:50:37+05:30",
+  "result": "PASS",
+  "checks_total": 61,
+  "failures": 0,
+  "confirmation_holdout": "NOT EVALUATED",
+  "reproducibility": {
+    "config": "configs/baseline_v2.json",
+    "identical_predictions": true,
+    "max_abs_probability_diff": 0.0,
+    "oof_macro_f1": [
+      0.8458174442830046,
+      0.8458174442830046
+    ],
+    "rerun_runtime": {
+      "feature_seconds": 3.669,
+      "feature_cache_hit": false,
+      "cv_total_seconds": 25.504,
+      "fit_seconds_total": 24.489,
+      "predict_seconds_total": 0.566,
+      "peak_working_set_mb": 263.4
+    }
+  },
+  "checks": [
+    {
+      "check": "formula: constant 2.0 -> v1 rms (std) = 0",
+      "status": "PASS",
+      "expected": 0.0,
+      "observed": 0.0
+    },
+    {
+      "check": "formula: constant 2.0 -> v1 crest = peak/0 is undefined (inf)",
+      "status": "PASS",
+      "expected": "inf",
+      "observed": Infinity
+    },
+    {
+      "check": "formula: constant 2.0 -> v2 true RMS = 2",
+      "status": "PASS",
+      "expected": 2.0,
+      "observed": 2.0
+    },
+    {
+      "check": "formula: constant 2.0 -> v2 crest = 1",
+      "status": "PASS",
+      "expected": 1.0,
+      "observed": 1.0
+    },
+    {
+      "check": "formula: unit sine -> v2 RMS = 1/sqrt(2)",
+      "status": "PASS",
+      "expected": 0.7071067811865476,
+      "observed": 0.7071067690849304
+    },
+    {
+      "check": "formula: unit sine -> v2 crest = sqrt(2)",
+      "status": "PASS",
+      "expected": 1.4142135623730951,
+      "observed": 1.4142135381698608
+    },
+    {
+      "check": "formula: zero-mean sine -> v1 and v2 rms agree",
+      "status": "PASS",
+      "expected": "equal",
+      "observed": 0.0
+    },
+    {
+      "check": "formula: sine + 0.5 offset -> v2 RMS = sqrt(0.5 + 0.25), v1 unchanged",
+      "status": "PASS",
+      "expected": [
+        0.8660254037844386,
+        0.7071067690849304
+      ],
+      "observed": [
+        0.8660253882408142,
+        0.7071067690849304
+      ]
+    },
+    {
+      "check": "formula: 30 Hz unit tone -> band_0_50 = log(1024^2 + 1e-9)",
+      "status": "PASS",
+      "expected": 13.862943611198906,
+      "observed": 13.862943649291992
+    },
+    {
+      "check": "formula: 30 Hz unit tone -> other bands near log(1e-9) floor",
+      "status": "PASS",
+      "expected": "< -5",
+      "observed": -20.46254539489746
+    },
+    {
+      "check": "formula: all-zero signal -> v2 crest 0/0 is NaN (guarded at extract)",
+      "status": "PASS",
+      "expected": "nan",
+      "observed": NaN
+    },
+    {
+      "check": "formula: float16 batch rejected (must cast to float32)",
+      "status": "PASS",
+      "expected": "FeatureError containing 'float32'",
+      "observed": "signal batch must be float32, got float16"
+    },
+    {
+      "check": "extract: constant signal under v1 fails clearly (non-finite crest/kurtosis)",
+      "status": "PASS",
+      "expected": "FeatureError containing 'non-finite'",
+      "observed": "3 non-finite feature values (first: row_index 0, column crest); a zero denominator or constant signal is the usual cause"
+    },
+    {
+      "check": "extract: missing metadata column fails clearly",
+      "status": "PASS",
+      "expected": "FeatureError containing 'missing required metadata columns'",
+      "observed": "missing required metadata columns: ['rpm']"
+    },
+    {
+      "check": "features: 22 columns in documented order",
+      "status": "PASS",
+      "expected": 22,
+      "observed": 22
+    },
+    {
+      "check": "features: no id/row_index/label/split columns",
+      "status": "PASS",
+      "expected": [],
+      "observed": []
+    },
+    {
+      "check": "features: all float64 and finite (v1, v2)",
+      "status": "PASS",
+      "expected": "float64 finite",
+      "observed": "ok"
+    },
+    {
+      "check": "features: indexed by original row_index",
+      "status": "PASS",
+      "expected": "0..n-1",
+      "observed": "ok"
+    },
+    {
+      "check": "faithful: notebook feature names/order == baseline_v1",
+      "status": "PASS",
+      "expected": [
+        "rms",
+        "peak",
+        "crest",
+        "kurtosis",
+        "skew",
+        "p01",
+        "p99",
+        "band_0_50",
+        "band_50_100",
+        "band_100_200",
+        "band_200_400",
+        "band_400_1025",
+        "rpm",
+        "load_pct",
+        "power_kw",
+        "age_years",
+        "temperature_c",
+        "motor_base",
+        "pump",
+        "fan",
+        "compressor",
+        "conveyor_motor"
+      ],
+      "observed": [
+        "rms",
+        "peak",
+        "crest",
+        "kurtosis",
+        "skew",
+        "p01",
+        "p99",
+        "band_0_50",
+        "band_50_100",
+        "band_100_200",
+        "band_200_400",
+        "band_400_1025",
+        "rpm",
+        "load_pct",
+        "power_kw",
+        "age_years",
+        "temperature_c",
+        "motor_base",
+        "pump",
+        "fan",
+        "compressor",
+        "conveyor_motor"
+      ]
+    },
+    {
+      "check": "faithful: batched baseline_v1 == notebook simple_features (all 20000 rows)",
+      "status": "PASS",
+      "expected": 0.0,
+      "observed": 0.0
+    },
+    {
+      "check": "v2: all columns except rms/crest identical to v1",
+      "status": "PASS",
+      "expected": "identical",
+      "observed": "ok"
+    },
+    {
+      "check": "v2: rms and crest differ from v1",
+      "status": "PASS",
+      "expected": "differ",
+      "observed": "differ"
+    },
+    {
+      "check": "v2: true RMS >= std for every row",
+      "status": "PASS",
+      "expected": true,
+      "observed": 0
+    },
+    {
+      "check": "independence: features identical without labels and with scrambled ids",
+      "status": "PASS",
+      "expected": "identical",
+      "observed": "ok"
+    },
+    {
+      "check": "features: batch size 777 vs 1000 identical",
+      "status": "PASS",
+      "expected": "identical",
+      "observed": "ok"
+    },
+    {
+      "check": "cache: stale cache (embedded key mismatch) fails clearly",
+      "status": "PASS",
+      "expected": "FeatureError containing 'stale'",
+      "observed": "stale or mismatched feature cache train_41b2eac1aeab14c07779cb3b.npz: stored key 0000000000000000\u2026, expected 41b2eac1aeab14c0\u2026. Delete it and rerun."
+    },
+    {
+      "check": "cache: key changes with manifest hash, variant and code version",
+      "status": "PASS",
+      "expected": 3,
+      "observed": "distinct"
+    },
+    {
+      "check": "guard: modified split assignments rejected",
+      "status": "PASS",
+      "expected": "EvaluationError containing 'checksum'",
+      "observed": "split assignments checksum c662e0e3286a3a04\u2026 does not match manifest 58b330a454af7c4e\u2026; refusing to evaluate on a changed split"
+    },
+    {
+      "check": "guard: mismatched input manifest rejected",
+      "status": "PASS",
+      "expected": "EvaluationError containing 'different input manifest'",
+      "observed": "split manifest was built for a different input manifest"
+    },
+    {
+      "check": "guard: config with wrong split_hash refused",
+      "status": "PASS",
+      "expected": "nonzero exit mentioning split_hash",
+      "observed": "exit 1"
+    },
+    {
+      "check": "guard: development folds = 16000 rows, 5 x 3200",
+      "status": "PASS",
+      "expected": 16000,
+      "observed": 16000
+    },
+    {
+      "check": "oof[majority_reference]: columns and probability class order",
+      "status": "PASS",
+      "expected": [
+        "id",
+        "row_index",
+        "fold",
+        "label",
+        "pred",
+        "p_healthy",
+        "p_imbalance",
+        "p_misalignment",
+        "p_bearing_fault",
+        "p_looseness"
+      ],
+      "observed": [
+        "id",
+        "row_index",
+        "fold",
+        "label",
+        "pred",
+        "p_healthy",
+        "p_imbalance",
+        "p_misalignment",
+        "p_bearing_fault",
+        "p_looseness"
+      ]
+    },
+    {
+      "check": "oof[majority_reference]: shape, finite, row sums, coverage, no holdout rows",
+      "status": "PASS",
+      "expected": [],
+      "observed": []
+    },
+    {
+      "check": "oof[majority_reference]: saved metrics recompute from saved OOF file",
+      "status": "PASS",
+      "expected": 0.09017766374594569,
+      "observed": 0.09017766374594569
+    },
+    {
+      "check": "oof[majority_reference]: fold per row matches saved split",
+      "status": "PASS",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "check": "oof[majority_reference]: confirmation holdout NOT EVALUATED",
+      "status": "PASS",
+      "expected": "NOT EVALUATED",
+      "observed": "NOT EVALUATED"
+    },
+    {
+      "check": "oof[baseline_v1]: columns and probability class order",
+      "status": "PASS",
+      "expected": [
+        "id",
+        "row_index",
+        "fold",
+        "label",
+        "pred",
+        "p_healthy",
+        "p_imbalance",
+        "p_misalignment",
+        "p_bearing_fault",
+        "p_looseness"
+      ],
+      "observed": [
+        "id",
+        "row_index",
+        "fold",
+        "label",
+        "pred",
+        "p_healthy",
+        "p_imbalance",
+        "p_misalignment",
+        "p_bearing_fault",
+        "p_looseness"
+      ]
+    },
+    {
+      "check": "oof[baseline_v1]: shape, finite, row sums, coverage, no holdout rows",
+      "status": "PASS",
+      "expected": [],
+      "observed": []
+    },
+    {
+      "check": "oof[baseline_v1]: saved metrics recompute from saved OOF file",
+      "status": "PASS",
+      "expected": 0.8443089073682408,
+      "observed": 0.8443089073682408
+    },
+    {
+      "check": "oof[baseline_v1]: fold per row matches saved split",
+      "status": "PASS",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "check": "oof[baseline_v1]: confirmation holdout NOT EVALUATED",
+      "status": "PASS",
+      "expected": "NOT EVALUATED",
+      "observed": "NOT EVALUATED"
+    },
+    {
+      "check": "oof[baseline_v2]: columns and probability class order",
+      "status": "PASS",
+      "expected": [
+        "id",
+        "row_index",
+        "fold",
+        "label",
+        "pred",
+        "p_healthy",
+        "p_imbalance",
+        "p_misalignment",
+        "p_bearing_fault",
+        "p_looseness"
+      ],
+      "observed": [
+        "id",
+        "row_index",
+        "fold",
+        "label",
+        "pred",
+        "p_healthy",
+        "p_imbalance",
+        "p_misalignment",
+        "p_bearing_fault",
+        "p_looseness"
+      ]
+    },
+    {
+      "check": "oof[baseline_v2]: shape, finite, row sums, coverage, no holdout rows",
+      "status": "PASS",
+      "expected": [],
+      "observed": []
+    },
+    {
+      "check": "oof[baseline_v2]: saved metrics recompute from saved OOF file",
+      "status": "PASS",
+      "expected": 0.8458174442830046,
+      "observed": 0.8458174442830046
+    },
+    {
+      "check": "oof[baseline_v2]: fold per row matches saved split",
+      "status": "PASS",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "check": "oof[baseline_v2]: confirmation holdout NOT EVALUATED",
+      "status": "PASS",
+      "expected": "NOT EVALUATED",
+      "observed": "NOT EVALUATED"
+    },
+    {
+      "check": "repro[baseline_v2]: rerun completed",
+      "status": "PASS",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "check": "repro[baseline_v2]: identical predicted labels for all 16000 rows",
+      "status": "PASS",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "check": "repro[baseline_v2]: probabilities identical (as saved, 8 significant digits)",
+      "status": "PASS",
+      "expected": 0.0,
+      "observed": 0.0
+    },
+    {
+      "check": "repro[baseline_v2]: identical OOF macro-F1 / accuracy / fold scores",
+      "status": "PASS",
+      "expected": [
+        0.8458174442830046,
+        0.8440625
+      ],
+      "observed": [
+        0.8458174442830046,
+        0.8440625
+      ]
+    },
+    {
+      "check": "repro[baseline_v2]: identical early-stopping iterations per fold",
+      "status": "PASS",
+      "expected": [
+        106,
+        123,
+        119,
+        130,
+        94
+      ],
+      "observed": [
+        106,
+        123,
+        119,
+        130,
+        94
+      ]
+    },
+    {
+      "check": "submission: sample_submission.csv valid (format fixture only, not a scored prediction)",
+      "status": "PASS",
+      "expected": [],
+      "observed": []
+    },
+    {
+      "check": "submission: rejects duplicate id",
+      "status": "PASS",
+      "expected": "duplicated ids",
+      "observed": [
+        "1 duplicated ids (e.g. ['FX7952652'])",
+        "1 test ids missing (e.g. ['FX5788445'])"
+      ]
+    },
+    {
+      "check": "submission: rejects invalid label",
+      "status": "PASS",
+      "expected": "invalid labels",
+      "observed": [
+        "invalid labels ['broken_bearing']; allowed ['healthy', 'imbalance', 'misalignment', 'bearing_fault', 'looseness']"
+      ]
+    },
+    {
+      "check": "submission: rejects missing rows",
+      "status": "PASS",
+      "expected": "expected 10000 rows",
+      "observed": [
+        "expected 10000 rows, got 9990",
+        "10 test ids missing (e.g. ['FX1877382', 'FX2390109', 'FX2594593'])"
+      ]
+    },
+    {
+      "check": "submission: rejects extra id",
+      "status": "PASS",
+      "expected": "not in the test set",
+      "observed": [
+        "expected 10000 rows, got 10001",
+        "1 ids not in the test set (e.g. ['FX0000000'])"
+      ]
+    },
+    {
+      "check": "submission: rejects wrong column order",
+      "status": "PASS",
+      "expected": "columns must be exactly",
+      "observed": [
+        "columns must be exactly ['id', 'label'] in that order; got ['label', 'id']"
+      ]
+    },
+    {
+      "check": "submission: rejects missing label value",
+      "status": "PASS",
+      "expected": "missing values",
+      "observed": [
+        "1 missing values"
+      ]
+    },
+    {
+      "check": "submission: rejects shuffled order",
+      "status": "PASS",
+      "expected": "canonical",
+      "observed": [
+        "ids are not in canonical test_machines.csv order"
+      ]
+    },
+    {
+      "check": "integrity: raw input SHA-256 unchanged",
+      "status": "PASS",
+      "expected": [],
+      "observed": []
+    },
+    {
+      "check": "integrity: split assignments unchanged",
+      "status": "PASS",
+      "expected": "58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548",
+      "observed": "58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548"
+    }
+  ]
+}

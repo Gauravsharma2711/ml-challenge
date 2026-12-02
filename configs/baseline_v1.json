@@ -1,0 +1,28 @@
+{
+  "name": "baseline_v1",
+  "version": 1,
+  "description": "Faithful starter_notebook features (rms = std; crest = peak/std) + starter classifier.",
+  "features": {
+    "set": "baseline",
+    "variant": "v1_std",
+    "batch_rows": 1000
+  },
+  "model": {
+    "class": "sklearn.ensemble.HistGradientBoostingClassifier",
+    "params": {
+      "max_iter": 300,
+      "learning_rate": 0.06,
+      "class_weight": "balanced",
+      "random_state": 0
+    }
+  },
+  "split_hash": "58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548",
+  "class_order": [
+    "healthy",
+    "imbalance",
+    "misalignment",
+    "bearing_fault",
+    "looseness"
+  ],
+  "evaluation": "5-fold OOF on development partition (configs/evaluation.json)"
+}

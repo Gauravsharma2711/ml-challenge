@@ -15,6 +15,12 @@ Append-only. Never delete or rewrite earlier entries; add a correction entry ins
 |---|---|---|---|---|---|
 | setup-001 | setup | 2026-12-02T19:19:04+05:30 | Inputs verified: PASS, 0 required errors (119 checks) | NOT RUN | NOT RUN |
 | p1-001 | 01_data_integrity | 2026-12-02T19:29:51+05:30 | Inputs unchanged (0 errors); split fixed; 48/48 split+loader checks PASS | NOT RUN | NOT RUN |
+| p2-001 | 02_baseline | 2026-12-02T19:47:01+05:30 | majority_reference (training-fold most_frequent); 5-fold OOF on development | 0.2911 | 0.0902 |
+| p2-002 | 02_baseline | 2026-12-02T19:47:08+05:30 | baseline_v1 (faithful starter features + starter HGB) | 0.8425 | 0.8443 |
+| p2-003 | 02_baseline | 2026-12-02T19:47:40+05:30 | baseline_v2 (true RMS + crest/true RMS); provisional incumbent; within noise vs v1 | 0.8441 | 0.8458 |
+| p2-004 | 02_baseline | 2026-12-02T19:50:37+05:30 | Reproducibility rerun of baseline_v2: identical predictions and metrics | 0.8441 | 0.8458 |
+
+From Phase 2 on, Accuracy and Macro-F1 are aggregate out-of-fold scores on the 16,000 development rows (fixed folds). They are not holdout or leaderboard scores.
 
 ---
 
@@ -98,6 +104,53 @@ Append-only. Never delete or rewrite earlier entries; add a correction entry ins
   - `reports/{phase1_verification,data_profile}.json`
   - `src/factory_doctor/{data,splits}.py`
   - `scripts/{make_splits,verify_splits,profile_data}.py`
+
+---
+
+## p2-001 … p2-004: Phase 2, baseline and evaluation harness
+
+Common to all four records:
+
+- **Author:** Gauravsharma2711
+- **Phase:** 02_baseline
+- **Status:** COMPLETE
+- **Starting commit:** `16d69b9c1794387a3affdaed608a803a0f081304` (main). The Phase 2 code was uncommitted at run time.
+- **Source snapshot:** `674f4eb5cb96212075579daa2d690a360ba1f7106ccfc34a74f6905a483c212e`
+- **Data-manifest hash:** `e6e64f9c2998f72401b0a5bd374e3899e9cda8c2bf64152286fbbe8eec583c31`
+- **Split hash:** `58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548`
+- **Evaluation:** 5-fold OOF on the 16,000 development rows; macro-F1 with `labels=CLASS_ORDER` and `zero_division=0`. **Confirmation holdout: NOT EVALUATED.**
+- **Seeds:** split 42; model `random_state=0`
+- **Environment:** Python 3.13.5; numpy 2.5.5, pandas 3.1.2, scipy 1.18.1, scikit-learn 1.9.1
+- **Features:** 22 baseline features. `--no-cache` extraction took about 3.6 s for 20,000 rows; peak working set was about 264 MB per run.
+
+| ID | Config (sha256) | Model / features | OOF macro-F1 | OOF Acc | Mean fold F1 ± SD | Fold macro-F1 | Fit / predict (5 folds) |
+|---|---|---|---|---|---|---|---|
+| p2-001 | `configs/majority_reference.json` (`ac9d656c…`) | DummyClassifier(most_frequent) | 0.0902 | 0.2911 | 0.0902 ± 0.0000 | 0.0901, 0.0901, 0.0901, 0.0902, 0.0902 | 0.05 s / <0.01 s |
+| p2-002 | `configs/baseline_v1.json` (`626f8eae…`) | HGB starter params; v1 features (rms = std) | 0.8443 | 0.8425 | 0.8443 ± 0.0077 | 0.8426, 0.8453, 0.8426, 0.8348, 0.8562 | 23.6 s / 0.54 s |
+| p2-003 | `configs/baseline_v2.json` (`0ff036e9…`) | HGB starter params; v2 features (true RMS) | 0.8458 | 0.8441 | 0.8458 ± 0.0092 | 0.8400, 0.8469, 0.8481, 0.8348, 0.8592 | 24.5 s / 0.57 s |
+| p2-004 | rerun of p2-003, `--no-cache` | same | 0.8458 | 0.8441 | identical | identical | 24.5 s / 0.57 s |
+
+**Class F1** (OOF, in the order healthy / imbalance / misalignment / bearing_fault / looseness):
+
+- **p2-001:** 0.4509 / 0 / 0 / 0 / 0
+- **p2-002:** 0.7939 / 0.9284 / 0.8562 / 0.9299 / 0.7131
+- **p2-003:** 0.7957 / 0.9304 / 0.8573 / 0.9309 / 0.7148
+
+**Hypothesis (p2-003):** replacing std with true RMS in `rms` and crest changes macro-F1, with everything else fixed.
+
+**Result (p2-003 vs p2-002):** +0.0015 macro-F1 and +0.0016 Accuracy, with v2 better in 3 of 5 folds. The paired bootstrap 95% CI is [−0.0010, +0.0042]; McNemar p = 0.27. **Not a robust improvement.**
+
+**Decision:** baseline_v2 is the **provisional** development incumbent. It has the highest OOF macro-F1, there is no Accuracy tradeoff, and its RMS definition is correct. The difference from v1 is within noise.
+
+**Reproducibility (p2-004):** identical labels for all 16,000 rows, probability difference 0.0, identical fold scores and early-stopping iterations. Not tested across machines.
+
+**Verification:** `reports/phase02/phase2_verification.json`, 61/61 PASS.
+
+**Artifacts:**
+
+- `reports/phase02/{majority_reference,baseline_v1,baseline_v2}/{metrics.json,oof_predictions.csv,class_report.csv,confusion_matrix.csv,config.json}`
+- `reports/phase02/comparison.json`
+- `phases/02_baseline/BASELINE_REPORT.md`
 
 ---
 

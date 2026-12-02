@@ -1,0 +1,25 @@
+{
+  "name": "majority_reference",
+  "version": 1,
+  "description": "Training-fold majority class reference.",
+  "features": {
+    "set": "baseline",
+    "variant": "v1_std",
+    "batch_rows": 1000
+  },
+  "model": {
+    "class": "sklearn.dummy.DummyClassifier",
+    "params": {
+      "strategy": "most_frequent"
+    }
+  },
+  "split_hash": "58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548",
+  "class_order": [
+    "healthy",
+    "imbalance",
+    "misalignment",
+    "bearing_fault",
+    "looseness"
+  ],
+  "evaluation": "5-fold OOF on development partition (configs/evaluation.json)"
+}

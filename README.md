@@ -16,6 +16,11 @@ Single-label classification of machine vibration (1 s, 2048 samples @ 2048 Hz, i
 | `src/factory_doctor/data.py` | Order-preserving loader (`row_index`, bearing join, memmapped float16 → float32 batches) |
 | `scripts/make_splits.py` / `verify_splits.py` | Fixed split (`reports/splits/`) and its 48 integrity/loader checks |
 | `scripts/profile_data.py` | Descriptive data profile (`phases/01_data_integrity/DATA_PROFILE.md`) |
+| `src/factory_doctor/features.py` | Baseline features: `v1_std` (faithful starter) and `v2_true_rms`, plus a keyed feature cache |
+| `src/factory_doctor/evaluation.py` | OOF harness on the fixed development folds (evaluation contract) |
+| `scripts/evaluate_baseline.py --config <cfg>` | Runs one config → `reports/phase02/<name>/` |
+| `scripts/compare_baselines.py` / `verify_phase2.py` | Paired comparison; 61 Phase 2 checks including a reproducibility rerun |
+| `scripts/validate_submission.py <csv>` | Submission format validator (format only, not a score) |
 | `reports/` | Input manifest (SHA-256), setup verification JSON + summary |
 | `submissions/` | Future submission CSVs |
 | `phases/01…05/` | Phase objectives, deliverables, exit criteria |
