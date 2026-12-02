@@ -1,0 +1,2 @@
+# Split assignment files are checksummed byte-for-byte: never convert their line endings.
+reports/splits/*.csv -text

@@ -1,0 +1,63 @@
+{
+  "created_at": "2026-12-02T19:28:57+05:30",
+  "data_manifest_hash": "e6e64f9c2998f72401b0a5bd374e3899e9cda8c2bf64152286fbbe8eec583c31",
+  "train_machines_sha256": "ade6de6f6ebc9b079636e808424255b2b886a337da47603e3e882f9e32a0b575",
+  "config_path": "configs/validation.json",
+  "config_sha256": "223514560271bf0d1b8be8553ef7c3aad489cbc3d0d391405b63a0e66552360c",
+  "config": {
+    "_comment": "Fixed Phase 1 validation protocol. Changing any value creates a DIFFERENT split; never change it to chase scores.",
+    "version": 1,
+    "source": "train_machines.csv",
+    "stratify_on": "label",
+    "class_order": [
+      "healthy",
+      "imbalance",
+      "misalignment",
+      "bearing_fault",
+      "looseness"
+    ],
+    "holdout": {
+      "method": "sklearn.model_selection.train_test_split",
+      "test_size": 0.2,
+      "stratify": true,
+      "random_state": 42,
+      "partition_name": "confirmation_holdout",
+      "usage": "Integrity checks in Phase 1 and ONE final evaluation in Phase 5 only. Never for model, feature, ensemble or threshold selection."
+    },
+    "development": {
+      "partition_name": "development",
+      "cv": {
+        "method": "sklearn.model_selection.StratifiedKFold",
+        "n_splits": 5,
+        "shuffle": true,
+        "random_state": 42
+      }
+    },
+    "grouping": {
+      "method": "none",
+      "rationale": "No exact duplicate signals and no evidence of a shared underlying machine. make_splits.py aborts if exact-duplicate groups ever appear, so a grouped method would have to be designed and documented first."
+    },
+    "assignment_input_order": "Holdout split runs on rows in ascending original row_index; development rows are passed to StratifiedKFold in ascending original row_index.",
+    "outputs": {
+      "assignments": "reports/splits/train_assignments.csv",
+      "manifest": "reports/splits/manifest.json"
+    }
+  },
+  "assignments_path": "reports/splits/train_assignments.csv",
+  "assignments_sha256": "58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548",
+  "split_hash": "58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548",
+  "rows": 20000,
+  "exact_duplicate_groups_in_train": 0,
+  "counts": {
+    "confirmation_holdout|fold=-": 4000,
+    "development|fold=0": 3200,
+    "development|fold=1": 3200,
+    "development|fold=2": 3200,
+    "development|fold=3": 3200,
+    "development|fold=4": 3200
+  },
+  "versions": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5"
+  }
+}

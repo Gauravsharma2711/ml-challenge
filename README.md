@@ -13,6 +13,9 @@ Single-label classification of machine vibration (1 s, 2048 samples @ 2048 Hz, i
 | `src/factory_doctor/` | Project package (`paths.py`: data-directory resolution) |
 | `configs/` | `expected_inputs.json` (audit expectations), `data.example.env` (template) |
 | `scripts/verify_inputs.py` | Read-only verification of all organizer inputs |
+| `src/factory_doctor/data.py` | Order-preserving loader (`row_index`, bearing join, memmapped float16 → float32 batches) |
+| `scripts/make_splits.py` / `verify_splits.py` | Fixed split (`reports/splits/`) and its 48 integrity/loader checks |
+| `scripts/profile_data.py` | Descriptive data profile (`phases/01_data_integrity/DATA_PROFILE.md`) |
 | `reports/` | Input manifest (SHA-256), setup verification JSON + summary |
 | `submissions/` | Future submission CSVs |
 | `phases/01…05/` | Phase objectives, deliverables, exit criteria |

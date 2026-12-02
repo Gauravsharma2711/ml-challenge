@@ -1,0 +1,413 @@
+{
+  "run_at": "2026-12-02T19:29:51+05:30",
+  "result": "PASS",
+  "checks_total": 48,
+  "failures": 0,
+  "models_trained": 0,
+  "accuracy": "NOT RUN",
+  "macro_f1": "NOT RUN",
+  "checks": [
+    {
+      "check": "split: assignments checksum matches split manifest",
+      "status": "PASS",
+      "expected": "58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548",
+      "observed": "58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548"
+    },
+    {
+      "check": "split: config unchanged since split creation",
+      "status": "PASS",
+      "expected": "223514560271bf0d1b8be8553ef7c3aad489cbc3d0d391405b63a0e66552360c",
+      "observed": "223514560271bf0d1b8be8553ef7c3aad489cbc3d0d391405b63a0e66552360c"
+    },
+    {
+      "check": "split: data manifest hash matches accepted input manifest",
+      "status": "PASS",
+      "expected": "e6e64f9c2998f72401b0a5bd374e3899e9cda8c2bf64152286fbbe8eec583c31",
+      "observed": "e6e64f9c2998f72401b0a5bd374e3899e9cda8c2bf64152286fbbe8eec583c31"
+    },
+    {
+      "check": "split: columns",
+      "status": "PASS",
+      "expected": [
+        "id",
+        "row_index",
+        "partition",
+        "fold"
+      ],
+      "observed": [
+        "id",
+        "row_index",
+        "partition",
+        "fold"
+      ]
+    },
+    {
+      "check": "split: one row per train row (complete coverage)",
+      "status": "PASS",
+      "expected": 20000,
+      "observed": 20000
+    },
+    {
+      "check": "split: row_index is 0..n-1 in order",
+      "status": "PASS",
+      "expected": "0..19999",
+      "observed": "match"
+    },
+    {
+      "check": "split: id matches train CSV at each row_index",
+      "status": "PASS",
+      "expected": "all match",
+      "observed": 0
+    },
+    {
+      "check": "split: partition values",
+      "status": "PASS",
+      "expected": [
+        "confirmation_holdout",
+        "development"
+      ],
+      "observed": [
+        "confirmation_holdout",
+        "development"
+      ]
+    },
+    {
+      "check": "split: development/holdout disjoint (row_index)",
+      "status": "PASS",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "check": "split: development/holdout disjoint (id)",
+      "status": "PASS",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "check": "split: holdout size",
+      "status": "PASS",
+      "expected": 4000,
+      "observed": 4000
+    },
+    {
+      "check": "split: development size",
+      "status": "PASS",
+      "expected": 16000,
+      "observed": 16000
+    },
+    {
+      "check": "split: holdout rows have no fold",
+      "status": "PASS",
+      "expected": "all empty",
+      "observed": 0
+    },
+    {
+      "check": "split: each development row in exactly one fold 0-4",
+      "status": "PASS",
+      "expected": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "observed": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "check": "split: fold sizes 5 x 3200",
+      "status": "PASS",
+      "expected": 3200,
+      "observed": {
+        "0": 3200,
+        "1": 3200,
+        "2": 3200,
+        "3": 3200,
+        "4": 3200
+      }
+    },
+    {
+      "check": "split: all 5 classes present in fold 0",
+      "status": "PASS",
+      "expected": [
+        "bearing_fault",
+        "healthy",
+        "imbalance",
+        "looseness",
+        "misalignment"
+      ],
+      "observed": [
+        "bearing_fault",
+        "healthy",
+        "imbalance",
+        "looseness",
+        "misalignment"
+      ]
+    },
+    {
+      "check": "split: all 5 classes present in fold 1",
+      "status": "PASS",
+      "expected": [
+        "bearing_fault",
+        "healthy",
+        "imbalance",
+        "looseness",
+        "misalignment"
+      ],
+      "observed": [
+        "bearing_fault",
+        "healthy",
+        "imbalance",
+        "looseness",
+        "misalignment"
+      ]
+    },
+    {
+      "check": "split: all 5 classes present in fold 2",
+      "status": "PASS",
+      "expected": [
+        "bearing_fault",
+        "healthy",
+        "imbalance",
+        "looseness",
+        "misalignment"
+      ],
+      "observed": [
+        "bearing_fault",
+        "healthy",
+        "imbalance",
+        "looseness",
+        "misalignment"
+      ]
+    },
+    {
+      "check": "split: all 5 classes present in fold 3",
+      "status": "PASS",
+      "expected": [
+        "bearing_fault",
+        "healthy",
+        "imbalance",
+        "looseness",
+        "misalignment"
+      ],
+      "observed": [
+        "bearing_fault",
+        "healthy",
+        "imbalance",
+        "looseness",
+        "misalignment"
+      ]
+    },
+    {
+      "check": "split: all 5 classes present in fold 4",
+      "status": "PASS",
+      "expected": [
+        "bearing_fault",
+        "healthy",
+        "imbalance",
+        "looseness",
+        "misalignment"
+      ],
+      "observed": [
+        "bearing_fault",
+        "healthy",
+        "imbalance",
+        "looseness",
+        "misalignment"
+      ]
+    },
+    {
+      "check": "split: all 5 classes present in holdout",
+      "status": "PASS",
+      "expected": [
+        "bearing_fault",
+        "healthy",
+        "imbalance",
+        "looseness",
+        "misalignment"
+      ],
+      "observed": [
+        "bearing_fault",
+        "healthy",
+        "imbalance",
+        "looseness",
+        "misalignment"
+      ]
+    },
+    {
+      "check": "split: class proportions within 0.5 pp of overall in every fold/holdout",
+      "status": "PASS",
+      "expected": "< 0.005",
+      "observed": 0.00025
+    },
+    {
+      "check": "split: regeneration is byte-identical (reproducible)",
+      "status": "PASS",
+      "expected": "58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548",
+      "observed": "58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548"
+    },
+    {
+      "check": "split: no exact-duplicate signal groups (none can cross a boundary)",
+      "status": "PASS",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "check": "loader[train]: row_index assigned from original order",
+      "status": "PASS",
+      "expected": "0..n-1",
+      "observed": "ok"
+    },
+    {
+      "check": "loader[train]: id and bearing_model are strings",
+      "status": "PASS",
+      "expected": "str",
+      "observed": "str/str"
+    },
+    {
+      "check": "loader[train]: bearing orders present for every row",
+      "status": "PASS",
+      "expected": 0,
+      "observed": "ok"
+    },
+    {
+      "check": "loader[train]: id/row_index/label/split columns excluded from features",
+      "status": "PASS",
+      "expected": [],
+      "observed": []
+    },
+    {
+      "check": "loader[train]: join preserves order of a shuffled frame",
+      "status": "PASS",
+      "expected": "same order",
+      "observed": "ok"
+    },
+    {
+      "check": "loader[train]: join on shuffled frame keeps id<->row_index pairing",
+      "status": "PASS",
+      "expected": "all pairs kept",
+      "observed": "ok"
+    },
+    {
+      "check": "loader[train]: signals after join equal raw NPY rows (64 random rows)",
+      "status": "PASS",
+      "expected": "identical float32",
+      "observed": "float32"
+    },
+    {
+      "check": "loader[train]: first/last rows align",
+      "status": "PASS",
+      "expected": "identical",
+      "observed": "ok"
+    },
+    {
+      "check": "loader[train]: batched iteration covers all rows",
+      "status": "PASS",
+      "expected": 20000,
+      "observed": 20000
+    },
+    {
+      "check": "loader[train]: signal memmap is read-only",
+      "status": "PASS",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "check": "loader[test]: row_index assigned from original order",
+      "status": "PASS",
+      "expected": "0..n-1",
+      "observed": "ok"
+    },
+    {
+      "check": "loader[test]: id and bearing_model are strings",
+      "status": "PASS",
+      "expected": "str",
+      "observed": "str/str"
+    },
+    {
+      "check": "loader[test]: bearing orders present for every row",
+      "status": "PASS",
+      "expected": 0,
+      "observed": "ok"
+    },
+    {
+      "check": "loader[test]: id/row_index/label/split columns excluded from features",
+      "status": "PASS",
+      "expected": [],
+      "observed": []
+    },
+    {
+      "check": "loader[test]: join preserves order of a shuffled frame",
+      "status": "PASS",
+      "expected": "same order",
+      "observed": "ok"
+    },
+    {
+      "check": "loader[test]: join on shuffled frame keeps id<->row_index pairing",
+      "status": "PASS",
+      "expected": "all pairs kept",
+      "observed": "ok"
+    },
+    {
+      "check": "loader[test]: signals after join equal raw NPY rows (64 random rows)",
+      "status": "PASS",
+      "expected": "identical float32",
+      "observed": "float32"
+    },
+    {
+      "check": "loader[test]: first/last rows align",
+      "status": "PASS",
+      "expected": "identical",
+      "observed": "ok"
+    },
+    {
+      "check": "loader[test]: batched iteration covers all rows",
+      "status": "PASS",
+      "expected": 10000,
+      "observed": 10000
+    },
+    {
+      "check": "loader[test]: signal memmap is read-only",
+      "status": "PASS",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "check": "loader: synthetic join keeps input order [2,0,1]",
+      "status": "PASS",
+      "expected": [
+        2,
+        0,
+        1
+      ],
+      "observed": [
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "check": "loader: duplicate bearing key fails clearly",
+      "status": "PASS",
+      "expected": "DataIntegrityError containing 'duplicate bearing_model keys'",
+      "observed": "bearings: duplicate bearing_model keys ['6205']"
+    },
+    {
+      "check": "loader: unmatched bearing reference fails clearly",
+      "status": "PASS",
+      "expected": "DataIntegrityError containing 'unmatched bearing_model'",
+      "observed": "unmatched bearing_model values (not in bearings.csv): ['NU206']"
+    },
+    {
+      "check": "loader: bearing_model compared as string ('06205' != '6205')",
+      "status": "PASS",
+      "expected": "DataIntegrityError containing 'unmatched bearing_model'",
+      "observed": "unmatched bearing_model values (not in bearings.csv): ['06205']"
+    }
+  ]
+}

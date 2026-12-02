@@ -1,0 +1,25 @@
+{
+  "_comment": "Fixed Phase 1 validation protocol. Changing any value creates a DIFFERENT split; never change it to chase scores.",
+  "version": 1,
+  "source": "train_machines.csv",
+  "stratify_on": "label",
+  "class_order": ["healthy", "imbalance", "misalignment", "bearing_fault", "looseness"],
+  "holdout": {
+    "method": "sklearn.model_selection.train_test_split",
+    "test_size": 0.2,
+    "stratify": true,
+    "random_state": 42,
+    "partition_name": "confirmation_holdout",
+    "usage": "Integrity checks in Phase 1 and ONE final evaluation in Phase 5 only. Never for model, feature, ensemble or threshold selection."
+  },
+  "development": {
+    "partition_name": "development",
+    "cv": {"method": "sklearn.model_selection.StratifiedKFold", "n_splits": 5, "shuffle": true, "random_state": 42}
+  },
+  "grouping": {
+    "method": "none",
+    "rationale": "No exact duplicate signals and no evidence of a shared underlying machine. make_splits.py aborts if exact-duplicate groups ever appear, so a grouped method would have to be designed and documented first."
+  },
+  "assignment_input_order": "Holdout split runs on rows in ascending original row_index; development rows are passed to StratifiedKFold in ascending original row_index.",
+  "outputs": {"assignments": "reports/splits/train_assignments.csv", "manifest": "reports/splits/manifest.json"}
+}

@@ -14,6 +14,7 @@ Append-only. Never delete or rewrite earlier entries; add a correction entry ins
 | ID | Phase | Timestamp | Result | Accuracy | Macro-F1 |
 |---|---|---|---|---|---|
 | setup-001 | setup | 2026-12-02T19:19:04+05:30 | Inputs verified: PASS, 0 required errors (119 checks) | NOT RUN | NOT RUN |
+| p1-001 | 01_data_integrity | 2026-12-02T19:29:51+05:30 | Inputs unchanged (0 errors); split fixed; 48/48 split+loader checks PASS | NOT RUN | NOT RUN |
 
 ---
 
@@ -53,6 +54,50 @@ Append-only. Never delete or rewrite earlier entries; add a correction entry ins
 - **Accuracy:** NOT RUN. **Macro-F1:** NOT RUN
 - **Caveats:** CSV↔NPY alignment is positional per spec; count checks do not prove semantic alignment. Duplicate checks are exact-byte only and do not rule out all leakage.
 - **Artifacts:** `reports/input_manifest.json`, `reports/setup_verification.json`, `reports/setup_verification.md`
+
+---
+
+## p1-001: Phase 1, data integrity and leakage-free validation
+
+- **Author:** Gauravsharma2711
+- **Timestamp:** 2026-12-02T19:29:51+05:30 (verify_splits run). Other run times are in `reports/phase1_verification.json` and `reports/splits/manifest.json`.
+- **Phase:** 01_data_integrity
+- **Status:** COMPLETE. No model trained. No notebook cells executed.
+- **Starting commit:** `36128659d726dde601b58a9fc2762afaefedc886` (main, clean, up to date with origin)
+- **Hypothesis:** N/A (integrity phase)
+- **Data-manifest hash:** `e6e64f9c2998f72401b0a5bd374e3899e9cda8c2bf64152286fbbe8eec583c31`. Unchanged: the per-file SHA-256s were recomputed and matched.
+- **Split hash:** `58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548` (`reports/splits/train_assignments.csv`)
+- **Config:** `configs/validation.json`
+  - Holdout: stratified 20%, `random_state=42`.
+  - Development: `StratifiedKFold(5, shuffle=True, random_state=42)`.
+  - No grouping.
+- **Seed:** 42 (splits only)
+- **Commands:**
+  ```powershell
+  .\.venv\Scripts\python.exe -m pip check                                     # No broken requirements found.
+  .\.venv\Scripts\python.exe scripts\verify_inputs.py --reports-dir <scratch> # 0 required errors; manifest hash identical
+  .\.venv\Scripts\python.exe scripts\make_splits.py                           # wrote split; rerun: "reused, not rewritten"
+  .\.venv\Scripts\python.exe scripts\verify_splits.py                         # Phase 1 checks: 48/48 passed
+  .\.venv\Scripts\python.exe scripts\profile_data.py                          # DATA_PROFILE.md, data_profile.json
+  ```
+- **Results:**
+  - **Split sizes:** development 16,000 (5 folds × 3,200) and confirmation holdout 4,000. The two are disjoint and cover every row. All five classes appear in every fold and in the holdout, each within 0.5 pp of the overall share. Regeneration is byte-identical.
+  - **Tamper test:** with an edited split file present, `make_splits.py` exited 1 without overwriting it.
+  - **Loader:**
+    - Signals fetched after a bearing join on a shuffled frame equal the raw NPY rows.
+    - A duplicate bearing key and an unmatched bearing both raise `DataIntegrityError`.
+    - `bearing_model` is compared as a string.
+  - **Duplicates:** 0 exact signal duplicates within or across splits, and 0 duplicate metadata rows within or across splits.
+  - **Alignment evidence:** a 1X peak at the row's own CSV rpm/60 shows in 100% of train and test rows, versus about 34% under random re-pairing. This is evidence for the positional pairing, not proof.
+- **Accuracy:** NOT RUN. **Macro-F1:** NOT RUN. Class F1: NOT RUN.
+- **Decision:** Phase 1 exit criteria met. The split and the evaluation contract are frozen for Phases 2–5.
+- **Artifacts:**
+  - `phases/01_data_integrity/{AUDIT_REPORT,DATA_PROFILE,EVALUATION_CONTRACT}.md`
+  - `configs/{validation,evaluation}.json`
+  - `reports/splits/{train_assignments.csv,manifest.json}`
+  - `reports/{phase1_verification,data_profile}.json`
+  - `src/factory_doctor/{data,splits}.py`
+  - `scripts/{make_splits,verify_splits,profile_data}.py`
 
 ---
 

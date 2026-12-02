@@ -1,0 +1,15 @@
+{
+  "class_order": ["healthy", "imbalance", "misalignment", "bearing_fault", "looseness"],
+  "primary_metric": {"name": "macro_f1", "sklearn": "f1_score", "kwargs": {"average": "macro", "zero_division": 0, "labels": "class_order"}},
+  "secondary_metric": {"name": "accuracy", "sklearn": "accuracy_score"},
+  "required_reports": ["per_class_precision", "per_class_recall", "per_class_f1", "confusion_matrix_class_order",
+                       "fold_macro_f1", "fold_accuracy", "cv_macro_f1_mean_folds", "cv_macro_f1_std_folds",
+                       "oof_macro_f1", "oof_accuracy"],
+  "promotion_metric": "oof_macro_f1",
+  "splits": {"assignments": "reports/splits/train_assignments.csv", "manifest": "reports/splits/manifest.json",
+             "split_hash": "58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548",
+             "development_partition": "development", "holdout_partition": "confirmation_holdout",
+             "holdout_policy": "one-time final evaluation in Phase 5 only"},
+  "non_feature_columns": ["id", "row_index", "partition", "fold", "label"],
+  "preprocessing_fit_scope": "training fold only"
+}

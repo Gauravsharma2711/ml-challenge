@@ -1,6 +1,6 @@
 # Phase 1 — Data integrity
 
-**Status:** NOT STARTED (requires separate authorization)
+**Status:** COMPLETE (2026-12-02). See [AUDIT_REPORT.md](AUDIT_REPORT.md), [DATA_PROFILE.md](DATA_PROFILE.md), [EVALUATION_CONTRACT.md](EVALUATION_CONTRACT.md).
 
 **Objective:** Go beyond the setup verifier: characterize the data (per-class/per-machine-type distributions, rpm ranges, mount effects, train/test covariate shift) and fix a reproducible, stratified cross-validation split.
 
