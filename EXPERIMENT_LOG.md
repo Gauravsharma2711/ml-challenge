@@ -33,8 +33,10 @@ Append-only. Never delete or rewrite earlier entries; add a correction entry ins
 | p4-c4 | 04_ensemble | 2026-12-02T21:25:25+05:30 | learned blend + class weights: not justified (+0.0002) | 0.9604 | 0.9633 |
 | p4-c5 | 04_ensemble | 2026-12-02T21:25:25+05:30 | temperature scaling: rejected (log loss 0.1605 -> 0.4367) | 0.9603 | 0.9631 |
 | p4-c6 | 04_ensemble | NOT RUN | stacking: skipped by pre-registered condition (oracle gap 0.0061 < 0.010) | NOT RUN | NOT RUN |
+| p5-confirm | 05_final_submission | 2026-12-02T22:08:20+05:30 | **CONFIRMATION HOLDOUT** (one-time, 4,000 rows; fit on 16,000 development rows) | 0.9645 | 0.9670 |
+| p5-final | 05_final_submission | 2026-12-02T22:08:47+05:30 | final fit on all 20,000 rows (no held-out score) + test inference; submission validated | n/a | n/a |
 
-From Phase 2 on, Accuracy and Macro-F1 are aggregate out-of-fold scores on the 16,000 development rows (fixed folds). They are not holdout or leaderboard scores.
+From Phase 2 to Phase 4, Accuracy and Macro-F1 are aggregate out-of-fold scores on the 16,000 development rows (fixed folds). They are not holdout or leaderboard scores. The p5-confirm row is the only confirmation-holdout score. No leaderboard score has been observed.
 
 ---
 
@@ -267,3 +269,47 @@ artifacts:            # paths (large binaries stay local/ignored)
 - **Decision:** keep the single model p3-002. Frozen recipe: `phases/04_ensemble/FROZEN_RECIPE.md`. Report: `phases/04_ensemble/SELECTION_REPORT.md`.
 - **Caveat:** 13 configurations have now been scored on these development folds, so 0.9631 is optimistic.
 - **Next action:** Phase 5, Final Confirmation & Submission.
+
+---
+
+## Phase 5: Final Confirmation, Full-Data Training & Submission
+
+- **Author:** Gauravsharma2711
+- **Starting commit:** `6e842859d00ecd45b29a345840c396eada1577c7` (main = origin/main, clean). Phase 5 code was uncommitted at run time; source snapshot `d9d2b4e8854e3b4f…` is in each manifest.
+- **Data-manifest hash:** `e6e64f9c2998f72401b0a5bd374e3899e9cda8c2bf64152286fbbe8eec583c31`. `verify_inputs.py` reported 0 required errors.
+- **Split hash:** `58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548`. `verify_splits.py` passed 48/48.
+- **Seeds:** split 42, model 0
+- **Environment:** Python 3.13.5; numpy 2.5.5, pandas 3.1.2, scipy 1.18.1, scikit-learn 1.9.1, joblib 1.6.0
+- **Frozen config (written before confirmation):** `configs/final_pipeline.json`, SHA-256 `f06da8a9ce4d95fd6f6fbfdc09c92ee60c68462ff758a059cea1b10ced033695`. It pins p3-002 (`3b8b0bec…`). Decision rule: argmax. No blend or calibration.
+- **Holdout integrity:** before this run, holdout labels were used only for split stratification, the Phase 1 class-proportion check and aggregate class counts. No model, feature or rule fitting or selection used them. This was the first and only scoring.
+
+### p5-confirm (2026-12-02T22:08:20+05:30)
+
+- **Command:** `scripts\train_final.py confirm`
+- **Fit:** 16,000 development rows; 63 iterations (early stopping); 12.4 s.
+- **Holdout result (4,000 rows):** **macro-F1 0.9670**, Accuracy **0.9645**. Descriptive bootstrap 95% CI for macro-F1: 0.9616–0.9721.
+- **Class F1:** healthy 0.9514, imbalance 0.9532, misalignment 0.9762, bearing_fault 0.9724, looseness 0.9816.
+- **Largest confusions:** 40 imbalance → healthy, 25 bearing_fault → healthy, 21 healthy → imbalance.
+- **Comparison with development (0.9631 / 0.9603):** not directly equivalent. The confirmation model trained on more rows, and the development figure is selection-biased.
+- **After this run:** nothing tuned.
+- **Artifacts:** `reports/phase05/confirmation/`
+
+### p5-final (2026-12-02T22:08:47+05:30)
+
+- **Command:** `scripts\train_final.py full`
+- **Fit:** 20,000 rows (healthy 5,821, imbalance 3,945, misalignment 3,553, bearing_fault 3,675, looseness 3,006); 79 iterations (early stopping); 14.6 s; peak working set 193 MB.
+- **Model:** `models/phase05/final_model.joblib` (local, git-ignored), SHA-256 `206d7774d16ef938f0d02261e53590259aa2a8da0df9536f9e5d65cb5b5a0e09`.
+- **No training-set score reported.**
+- **Inference:** `scripts\predict.py` wrote `submissions/factory_doctor_final-p3-002.csv`.
+  - SHA-256 `3902c1c72853b922f71a4aae00aaa50049b6b2e17539de7ff014ee71cb386585`; 10,000 rows.
+  - Predicted counts (diagnostic only): healthy 3,107, imbalance 1,890, misalignment 1,789, bearing_fault 1,746, looseness 1,468.
+- **Validation:** `scripts\validate_submission.py` VALID. `scripts\verify_phase5.py` 26/26 PASS:
+  - 11 submission format checks
+  - fresh-process reload with recomputed features, byte-identical
+  - independent refit with identical labels
+  - confirmation artifacts
+  - raw and split integrity
+  - portability
+- **Source hashes (SHA-256, first 16 hex characters):** `final_pipeline.py` 38bfa2300faaf515, `train_final.py` e41b30912b1c50e6, `predict.py` a74ca77a400e2726, `verify_phase5.py` 70be1404450d4492
+- **Leaderboard:** nothing uploaded. Public score PENDING; private score UNKNOWN.
+- **Report:** `phases/05_final_submission/FINAL_REPORT.md`

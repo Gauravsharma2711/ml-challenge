@@ -1,0 +1,56 @@
+{
+  "stage": "final full-data fit (no held-out score: training-set performance is not reported)",
+  "run_started": "2026-12-02T22:08:47+05:30",
+  "status": "COMPLETE",
+  "model_path": "models/phase05/final_model.joblib",
+  "model_sha256": "206d7774d16ef938f0d02261e53590259aa2a8da0df9536f9e5d65cb5b5a0e09",
+  "model_bytes": 1565589,
+  "storage": "local only (models/ is git-ignored)",
+  "training_rows": 20000,
+  "training_label_counts": {
+    "healthy": 5821,
+    "imbalance": 3945,
+    "misalignment": 3553,
+    "bearing_fault": 3675,
+    "looseness": 3006
+  },
+  "n_features": 69,
+  "fit": {
+    "n_train": 20000,
+    "fit_seconds": 14.647,
+    "n_iter": 79,
+    "early_stopping_active": true
+  },
+  "feature_cache": {
+    "cache_key": "6d680dd56bf81086820ad19543093c45adce9b1677fcb707bf80aa43e7ef431c",
+    "cache_path": "cache/features/train_6d680dd56bf81086820ad195.npz",
+    "cache_hit": true
+  },
+  "peak_working_set_mb": 193.0,
+  "provenance": {
+    "config_path": "configs/final_pipeline.json",
+    "config_file_sha256": "f06da8a9ce4d95fd6f6fbfdc09c92ee60c68462ff758a059cea1b10ced033695",
+    "base_config_file_sha256": "3b8b0becf6ce094df6bf6f0e94b66b0a0ac5a0ebeabcf9bb061c28f59c97a99a",
+    "input_manifest_hash": "e6e64f9c2998f72401b0a5bd374e3899e9cda8c2bf64152286fbbe8eec583c31",
+    "split_hash": "58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548",
+    "source_snapshot_sha256": "d9d2b4e8854e3b4f4accbb0814d7e0c4b2d3e6bf045d8c479ad480b34fad6f2a",
+    "git": {
+      "commit": "6e842859d00ecd45b29a345840c396eada1577c7",
+      "branch": "main",
+      "dirty": true
+    },
+    "seeds": {
+      "split": 42,
+      "model": 0
+    },
+    "python": "3.13.5",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "versions": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "joblib": "1.6.0"
+    }
+  }
+}

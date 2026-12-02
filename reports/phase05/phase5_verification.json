@@ -1,0 +1,196 @@
+{
+  "run_at": "2026-12-02T22:10:06+05:30",
+  "result": "PASS",
+  "checks_total": 26,
+  "failures": 0,
+  "diagnostics": {
+    "confirmation_macro_f1_bootstrap_95ci": [
+      0.9616425647055986,
+      0.972115778746628
+    ],
+    "bootstrap": "2,000 row resamples of the 4,000 holdout predictions, seed 0; descriptive only"
+  },
+  "checks": [
+    {
+      "check": "submission: no UTF-8 BOM",
+      "status": "PASS",
+      "expected": "no BOM",
+      "observed": "69642c"
+    },
+    {
+      "check": "submission: header is exactly id,label",
+      "status": "PASS",
+      "expected": [
+        "id",
+        "label"
+      ],
+      "observed": [
+        "id",
+        "label"
+      ]
+    },
+    {
+      "check": "submission: exactly 10000 data rows",
+      "status": "PASS",
+      "expected": 10000,
+      "observed": 10000
+    },
+    {
+      "check": "submission: every row has exactly 2 fields",
+      "status": "PASS",
+      "expected": 2,
+      "observed": [
+        2
+      ]
+    },
+    {
+      "check": "submission: no empty id or label",
+      "status": "PASS",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "check": "submission: ids unique",
+      "status": "PASS",
+      "expected": 10000,
+      "observed": 10000
+    },
+    {
+      "check": "submission: id set equals test ids (none missing, none extra)",
+      "status": "PASS",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "check": "submission: ids in canonical test_machines.csv order",
+      "status": "PASS",
+      "expected": "identical order",
+      "observed": null
+    },
+    {
+      "check": "submission: only the five allowed labels",
+      "status": "PASS",
+      "expected": [
+        "healthy",
+        "imbalance",
+        "misalignment",
+        "bearing_fault",
+        "looseness"
+      ],
+      "observed": []
+    },
+    {
+      "check": "submission: no whitespace or quoting artefacts",
+      "status": "PASS",
+      "expected": true,
+      "observed": "ok"
+    },
+    {
+      "check": "submission: sample_submission ids match in the same order",
+      "status": "PASS",
+      "expected": true,
+      "observed": "compared"
+    },
+    {
+      "check": "repro: fresh-process predict.py (saved model, features recomputed) completed",
+      "status": "PASS",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "check": "repro: submission byte-identical",
+      "status": "PASS",
+      "expected": "identical",
+      "observed": "compared"
+    },
+    {
+      "check": "repro: test probabilities equal within 1e-07",
+      "status": "PASS",
+      "expected": 1e-07,
+      "observed": 0.0
+    },
+    {
+      "check": "repro: independent refit on 20,000 rows reproduces saved-model labels",
+      "status": "PASS",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "check": "repro: independent refit reproduces saved-model probabilities (max abs diff)",
+      "status": "PASS",
+      "expected": 1e-12,
+      "observed": 0.0
+    },
+    {
+      "check": "repro: refit n_iter equals saved model",
+      "status": "PASS",
+      "expected": 79,
+      "observed": 79
+    },
+    {
+      "check": "artifact: saved model SHA-256 matches manifest",
+      "status": "PASS",
+      "expected": "206d7774d16ef938f0d02261e53590259aa2a8da0df9536f9e5d65cb5b5a0e09",
+      "observed": "recomputed"
+    },
+    {
+      "check": "confirmation: predictions cover exactly the 4000 holdout rows (ids and row_index)",
+      "status": "PASS",
+      "expected": 4000,
+      "observed": 4000
+    },
+    {
+      "check": "confirmation: saved labels equal train_machines.csv labels",
+      "status": "PASS",
+      "expected": true,
+      "observed": "compared"
+    },
+    {
+      "check": "confirmation: metrics recompute from saved predictions",
+      "status": "PASS",
+      "expected": [
+        0.9669569692742563,
+        0.9645
+      ],
+      "observed": [
+        0.9669569692742563,
+        0.9645
+      ]
+    },
+    {
+      "check": "confirmation: model fitted on 16,000 development rows only",
+      "status": "PASS",
+      "expected": 16000,
+      "observed": 16000
+    },
+    {
+      "check": "integrity: raw input SHA-256 unchanged",
+      "status": "PASS",
+      "expected": [],
+      "observed": []
+    },
+    {
+      "check": "integrity: split assignments unchanged",
+      "status": "PASS",
+      "expected": "58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548",
+      "observed": "58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548"
+    },
+    {
+      "check": "portability: no machine-specific absolute paths in config or manifests",
+      "status": "PASS",
+      "expected": [],
+      "observed": []
+    },
+    {
+      "check": "portability: saved bundle holds only estimator, class order, feature names, config hash",
+      "status": "PASS",
+      "expected": "4 keys",
+      "observed": [
+        "class_order",
+        "config_file_sha256",
+        "estimator",
+        "feature_names"
+      ]
+    }
+  ]
+}

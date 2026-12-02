@@ -27,6 +27,10 @@ Single-label classification of machine vibration (1 s, 2048 samples @ 2048 Hz, i
 | `src/factory_doctor/ensemble.py` | Phase 4 blend, class-weighted argmax, temperature and stacking rules (pure functions) |
 | `scripts/evaluate_phase4.py` | Phase 4 audit, inner cross-fitting, outer evaluation and selection → `reports/phase04/` |
 | `scripts/verify_phase4.py` | Phase 4 checks (rule units, label independence, artifacts, reproducibility rerun, integrity) |
+| `configs/final_pipeline.json` / `src/factory_doctor/final_pipeline.py` | Frozen final pipeline (hash-pinned config) and its shared fit/predict code |
+| `scripts/train_final.py confirm\|full` | One-time confirmation-holdout evaluation; final fit on all 20,000 rows → `models/phase05/` (git-ignored) |
+| `scripts/predict.py` | Test inference with the saved model → validated `submissions/factory_doctor_final-p3-002.csv` |
+| `scripts/verify_phase5.py` | Phase 5 checks (submission contract, fresh-process reproduction, refit determinism, integrity) |
 | `reports/` | Input manifest (SHA-256), setup verification JSON + summary |
 | `submissions/` | Future submission CSVs |
 | `phases/01…05/` | Phase objectives, deliverables, exit criteria |

@@ -1,0 +1,101 @@
+{
+  "run_at": "2026-12-02T22:10:06+05:30",
+  "result": "PASS",
+  "path": "submissions/factory_doctor_final-p3-002.csv",
+  "sha256": "3902c1c72853b922f71a4aae00aaa50049b6b2e17539de7ff014ee71cb386585",
+  "bytes": 206146,
+  "rows": 10000,
+  "columns": [
+    "id",
+    "label"
+  ],
+  "predicted_class_counts_diagnostic_only": {
+    "healthy": 3107,
+    "imbalance": 1890,
+    "misalignment": 1789,
+    "bearing_fault": 1746,
+    "looseness": 1468
+  },
+  "checks": [
+    {
+      "check": "submission: no UTF-8 BOM",
+      "status": "PASS",
+      "expected": "no BOM",
+      "observed": "69642c"
+    },
+    {
+      "check": "submission: header is exactly id,label",
+      "status": "PASS",
+      "expected": [
+        "id",
+        "label"
+      ],
+      "observed": [
+        "id",
+        "label"
+      ]
+    },
+    {
+      "check": "submission: exactly 10000 data rows",
+      "status": "PASS",
+      "expected": 10000,
+      "observed": 10000
+    },
+    {
+      "check": "submission: every row has exactly 2 fields",
+      "status": "PASS",
+      "expected": 2,
+      "observed": [
+        2
+      ]
+    },
+    {
+      "check": "submission: no empty id or label",
+      "status": "PASS",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "check": "submission: ids unique",
+      "status": "PASS",
+      "expected": 10000,
+      "observed": 10000
+    },
+    {
+      "check": "submission: id set equals test ids (none missing, none extra)",
+      "status": "PASS",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "check": "submission: ids in canonical test_machines.csv order",
+      "status": "PASS",
+      "expected": "identical order",
+      "observed": null
+    },
+    {
+      "check": "submission: only the five allowed labels",
+      "status": "PASS",
+      "expected": [
+        "healthy",
+        "imbalance",
+        "misalignment",
+        "bearing_fault",
+        "looseness"
+      ],
+      "observed": []
+    },
+    {
+      "check": "submission: no whitespace or quoting artefacts",
+      "status": "PASS",
+      "expected": true,
+      "observed": "ok"
+    },
+    {
+      "check": "submission: sample_submission ids match in the same order",
+      "status": "PASS",
+      "expected": true,
+      "observed": "compared"
+    }
+  ]
+}

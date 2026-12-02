@@ -1,0 +1,131 @@
+{
+  "evaluation": "one-time confirmation of the frozen pipeline: fit on 16,000 development rows, scored on the 4,000 confirmation-holdout rows",
+  "run_started": "2026-12-02T22:08:20+05:30",
+  "status": "COMPLETE",
+  "first_look": true,
+  "holdout_rows": 4000,
+  "development_rows": 16000,
+  "confirmation_macro_f1": 0.9669569692742563,
+  "confirmation_accuracy": 0.9645,
+  "class_order": [
+    "healthy",
+    "imbalance",
+    "misalignment",
+    "bearing_fault",
+    "looseness"
+  ],
+  "per_class": {
+    "healthy": {
+      "precision": 0.9367194004995837,
+      "recall": 0.9664948453608248,
+      "f1": 0.9513742071881607,
+      "support": 1164
+    },
+    "imbalance": {
+      "precision": 0.964935064935065,
+      "recall": 0.9416983523447402,
+      "f1": 0.9531751122514432,
+      "support": 789
+    },
+    "misalignment": {
+      "precision": 0.9707927677329624,
+      "recall": 0.9817158931082982,
+      "f1": 0.9762237762237762,
+      "support": 711
+    },
+    "bearing_fault": {
+      "precision": 0.9873772791023843,
+      "recall": 0.9578231292517007,
+      "f1": 0.9723756906077348,
+      "support": 735
+    },
+    "looseness": {
+      "precision": 0.9849246231155779,
+      "recall": 0.978369384359401,
+      "f1": 0.9816360601001669,
+      "support": 601
+    }
+  },
+  "confusion_matrix": [
+    [
+      1125,
+      21,
+      8,
+      8,
+      2
+    ],
+    [
+      40,
+      743,
+      6,
+      0,
+      0
+    ],
+    [
+      5,
+      6,
+      698,
+      0,
+      2
+    ],
+    [
+      25,
+      0,
+      1,
+      704,
+      5
+    ],
+    [
+      6,
+      0,
+      6,
+      1,
+      588
+    ]
+  ],
+  "development_reference": {
+    "source": "reports/phase03/p3-002/metrics.json (5-fold OOF, selection-biased)",
+    "oof_macro_f1": 0.9631276766376156,
+    "oof_accuracy": 0.96025
+  },
+  "argmax_agrees_with_estimator_predict": 4000,
+  "fit": {
+    "n_train": 16000,
+    "fit_seconds": 12.446,
+    "n_iter": 63,
+    "early_stopping_active": true
+  },
+  "predict_seconds": 0.109,
+  "feature_cache": {
+    "cache_key": "6d680dd56bf81086820ad19543093c45adce9b1677fcb707bf80aa43e7ef431c",
+    "cache_path": "cache/features/train_6d680dd56bf81086820ad195.npz",
+    "cache_hit": true
+  },
+  "peak_working_set_mb": 200.9,
+  "provenance": {
+    "config_path": "configs/final_pipeline.json",
+    "config_file_sha256": "f06da8a9ce4d95fd6f6fbfdc09c92ee60c68462ff758a059cea1b10ced033695",
+    "base_config_file_sha256": "3b8b0becf6ce094df6bf6f0e94b66b0a0ac5a0ebeabcf9bb061c28f59c97a99a",
+    "input_manifest_hash": "e6e64f9c2998f72401b0a5bd374e3899e9cda8c2bf64152286fbbe8eec583c31",
+    "split_hash": "58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548",
+    "source_snapshot_sha256": "d9d2b4e8854e3b4f4accbb0814d7e0c4b2d3e6bf045d8c479ad480b34fad6f2a",
+    "git": {
+      "commit": "6e842859d00ecd45b29a345840c396eada1577c7",
+      "branch": "main",
+      "dirty": true
+    },
+    "seeds": {
+      "split": 42,
+      "model": 0
+    },
+    "python": "3.13.5",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "versions": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "joblib": "1.6.0"
+    }
+  }
+}
