@@ -1,0 +1,361 @@
+{
+  "run_at": "2026-12-02T21:27:34+05:30",
+  "result": "PASS",
+  "checks_total": 54,
+  "failures": 0,
+  "confirmation_holdout": "NOT EVALUATED",
+  "checks": [
+    {
+      "check": "rule: exactly one allowed label per row",
+      "status": "PASS",
+      "expected": 200,
+      "observed": 200
+    },
+    {
+      "check": "blend: weights not summing to 1 rejected",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "blend: negative weights rejected",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "blend: rows sum to 1",
+      "status": "PASS",
+      "expected": 1.0,
+      "observed": 2.220446049250313e-16
+    },
+    {
+      "check": "grid: simplex step 0.25 over 3 models has 15 points summing to 1",
+      "status": "PASS",
+      "expected": 15,
+      "observed": 15
+    },
+    {
+      "check": "decision: reference class weight fixed at 1 and all weights positive",
+      "status": "PASS",
+      "expected": 1.0,
+      "observed": {
+        "healthy": 1.0,
+        "imbalance": 0.8,
+        "misalignment": 0.9,
+        "bearing_fault": 1.0,
+        "looseness": 1.0
+      }
+    },
+    {
+      "check": "temperature: argmax preserved and rows sum to 1",
+      "status": "PASS",
+      "expected": true,
+      "observed": "ok"
+    },
+    {
+      "check": "brier: perfect = 0, worst = 2 (documented convention)",
+      "status": "PASS",
+      "expected": [
+        0,
+        2
+      ],
+      "observed": [
+        0.0,
+        2.0
+      ]
+    },
+    {
+      "check": "inner[p3-002]: outer fold rows carry no inner prediction; all outer-train rows do",
+      "status": "PASS",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "check": "inner[p3-003]: outer fold rows carry no inner prediction; all outer-train rows do",
+      "status": "PASS",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "check": "inner[p3-001]: outer fold rows carry no inner prediction; all outer-train rows do",
+      "status": "PASS",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "check": "independence: outer fold 0 label scramble leaves fitted blend and decision weights unchanged",
+      "status": "PASS",
+      "expected": "unchanged",
+      "observed": "unchanged"
+    },
+    {
+      "check": "independence: saved c2 weights for outer fold 0 equal a refit on outer-train only",
+      "status": "PASS",
+      "expected": [
+        0.25,
+        0.5,
+        0.25
+      ],
+      "observed": [
+        0.25,
+        0.5,
+        0.25
+      ]
+    },
+    {
+      "check": "independence: outer fold 3 label scramble leaves fitted blend and decision weights unchanged",
+      "status": "PASS",
+      "expected": "unchanged",
+      "observed": "unchanged"
+    },
+    {
+      "check": "independence: saved c2 weights for outer fold 3 equal a refit on outer-train only",
+      "status": "PASS",
+      "expected": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "observed": [
+        0.5,
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "check": "artifact[c0_single_p3-002]: 16000 unique development rows, no holdout rows",
+      "status": "PASS",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "check": "artifact[c0_single_p3-002]: probabilities finite, in [0,1], rows sum to 1",
+      "status": "PASS",
+      "expected": true,
+      "observed": 9.699999914403179e-09
+    },
+    {
+      "check": "artifact[c0_single_p3-002]: metrics recompute from saved outer predictions",
+      "status": "PASS",
+      "expected": 0.9631276766376156,
+      "observed": 0.9631276766376156
+    },
+    {
+      "check": "artifact[c0_single_p3-002]: id/row_index/fold mapping matches saved split",
+      "status": "PASS",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "check": "artifact[c0_single_p3-002]: confirmation holdout NOT EVALUATED",
+      "status": "PASS",
+      "expected": "NOT EVALUATED",
+      "observed": "NOT EVALUATED"
+    },
+    {
+      "check": "artifact[c1_equal_blend]: 16000 unique development rows, no holdout rows",
+      "status": "PASS",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "check": "artifact[c1_equal_blend]: probabilities finite, in [0,1], rows sum to 1",
+      "status": "PASS",
+      "expected": true,
+      "observed": 1.1500000063335847e-08
+    },
+    {
+      "check": "artifact[c1_equal_blend]: metrics recompute from saved outer predictions",
+      "status": "PASS",
+      "expected": 0.9642892792992097,
+      "observed": 0.9642892792992097
+    },
+    {
+      "check": "artifact[c1_equal_blend]: id/row_index/fold mapping matches saved split",
+      "status": "PASS",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "check": "artifact[c1_equal_blend]: confirmation holdout NOT EVALUATED",
+      "status": "PASS",
+      "expected": "NOT EVALUATED",
+      "observed": "NOT EVALUATED"
+    },
+    {
+      "check": "artifact[c2_learned_blend]: 16000 unique development rows, no holdout rows",
+      "status": "PASS",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "check": "artifact[c2_learned_blend]: probabilities finite, in [0,1], rows sum to 1",
+      "status": "PASS",
+      "expected": true,
+      "observed": 1.4999999908837935e-08
+    },
+    {
+      "check": "artifact[c2_learned_blend]: metrics recompute from saved outer predictions",
+      "status": "PASS",
+      "expected": 0.9632322228755443,
+      "observed": 0.9632322228755443
+    },
+    {
+      "check": "artifact[c2_learned_blend]: id/row_index/fold mapping matches saved split",
+      "status": "PASS",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "check": "artifact[c2_learned_blend]: confirmation holdout NOT EVALUATED",
+      "status": "PASS",
+      "expected": "NOT EVALUATED",
+      "observed": "NOT EVALUATED"
+    },
+    {
+      "check": "artifact[c3_single_decision_weights]: 16000 unique development rows, no holdout rows",
+      "status": "PASS",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "check": "artifact[c3_single_decision_weights]: probabilities finite, in [0,1], rows sum to 1",
+      "status": "PASS",
+      "expected": true,
+      "observed": 9.699999914403179e-09
+    },
+    {
+      "check": "artifact[c3_single_decision_weights]: metrics recompute from saved outer predictions",
+      "status": "PASS",
+      "expected": 0.9633786970398394,
+      "observed": 0.9633786970398394
+    },
+    {
+      "check": "artifact[c3_single_decision_weights]: id/row_index/fold mapping matches saved split",
+      "status": "PASS",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "check": "artifact[c3_single_decision_weights]: confirmation holdout NOT EVALUATED",
+      "status": "PASS",
+      "expected": "NOT EVALUATED",
+      "observed": "NOT EVALUATED"
+    },
+    {
+      "check": "artifact[c4_blend_plus_decision]: 16000 unique development rows, no holdout rows",
+      "status": "PASS",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "check": "artifact[c4_blend_plus_decision]: probabilities finite, in [0,1], rows sum to 1",
+      "status": "PASS",
+      "expected": true,
+      "observed": 1.4999999908837935e-08
+    },
+    {
+      "check": "artifact[c4_blend_plus_decision]: metrics recompute from saved outer predictions",
+      "status": "PASS",
+      "expected": 0.9633008966115553,
+      "observed": 0.9633008966115553
+    },
+    {
+      "check": "artifact[c4_blend_plus_decision]: id/row_index/fold mapping matches saved split",
+      "status": "PASS",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "check": "artifact[c4_blend_plus_decision]: confirmation holdout NOT EVALUATED",
+      "status": "PASS",
+      "expected": "NOT EVALUATED",
+      "observed": "NOT EVALUATED"
+    },
+    {
+      "check": "artifact[c5_single_temperature]: 16000 unique development rows, no holdout rows",
+      "status": "PASS",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "check": "artifact[c5_single_temperature]: probabilities finite, in [0,1], rows sum to 1",
+      "status": "PASS",
+      "expected": true,
+      "observed": 1.600000010260061e-08
+    },
+    {
+      "check": "artifact[c5_single_temperature]: metrics recompute from saved outer predictions",
+      "status": "PASS",
+      "expected": 0.9631276766376156,
+      "observed": 0.9631276766376156
+    },
+    {
+      "check": "artifact[c5_single_temperature]: id/row_index/fold mapping matches saved split",
+      "status": "PASS",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "check": "artifact[c5_single_temperature]: confirmation holdout NOT EVALUATED",
+      "status": "PASS",
+      "expected": "NOT EVALUATED",
+      "observed": "NOT EVALUATED"
+    },
+    {
+      "check": "repro: evaluate rerun completed",
+      "status": "PASS",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "check": "repro[c0_single_p3-002]: outer predictions byte-identical on rerun",
+      "status": "PASS",
+      "expected": "identical",
+      "observed": "identical"
+    },
+    {
+      "check": "repro[c1_equal_blend]: outer predictions byte-identical on rerun",
+      "status": "PASS",
+      "expected": "identical",
+      "observed": "identical"
+    },
+    {
+      "check": "repro[c2_learned_blend]: outer predictions byte-identical on rerun",
+      "status": "PASS",
+      "expected": "identical",
+      "observed": "identical"
+    },
+    {
+      "check": "repro[c3_single_decision_weights]: outer predictions byte-identical on rerun",
+      "status": "PASS",
+      "expected": "identical",
+      "observed": "identical"
+    },
+    {
+      "check": "repro[c4_blend_plus_decision]: outer predictions byte-identical on rerun",
+      "status": "PASS",
+      "expected": "identical",
+      "observed": "identical"
+    },
+    {
+      "check": "repro[c5_single_temperature]: outer predictions byte-identical on rerun",
+      "status": "PASS",
+      "expected": "identical",
+      "observed": "identical"
+    },
+    {
+      "check": "integrity: raw input SHA-256 unchanged",
+      "status": "PASS",
+      "expected": [],
+      "observed": []
+    },
+    {
+      "check": "integrity: split assignments unchanged",
+      "status": "PASS",
+      "expected": "58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548",
+      "observed": "58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548"
+    }
+  ]
+}

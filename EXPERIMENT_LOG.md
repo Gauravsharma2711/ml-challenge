@@ -26,6 +26,13 @@ Append-only. Never delete or rewrite earlier entries; add a correction entry ins
 | p3-005 | 03_iterative_optimization | 2026-12-02T20:17:26+05:30 | class_weight None: rejected (-0.0005) | 0.9598 | 0.9626 |
 | p3-006 | 03_iterative_optimization | 2026-12-02T20:20:54+05:30 | lr 0.03 / max_iter 1000: rejected (-0.0001) | 0.9603 | 0.9630 |
 | p3-ab1 | 03_iterative_optimization | 2026-12-02T20:25:14+05:30 | ablation: p3-002 minus order_spectrum (-0.1109) | 0.8516 | 0.8523 |
+| p4-c0 | 04_ensemble | 2026-12-02T21:25:25+05:30 | p3-002 alone, argmax (nested outer OOF): **selected** | 0.9603 | 0.9631 |
+| p4-c1 | 04_ensemble | 2026-12-02T21:25:25+05:30 | equal blend p3-002/p3-003/p3-001: not justified (+0.0012 < +0.003; 3.6x cost) | 0.9616 | 0.9643 |
+| p4-c2 | 04_ensemble | 2026-12-02T21:25:25+05:30 | learned blend weights: not justified (+0.0001, CI includes 0) | 0.9604 | 0.9632 |
+| p4-c3 | 04_ensemble | 2026-12-02T21:25:25+05:30 | class-weighted argmax: not justified (+0.0003, CI includes 0) | 0.9606 | 0.9634 |
+| p4-c4 | 04_ensemble | 2026-12-02T21:25:25+05:30 | learned blend + class weights: not justified (+0.0002) | 0.9604 | 0.9633 |
+| p4-c5 | 04_ensemble | 2026-12-02T21:25:25+05:30 | temperature scaling: rejected (log loss 0.1605 -> 0.4367) | 0.9603 | 0.9631 |
+| p4-c6 | 04_ensemble | NOT RUN | stacking: skipped by pre-registered condition (oracle gap 0.0061 < 0.010) | NOT RUN | NOT RUN |
 
 From Phase 2 on, Accuracy and Macro-F1 are aggregate out-of-fold scores on the 16,000 development rows (fixed folds). They are not holdout or leaderboard scores.
 
@@ -219,3 +226,44 @@ artifacts:            # paths (large binaries stay local/ignored)
 - **Confirmation holdout:** NOT EVALUATED
 - **Caveat:** 7 configurations were selected on the same folds, so the incumbent's score is optimistic.
 - **Recommendation:** advance to Phase 4. Details in `phases/03_iterative_optimization/ITERATION_REPORT.md`.
+
+---
+
+## Phase 4: Ensembling, Calibration & Decision Tuning
+
+- **Author:** Gauravsharma2711
+- **Timestamp:** 2026-12-02T21:25:25+05:30 (outer evaluation)
+- **Starting commit:** `62399b4f357178596e8c05248590a7f03bdbc2db` (main = origin/main, clean)
+- **Plan (written before fitting):** `phases/04_ensemble/PHASE4_PLAN.md`
+- **Data-manifest hash:** `e6e64f9c2998f72401b0a5bd374e3899e9cda8c2bf64152286fbbe8eec583c31`
+- **Split hash:** `58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548`
+- **Seeds:** split 42, model 0, bootstrap 0 (2,000 resamples)
+- **Environment:** Python 3.13.5; numpy 2.5.5, pandas 3.1.2, scipy 1.18.1, scikit-learn 1.9.1
+- **Source hashes (SHA-256, first 16 hex characters):** `src/factory_doctor/ensemble.py` 0d74831fea385403, `scripts/evaluate_phase4.py` 6ca3464df39e41b7, `scripts/verify_phase4.py` f4234b037a6077ba. Inner-prediction code version `p4-inner-1`.
+- **Candidate audit:** all 6 Phase 3 runs PASS. The shortlist is p3-002, p3-003 and p3-001. Diversity is low: probability correlation 0.990–0.999, disagreement 0.4–1.8%, oracle accuracy 0.9676 against 0.9603.
+- **Design:** nested cross-fitting on the saved 5 folds.
+  - **Inner OOF:** 4 inner fits per model per outer fold (60 fits) on the outer-training rows.
+  - **Rules:** fitted only on the inner OOF.
+  - **Outer base predictions:** the Phase 3 OOF predictions, with a fold-0 refit matching to a maximum difference of 5e-9.
+- **Commands:**
+  ```powershell
+  .\.venv\Scripts\python.exe scripts\evaluate_phase4.py audit
+  .\.venv\Scripts\python.exe scripts\evaluate_phase4.py spotcheck
+  .\.venv\Scripts\python.exe scripts\evaluate_phase4.py inner --candidate p3-002   # also p3-003, p3-001
+  .\.venv\Scripts\python.exe scripts\evaluate_phase4.py evaluate
+  .\.venv\Scripts\python.exe scripts\verify_phase4.py
+  ```
+- **Results (outer OOF, 16,000 development rows; macro-F1 / Accuracy / Δ macro-F1 vs c0 with CI / folds improved):**
+  - c0 p3-002 argmax: 0.9631 / 0.9603. **Selected.**
+  - c1 equal blend: 0.9643 / 0.9616, +0.0012 [+0.0001, +0.0022], 4/5. Not justified: below +0.003 and 3.6x inference cost.
+  - c2 learned blend: 0.9632 / 0.9604, +0.0001 [−0.0008, +0.0011], 3/5. Not justified.
+  - c3 class-weighted argmax: 0.9634 / 0.9606, +0.0003 [−0.0005, +0.0010], 4/5. Not justified.
+  - c4 blend + class weights: 0.9633 / 0.9604, +0.0002 [−0.0008, +0.0011], 3/5. Not justified.
+  - c5 temperature scaling: labels identical; held-out log loss 0.1605 → 0.4367 and Brier 0.0664 → 0.1693. **Rejected.**
+  - c6 stacking: NOT RUN (oracle gap 0.0061 < 0.010).
+- **Calibration finding:** the inner models (9,600 rows) train without early stopping, because scikit-learn's `early_stopping='auto'` only applies above 10,000 rows. They are overconfident: inner log loss at T=1 was 0.26–0.35, against 0.19 outer. The fitted T of about 2.9 therefore over-softened the outer predictions. This is not an alignment bug: inner accuracy was 0.961–0.968.
+- **Verification:** 54/54 PASS: rule units, label independence for outer folds 0 and 3, artifacts, byte-identical rerun of `evaluate`, raw SHA-256 and split checksum (`reports/phase04/phase4_verification.json`)
+- **Confirmation holdout:** NOT EVALUATED. **Test:** not used. **Submission:** none.
+- **Decision:** keep the single model p3-002. Frozen recipe: `phases/04_ensemble/FROZEN_RECIPE.md`. Report: `phases/04_ensemble/SELECTION_REPORT.md`.
+- **Caveat:** 13 configurations have now been scored on these development folds, so 0.9631 is optimistic.
+- **Next action:** Phase 5, Final Confirmation & Submission.

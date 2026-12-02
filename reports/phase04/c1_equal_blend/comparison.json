@@ -1,0 +1,49 @@
+{
+  "configuration": "c1_equal_blend",
+  "outer_oof_macro_f1": 0.9642892792992097,
+  "outer_oof_accuracy": 0.9615625,
+  "fold_macro_f1": [
+    0.9583985167211111,
+    0.9668561676483615,
+    0.9637339896856261,
+    0.9656545439867352,
+    0.9667788679842892
+  ],
+  "cv_macro_f1_std_folds": 0.003523500652461361,
+  "outer_log_loss": 0.15692344243619602,
+  "outer_brier": 0.06548499804184384,
+  "base_models": 3,
+  "fit_seconds_5fold_sum": 175.3,
+  "predict_seconds_5fold_sum": 1.295,
+  "delta_macro_f1": 0.0011616026615941522,
+  "delta_accuracy": 0.0013124999999999387,
+  "bootstrap_95ci": [
+    0.00012353338172976515,
+    0.0022374364149813997
+  ],
+  "mcnemar_p": 0.03341672160209761,
+  "folds_improved": 4,
+  "fold_deltas": [
+    -0.00129127220976899,
+    0.0034004039605520786,
+    0.0010072671541961897,
+    0.0013767462088529747,
+    0.0013084240911280798
+  ],
+  "class_f1_deltas": {
+    "healthy": 0.0023338920461248858,
+    "imbalance": 0.002050507091819753,
+    "misalignment": 0.0001899333581651952,
+    "bearing_fault": -3.5621530948604097e-05,
+    "looseness": 0.0012693023428096417
+  },
+  "inference_cost_ratio": 3.61731843575419,
+  "criteria": {
+    "delta_ge_0.003": false,
+    "ci_lower_gt_0": true,
+    "folds_improved_ge_4": true,
+    "no_class_drop_gt_0.01": true,
+    "inference_cost_ok": false
+  },
+  "decision": "not_justified"
+}

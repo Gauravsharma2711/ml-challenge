@@ -1,0 +1,6 @@
+,pred_healthy,pred_imbalance,pred_misalignment,pred_bearing_fault,pred_looseness
+true_healthy,4504,78,34,29,12
+true_imbalance,161,2981,14,0,0
+true_misalignment,49,14,2765,1,13
+true_bearing_fault,130,1,2,2787,20
+true_looseness,22,0,20,15,2348

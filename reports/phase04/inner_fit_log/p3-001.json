@@ -1,0 +1,147 @@
+{
+  "candidate": "p3-001",
+  "key": "6a67879142155eae0b3613d78a6ab6928699969d4fd57889f13a914e3159e273",
+  "total_seconds": 326.7,
+  "fits": [
+    {
+      "outer": 0,
+      "inner": 1,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 17.14
+    },
+    {
+      "outer": 0,
+      "inner": 2,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 16.22
+    },
+    {
+      "outer": 0,
+      "inner": 3,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 16.29
+    },
+    {
+      "outer": 0,
+      "inner": 4,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 16.1
+    },
+    {
+      "outer": 1,
+      "inner": 0,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 16.26
+    },
+    {
+      "outer": 1,
+      "inner": 2,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 16.3
+    },
+    {
+      "outer": 1,
+      "inner": 3,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 16.31
+    },
+    {
+      "outer": 1,
+      "inner": 4,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 16.62
+    },
+    {
+      "outer": 2,
+      "inner": 0,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 16.15
+    },
+    {
+      "outer": 2,
+      "inner": 1,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 16.71
+    },
+    {
+      "outer": 2,
+      "inner": 3,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 16.05
+    },
+    {
+      "outer": 2,
+      "inner": 4,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 16.49
+    },
+    {
+      "outer": 3,
+      "inner": 0,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 15.93
+    },
+    {
+      "outer": 3,
+      "inner": 1,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 16.08
+    },
+    {
+      "outer": 3,
+      "inner": 2,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 16.49
+    },
+    {
+      "outer": 3,
+      "inner": 4,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 16.07
+    },
+    {
+      "outer": 4,
+      "inner": 0,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 16.15
+    },
+    {
+      "outer": 4,
+      "inner": 1,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 16.48
+    },
+    {
+      "outer": 4,
+      "inner": 2,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 16.09
+    },
+    {
+      "outer": 4,
+      "inner": 3,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 16.74
+    }
+  ]
+}

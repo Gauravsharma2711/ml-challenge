@@ -1,0 +1,147 @@
+{
+  "candidate": "p3-003",
+  "key": "e634c809562ad9998a3eed445923d2e6c831277c72172481493d26d5fe06d96f",
+  "total_seconds": 440.7,
+  "fits": [
+    {
+      "outer": 0,
+      "inner": 1,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 22.85
+    },
+    {
+      "outer": 0,
+      "inner": 2,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 22.35
+    },
+    {
+      "outer": 0,
+      "inner": 3,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 22.73
+    },
+    {
+      "outer": 0,
+      "inner": 4,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 22.18
+    },
+    {
+      "outer": 1,
+      "inner": 0,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 21.58
+    },
+    {
+      "outer": 1,
+      "inner": 2,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 21.75
+    },
+    {
+      "outer": 1,
+      "inner": 3,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 21.96
+    },
+    {
+      "outer": 1,
+      "inner": 4,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 22.8
+    },
+    {
+      "outer": 2,
+      "inner": 0,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 21.39
+    },
+    {
+      "outer": 2,
+      "inner": 1,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 21.94
+    },
+    {
+      "outer": 2,
+      "inner": 3,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 21.64
+    },
+    {
+      "outer": 2,
+      "inner": 4,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 21.75
+    },
+    {
+      "outer": 3,
+      "inner": 0,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 21.66
+    },
+    {
+      "outer": 3,
+      "inner": 1,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 22.03
+    },
+    {
+      "outer": 3,
+      "inner": 2,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 21.55
+    },
+    {
+      "outer": 3,
+      "inner": 4,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 22.57
+    },
+    {
+      "outer": 4,
+      "inner": 0,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 21.78
+    },
+    {
+      "outer": 4,
+      "inner": 1,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 22.2
+    },
+    {
+      "outer": 4,
+      "inner": 2,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 21.91
+    },
+    {
+      "outer": 4,
+      "inner": 3,
+      "n_train": 9600,
+      "n_pred": 3200,
+      "seconds": 22.06
+    }
+  ]
+}

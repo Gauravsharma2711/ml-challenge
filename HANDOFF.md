@@ -4,73 +4,71 @@ Update this file on every push. Keep earlier handoffs in the history section bel
 
 ## Current state
 
-- **Current phase:** 3 of 5, Core Iterative Optimization. **Iteration 1 COMPLETE.** Publishing is waiting for the owner's manual commit and push.
+- **Current phase:** 4 of 5, Ensembling, Calibration & Decision Tuning. **COMPLETE.** Publishing is waiting for the owner's manual commit and push.
 - **Current owner:** Gauravsharma2711
 - **Branch:** `main` (remote `origin` = https://github.com/Gauravsharma2711/ml-challenge)
-- **Iteration 1 starting commit:** `ee348cc73a2f6678bfbaa65e433ea720c4f46338` (Phase 2). It was local-only when Phase 3 began and was on `origin/main` by the end of the iteration.
-- **Incumbent:** `configs/experiments/p3-002.json`. It has 69 features (baseline_v2's 22, order_spectrum 28, bearing_envelope 19) and the unchanged starter `HistGradientBoostingClassifier(max_iter=300, learning_rate=0.06, class_weight='balanced', random_state=0)`.
-- **Incumbent scores (5-fold OOF, 16,000 development rows):** **macro-F1 0.9631** and **Accuracy 0.9603**. Mean fold macro-F1 is 0.9631 ± 0.0022.
-- **Change from the previous incumbent** (baseline_v2, 0.8458 / 0.8441): +0.1173 macro-F1 and +0.1162 Accuracy. The gain comes from adding the order-spectrum family (+0.1107) and the bearing-envelope family (+0.0066).
-- **Confirmation holdout:** NOT EVALUATED. **Leaderboard:** nothing uploaded.
+- **Phase 4 starting commit:** `62399b4` (Phase 3, on `origin/main`)
+- **Best single model:** p3-002 (`configs/experiments/p3-002.json`). It has 69 features and `HistGradientBoostingClassifier(max_iter=300, learning_rate=0.06, class_weight='balanced', random_state=0)`.
+- **Selected pipeline:** **p3-002 alone with plain argmax.** No blend, calibration or decision rule.
+- **Measured (outer OOF, 16,000 development rows):** **macro-F1 0.9631** and **Accuracy 0.9603**, with fold std 0.0022. Same as Phase 3, because nothing was added.
+- **Frozen recipe:** `phases/04_ensemble/FROZEN_RECIPE.md`
+- **Confirmation holdout:** NOT EVALUATED. **Test set:** not used. **Leaderboard:** nothing uploaded.
 - **Data-manifest hash:** `e6e64f9c…` (unchanged). **Split hash:** `58b330a4…a548` (unchanged).
+
+## Phase 4 results (nested cross-fitting; details in `phases/04_ensemble/SELECTION_REPORT.md`)
+
+| Configuration | Macro-F1 | Accuracy | Δ vs c0 (95% CI) | Folds better | Decision |
+|---|---|---|---|---|---|
+| c0 p3-002 argmax | 0.9631 | 0.9603 | — | — | **kept** |
+| c1 equal blend of p3-002, p3-003, p3-001 | 0.9643 | 0.9616 | +0.0012 (+0.0001, +0.0022) | 4/5 | not justified: below +0.003, 3.6x cost |
+| c2 learned blend | 0.9632 | 0.9604 | +0.0001 (−0.0008, +0.0011) | 3/5 | not justified; weights unstable across folds |
+| c3 class-weighted argmax | 0.9634 | 0.9606 | +0.0003 (−0.0005, +0.0010) | 4/5 | not justified; weights unstable |
+| c4 blend + class weights | 0.9633 | 0.9604 | +0.0002 (−0.0008, +0.0011) | 3/5 | not justified |
+| c5 temperature scaling | 0.9631 | 0.9603 | 0 | 0/5 | rejected: held-out log loss 0.1605 → 0.4367 |
+| c6 stacking | — | — | — | — | skipped: oracle gap 0.6 pp < 1.0 pp |
+
+**Why calibration failed:** scikit-learn's `early_stopping='auto'` switches on only above 10,000 training rows. The 9,600-row inner fits ran all 300 iterations and were overconfident; the 12,800-row outer fits stopped early. The fitted temperature (about 2.9) corrected overconfidence the real models don't have. Phase 5 fits (16,000 and 20,000 rows) behave like the outer fits.
 
 ## Artifacts
 
 | What | Where |
 |---|---|
-| Plan written before the results (budget, policy) | `phases/03_iterative_optimization/ITERATION_PLAN.md` |
-| Iteration report | `phases/03_iterative_optimization/ITERATION_REPORT.md` |
-| Incumbent run | `reports/phase03/p3-002/` (metrics, OOF probabilities, class report, confusion matrix, comparison, slices) |
-| Alternatives for Phase 4 | `reports/phase03/p3-003/` (in-fold normalization), `reports/phase03/p3-006/` (lr 0.03) |
-| Previous incumbent (recoverable) | `configs/baseline_v2.json`, `reports/phase02/baseline_v2/` |
-| Reproducibility / verification | `reports/phase03/p3-002_reproducibility.json`, `reports/phase03/phase3_verification.json` (48/48) |
-
-## Rejected hypotheses (iteration 1)
-
-- **time_shape features (p3-004):** Δ −0.0000. Redundant once the harmonic features are present.
-- **class_weight=None (p3-005):** Δ −0.0005, better in only 2 of 5 folds. Balanced weighting is kept.
-- **lr 0.03 / max_iter 1000 (p3-006):** Δ −0.0001 with twice the iterations. The model is not step-limited.
-- **In-fold machine-type normalization (p3-003):** +0.0011, CI includes 0. Retained as an alternative, not rejected.
+| Plan (written before fitting) | `phases/04_ensemble/PHASE4_PLAN.md` |
+| Selection report | `phases/04_ensemble/SELECTION_REPORT.md` |
+| Frozen Phase 5 recipe | `phases/04_ensemble/FROZEN_RECIPE.md` |
+| Candidate audit, reuse spot-check, inner fit logs | `reports/phase04/candidate_audit.json`, `outer_reuse_spotcheck.json`, `inner_fit_log/` |
+| Per-configuration outer predictions and reports | `reports/phase04/<config>/` (outer_oof_predictions, metrics, class report, confusion matrix, comparison, slices) |
+| Ablation and selection | `reports/phase04/ablation_report.csv`, `reports/phase04/selection.json` |
+| Verification | `reports/phase04/phase4_verification.json` (54/54 PASS, including a byte-identical rerun) |
+| Inner OOF probabilities (git-ignored, regenerable) | `cache/phase04/inner_*.npz` |
 
 ## For the next teammate
 
 1. `git pull --ff-only` on `main`, set up `.venv` from `requirements.txt`, and set `FACTORY_DOCTOR_DATA_DIR`.
-2. Check that these pass:
-   - `scripts\verify_inputs.py --reports-dir $env:TEMP\fd_check` (manifest hash must match)
-   - `scripts\verify_splits.py` (48/48)
-   - `scripts\verify_phase2.py` (61/61)
-   - `scripts\verify_phase3.py` with the arguments in EXPERIMENT_LOG.md (48/48)
-   These rewrite their JSON reports. Revert with `git checkout -- <file>` if only `run_at` changed.
-3. **Compute:**
-   - Feature extraction for the incumbent's 69 features takes about 11–14 s per 20,000 rows.
-   - A 5-fold fit takes about 1 minute on CPU; peak memory is about 333 MB.
-   - `cache/features/` (git-ignored) makes reruns faster.
+2. Check that these pass: `scripts\verify_inputs.py --reports-dir $env:TEMP\fd_check`, `scripts\verify_splits.py` (48/48), and `scripts\verify_phase4.py`. These rewrite their JSON reports; revert with `git checkout -- <file>` if only `run_at` changed.
+3. **Compute:** regenerating Phase 4 inner predictions takes about 5–7 minutes per model (20 fits each). `evaluate` and `verify_phase4.py` reuse them from `cache/phase04/`; `verify_phase4.py` reruns `evaluate` and takes several minutes.
+4. Follow `phases/04_ensemble/FROZEN_RECIPE.md` exactly in Phase 5.
 
 ## Limitations
 
-- **Optimism:** 7 configurations were selected on the same development folds, so the incumbent's score is optimistic. Phase 5's one-time holdout evaluation is the unbiased check.
+- **Optimism:** 13 configurations (Phase 3 and 4) were scored on the same development folds, so 0.9631 is optimistic. Phase 5's one-time holdout evaluation is the unbiased check.
+- **Inner/outer mismatch:** inner models (9,600 rows) train without early stopping, outer ones with it. This invalidated temperature scaling and may slightly understate c2–c4. It does not change the decision, because the equal blend (c1) learns nothing from inner fits and still falls short. Future nested work should set `early_stopping` explicitly.
 - **Reproducibility:** verified on one machine only.
-- **Remaining weak spots:** bearing_fault recall at motor_base is 0.899 (n = 897), 165 imbalance rows are predicted healthy, and 128 bearing_fault rows are predicted healthy. About 1% of training labels are noisy (per the organizer); no rows were relabelled.
+- **Remaining weak spots (unchanged):** bearing_fault recall at motor_base is 0.899, and healthy is confused with imbalance and bearing_fault. About 1% of training labels are noisy.
 
 ## Blockers / open issues
 
-- The GitHub repository is **public** (rechecked at the start of Phase 3, 2026-12-02). This push adds the modelling code and OOF predictions, and competition rules forbid sharing code between teams. **Make it private before pushing.**
-
-## Remaining hypotheses (ranked)
-
-1. **Envelope in a second, lower band** (for example 250–600 Hz), for motor_base bearing faults.
-2. **1X amplitude normalized by load or power**, for imbalance → healthy errors.
-3. **LightGBM or XGBoost**, only with a clear hypothesis and an updated, pinned `requirements.txt`.
-4. **Compact 1D CNN on the log spectrum.** Higher compute; only if Phase 4 diversity is insufficient.
+- The GitHub repository is **public** (rechecked at the start of Phase 4, 2026-12-02). Competition rules forbid sharing code between teams. **Make it private before pushing.**
 
 ## Recommendation and next action
 
-**Advance to Phase 4 of 5, Ensembling.**
+**Next action: Phase 5 of 5, Final Confirmation & Submission.** Follow `phases/04_ensemble/FROZEN_RECIPE.md`:
 
-- The iteration budget is used up, and the last four changes gave no reliable gain.
-- Complementary candidate OOF predictions exist on identical rows and folds: p3-002, p3-003 and p3-006.
+1. Fit on the 16,000 development rows and evaluate the confirmation holdout once.
+2. Refit on all 20,000 rows.
+3. Predict the test rows in their original order and validate the submission format.
 
-Start Phase 4 only when separately authorized. If another Phase 3 iteration is preferred instead, start with hypothesis 1 above.
+Start Phase 5 only when separately authorized.
 
 ## Handoff history
 

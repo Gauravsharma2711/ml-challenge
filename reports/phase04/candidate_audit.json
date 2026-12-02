@@ -1,0 +1,237 @@
+{
+  "generated_at": "2026-12-02T20:50:05+05:30",
+  "all_pass": true,
+  "candidates": [
+    {
+      "candidate": "p3-001",
+      "oof_checks": [],
+      "labels_match_train_csv": true,
+      "metrics_recompute": true,
+      "recomputed_oof_macro_f1": 0.956529348482335,
+      "recomputed_oof_accuracy": 0.953,
+      "input_manifest_match": true,
+      "split_hash_match": true,
+      "config_hash_match": true,
+      "source_snapshot": "184fcac2103dda2e1c6dd9be0f34d267549ed26a469f79924173af8697b20425",
+      "prob_bounds_ok": true,
+      "max_abs_row_sum_error": 1.3999999826097564e-08,
+      "pred_equals_argmax": true,
+      "training_boundary": "each row predicted by a model fit on the other 4 development folds (Phase 2/3 harness)",
+      "pass": true
+    },
+    {
+      "candidate": "p3-002",
+      "oof_checks": [],
+      "labels_match_train_csv": true,
+      "metrics_recompute": true,
+      "recomputed_oof_macro_f1": 0.9631276766376156,
+      "recomputed_oof_accuracy": 0.96025,
+      "input_manifest_match": true,
+      "split_hash_match": true,
+      "config_hash_match": true,
+      "source_snapshot": "49e7786c7a623e9ae6be3cf32afc0ef93e8b48be0432b8b53f85bd7700154325",
+      "prob_bounds_ok": true,
+      "max_abs_row_sum_error": 9.699999914403179e-09,
+      "pred_equals_argmax": true,
+      "training_boundary": "each row predicted by a model fit on the other 4 development folds (Phase 2/3 harness)",
+      "pass": true
+    },
+    {
+      "candidate": "p3-003",
+      "oof_checks": [],
+      "labels_match_train_csv": true,
+      "metrics_recompute": true,
+      "recomputed_oof_macro_f1": 0.9642190549076567,
+      "recomputed_oof_accuracy": 0.9615625,
+      "input_manifest_match": true,
+      "split_hash_match": true,
+      "config_hash_match": true,
+      "source_snapshot": "b68f0eafa58db0bd16b64ef089c6d6921fde75179a849b2e9131e5deb04bf3f1",
+      "prob_bounds_ok": true,
+      "max_abs_row_sum_error": 1.2000000104706032e-08,
+      "pred_equals_argmax": true,
+      "training_boundary": "each row predicted by a model fit on the other 4 development folds (Phase 2/3 harness)",
+      "pass": true
+    },
+    {
+      "candidate": "p3-004",
+      "oof_checks": [],
+      "labels_match_train_csv": true,
+      "metrics_recompute": true,
+      "recomputed_oof_macro_f1": 0.9631040923873968,
+      "recomputed_oof_accuracy": 0.96025,
+      "input_manifest_match": true,
+      "split_hash_match": true,
+      "config_hash_match": true,
+      "source_snapshot": "66c1bfa028f670ac63a1686a20675bc3da8d2e2cd6f31ad8e5c782ab75a955b2",
+      "prob_bounds_ok": true,
+      "max_abs_row_sum_error": 1.1000000021965661e-08,
+      "pred_equals_argmax": true,
+      "training_boundary": "each row predicted by a model fit on the other 4 development folds (Phase 2/3 harness)",
+      "pass": true
+    },
+    {
+      "candidate": "p3-005",
+      "oof_checks": [],
+      "labels_match_train_csv": true,
+      "metrics_recompute": true,
+      "recomputed_oof_macro_f1": 0.9625796234428311,
+      "recomputed_oof_accuracy": 0.9598125,
+      "input_manifest_match": true,
+      "split_hash_match": true,
+      "config_hash_match": true,
+      "source_snapshot": "2c120b15e3d5d86fb16e736f1fa683e7d27494147166c7e383a108436ce0a9a7",
+      "prob_bounds_ok": true,
+      "max_abs_row_sum_error": 1.1999999882661427e-08,
+      "pred_equals_argmax": true,
+      "training_boundary": "each row predicted by a model fit on the other 4 development folds (Phase 2/3 harness)",
+      "pass": true
+    },
+    {
+      "candidate": "p3-006",
+      "oof_checks": [],
+      "labels_match_train_csv": true,
+      "metrics_recompute": true,
+      "recomputed_oof_macro_f1": 0.9630089679998461,
+      "recomputed_oof_accuracy": 0.96025,
+      "input_manifest_match": true,
+      "split_hash_match": true,
+      "config_hash_match": true,
+      "source_snapshot": "ef00a53e69adc033130fe84b227907f8f4a66b44260d9a3c456c46ef14057a52",
+      "prob_bounds_ok": true,
+      "max_abs_row_sum_error": 1.400000004814217e-08,
+      "pred_equals_argmax": true,
+      "training_boundary": "each row predicted by a model fit on the other 4 development folds (Phase 2/3 harness)",
+      "pass": true
+    }
+  ],
+  "pairwise_diversity": [
+    {
+      "a": "p3-001",
+      "b": "p3-002",
+      "disagreement": 0.0166875,
+      "error_jaccard": 0.6783555018137848,
+      "oracle_accuracy": 0.9649375,
+      "prob_correlation": 0.9909193268287133
+    },
+    {
+      "a": "p3-001",
+      "b": "p3-003",
+      "disagreement": 0.0178125,
+      "error_jaccard": 0.656969696969697,
+      "oracle_accuracy": 0.966125,
+      "prob_correlation": 0.9898059461313947
+    },
+    {
+      "a": "p3-001",
+      "b": "p3-004",
+      "disagreement": 0.0170625,
+      "error_jaccard": 0.6743063932448733,
+      "oracle_accuracy": 0.9650625,
+      "prob_correlation": 0.9907253307075782
+    },
+    {
+      "a": "p3-001",
+      "b": "p3-005",
+      "disagreement": 0.0178125,
+      "error_jaccard": 0.6646778042959427,
+      "oracle_accuracy": 0.9651875,
+      "prob_correlation": 0.9899522767861499
+    },
+    {
+      "a": "p3-001",
+      "b": "p3-006",
+      "disagreement": 0.0160625,
+      "error_jaccard": 0.6906211936662606,
+      "oracle_accuracy": 0.9645625,
+      "prob_correlation": 0.9911198317072111
+    },
+    {
+      "a": "p3-002",
+      "b": "p3-003",
+      "disagreement": 0.0088125,
+      "error_jaccard": 0.8,
+      "oracle_accuracy": 0.96525,
+      "prob_correlation": 0.9977949666687965
+    },
+    {
+      "a": "p3-002",
+      "b": "p3-004",
+      "disagreement": 0.005,
+      "error_jaccard": 0.8844444444444445,
+      "oracle_accuracy": 0.9626875,
+      "prob_correlation": 0.9992285602599357
+    },
+    {
+      "a": "p3-002",
+      "b": "p3-005",
+      "disagreement": 0.0085,
+      "error_jaccard": 0.809052333804809,
+      "oracle_accuracy": 0.96425,
+      "prob_correlation": 0.9979485548046401
+    },
+    {
+      "a": "p3-002",
+      "b": "p3-006",
+      "disagreement": 0.004375,
+      "error_jaccard": 0.8985074626865671,
+      "oracle_accuracy": 0.962375,
+      "prob_correlation": 0.9994317534330887
+    },
+    {
+      "a": "p3-003",
+      "b": "p3-004",
+      "disagreement": 0.0086875,
+      "error_jaccard": 0.8025936599423631,
+      "oracle_accuracy": 0.9651875,
+      "prob_correlation": 0.9978081116439181
+    },
+    {
+      "a": "p3-003",
+      "b": "p3-005",
+      "disagreement": 0.009875,
+      "error_jaccard": 0.7818696883852692,
+      "oracle_accuracy": 0.9655,
+      "prob_correlation": 0.9970668867267469
+    },
+    {
+      "a": "p3-003",
+      "b": "p3-006",
+      "disagreement": 0.0081875,
+      "error_jaccard": 0.8130434782608695,
+      "oracle_accuracy": 0.9649375,
+      "prob_correlation": 0.9980621635756254
+    },
+    {
+      "a": "p3-004",
+      "b": "p3-005",
+      "disagreement": 0.00975,
+      "error_jaccard": 0.7863128491620112,
+      "oracle_accuracy": 0.9648125,
+      "prob_correlation": 0.9978500038967556
+    },
+    {
+      "a": "p3-004",
+      "b": "p3-006",
+      "disagreement": 0.0055,
+      "error_jaccard": 0.8705882352941177,
+      "oracle_accuracy": 0.963,
+      "prob_correlation": 0.9993110106917318
+    },
+    {
+      "a": "p3-005",
+      "b": "p3-006",
+      "disagreement": 0.00875,
+      "error_jaccard": 0.806497175141243,
+      "oracle_accuracy": 0.9643125,
+      "prob_correlation": 0.9981392829073789
+    }
+  ],
+  "shortlist": [
+    "p3-002",
+    "p3-003",
+    "p3-001"
+  ],
+  "shortlist_oracle_accuracy": 0.967625,
+  "reference_accuracy": 0.96025
+}

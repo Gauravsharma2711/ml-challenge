@@ -24,6 +24,9 @@ Single-label classification of machine vibration (1 s, 2048 samples @ 2048 Hz, i
 | `src/factory_doctor/{order_spectrum,bearing_envelope,time_shape}.py` | Phase 3 per-row feature families (composite sets in `features.py`) |
 | `scripts/run_experiment.py` | Runs one experiment and compares it with the incumbent (paired stats, pre-registered policy, slices) → `reports/phase03/<id>/` |
 | `scripts/verify_phase3.py` | Phase 3 checks (known signals, bounds, leakage, artifacts, integrity) |
+| `src/factory_doctor/ensemble.py` | Phase 4 blend, class-weighted argmax, temperature and stacking rules (pure functions) |
+| `scripts/evaluate_phase4.py` | Phase 4 audit, inner cross-fitting, outer evaluation and selection → `reports/phase04/` |
+| `scripts/verify_phase4.py` | Phase 4 checks (rule units, label independence, artifacts, reproducibility rerun, integrity) |
 | `reports/` | Input manifest (SHA-256), setup verification JSON + summary |
 | `submissions/` | Future submission CSVs |
 | `phases/01…05/` | Phase objectives, deliverables, exit criteria |

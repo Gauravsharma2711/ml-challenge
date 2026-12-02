@@ -1,0 +1,23 @@
+{
+  "pass": true,
+  "results": [
+    {
+      "candidate": "p3-002",
+      "outer_fold": 0,
+      "max_abs_prob_diff_vs_saved": 4.99886088078938e-09,
+      "identical_labels": true
+    },
+    {
+      "candidate": "p3-003",
+      "outer_fold": 0,
+      "max_abs_prob_diff_vs_saved": 4.998255365151749e-09,
+      "identical_labels": true
+    },
+    {
+      "candidate": "p3-001",
+      "outer_fold": 0,
+      "max_abs_prob_diff_vs_saved": 4.999523128823569e-09,
+      "identical_labels": true
+    }
+  ]
+}
