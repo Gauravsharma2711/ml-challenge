@@ -19,6 +19,13 @@ Append-only. Never delete or rewrite earlier entries; add a correction entry ins
 | p2-002 | 02_baseline | 2026-12-02T19:47:08+05:30 | baseline_v1 (faithful starter features + starter HGB) | 0.8425 | 0.8443 |
 | p2-003 | 02_baseline | 2026-12-02T19:47:40+05:30 | baseline_v2 (true RMS + crest/true RMS); provisional incumbent; within noise vs v1 | 0.8441 | 0.8458 |
 | p2-004 | 02_baseline | 2026-12-02T19:50:37+05:30 | Reproducibility rerun of baseline_v2: identical predictions and metrics | 0.8441 | 0.8458 |
+| p3-001 | 03_iterative_optimization | 2026-12-02T20:00:47+05:30 | + order_spectrum (28): accepted (+0.1107, 5/5 folds) | 0.9530 | 0.9565 |
+| p3-002 | 03_iterative_optimization | 2026-12-02T20:04:41+05:30 | + bearing_envelope (19): accepted, **incumbent** (+0.0066, 5/5 folds) | 0.9603 | 0.9631 |
+| p3-003 | 03_iterative_optimization | 2026-12-02T20:09:06+05:30 | in-fold machine_type x mount normalization: retained as alternative (+0.0011, CI includes 0) | 0.9616 | 0.9642 |
+| p3-004 | 03_iterative_optimization | 2026-12-02T20:13:08+05:30 | + time_shape (7): rejected (-0.0000) | 0.9603 | 0.9631 |
+| p3-005 | 03_iterative_optimization | 2026-12-02T20:17:26+05:30 | class_weight None: rejected (-0.0005) | 0.9598 | 0.9626 |
+| p3-006 | 03_iterative_optimization | 2026-12-02T20:20:54+05:30 | lr 0.03 / max_iter 1000: rejected (-0.0001) | 0.9603 | 0.9630 |
+| p3-ab1 | 03_iterative_optimization | 2026-12-02T20:25:14+05:30 | ablation: p3-002 minus order_spectrum (-0.1109) | 0.8516 | 0.8523 |
 
 From Phase 2 on, Accuracy and Macro-F1 are aggregate out-of-fold scores on the 16,000 development rows (fixed folds). They are not holdout or leaderboard scores.
 
@@ -177,3 +184,38 @@ status: NOT RUN       # NOT RUN | RUNNING | COMPLETE | FAILED
 decision: pending     # pending | promote | reject (+ tradeoffs)
 artifacts:            # paths (large binaries stay local/ignored)
 ```
+
+---
+
+## Phase 3, iteration 1: running log (one line per experiment as it completes; full entry below when the iteration closes)
+
+- **p3-001** · order_spectrum (+28 features) on baseline_v2 · OOF macro-F1 0.9565 / Acc 0.9530 vs incumbent baseline_v2 0.8458 / 0.8441 · Δ +0.1107 (CI +0.1057..+0.1159), 5/5 folds, no class drops, cost 1.8x · **policy: accept** (provisional; ablation and rerun pending)
+- **p3-002** · bearing_envelope (+19) on p3-001 · OOF macro-F1 0.9631 / Acc 0.9603 vs p3-001 0.9565 / 0.9530 · Δ +0.0066 (CI +0.0047..+0.0084), 5/5 folds, bearing_fault F1 +0.023, healthy +0.011, max class drop -0.001, cost 1.43x · **policy: accept** (provisional; ablation and rerun pending)
+- **p3-003** · in-fold machine_type x mount median normalization of 6 amplitudes (model wrapper) on p3-002 · OOF macro-F1 0.9642 / Acc 0.9616 vs p3-002 0.9631 / 0.9603 · Δ +0.0011 (CI -0.0002..+0.0024), 4/5 folds, cost 1.09x · **policy: retain_as_alternative** (CI includes 0). Replaces the planned p3-003 combination run, which p3-002 already covers.
+- **p3-004** · time_shape (+7) on p3-002 · OOF macro-F1 0.9631 / Acc 0.9603 vs p3-002 0.9631 / 0.9603 · Δ -0.0000 (CI -0.0010..+0.0010), 3/5 folds, cost 1.16x · **policy: reject** (no gain; looseness is already captured by the order features)
+- **p3-005** · class_weight None (model only) on p3-002 features · OOF macro-F1 0.9626 / Acc 0.9598 vs p3-002 0.9631 / 0.9603 · Δ -0.0005 (CI -0.0019..+0.0007), 2/5 folds · **policy: reject**; balanced weighting kept. (Its 0.28x cost ratio is not comparable: features came from the cache.)
+- **p3-006** · HGB lr 0.03 / max_iter 1000 (model only) on p3-002 features · OOF macro-F1 0.9630 / Acc 0.9603 vs p3-002 · Δ -0.0001 (CI -0.0010..+0.0009), 3/5 folds, about 2x iterations (120-140 vs 59-74) · **policy: reject** (not step-limited). Budget of 6 used up.
+- **p3-ab1** (ablation, not budget) · p3-002 minus order_spectrum · OOF macro-F1 0.8523 / Acc 0.8516 · Δ -0.1109 vs p3-002, 0/5 folds: removing the order family loses its whole gain. The envelope ablation (p3-002 minus envelope) is p3-001: -0.0066.
+- **Reproducibility** · p3-002 rerun with --no-cache: identical predictions, max probability difference 0.0, identical folds and iterations (`reports/phase03/p3-002_reproducibility.json`)
+
+### Phase 3 iteration 1: closing summary
+
+- **Author:** Gauravsharma2711
+- **Starting commit:** `ee348cc73a2f6678bfbaa65e433ea720c4f46338` (on origin/main by the end of the iteration)
+- **Plan:** `phases/03_iterative_optimization/ITERATION_PLAN.md`, written before any result
+- **Data-manifest hash:** `e6e64f9c2998f72401b0a5bd374e3899e9cda8c2bf64152286fbbe8eec583c31`
+- **Split hash:** `58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548`
+- **Seeds:** split 42, model 0
+- **Environment:** Python 3.13.5; numpy 2.5.5, pandas 3.1.2, scipy 1.18.1, scikit-learn 1.9.1
+- **Config and source hashes:** in each `reports/phase03/<id>/metrics.json`
+- **Commands:**
+  ```powershell
+  .\.venv\Scripts\python.exe scripts\run_experiment.py --config configs\experiments\<id>.json --incumbent <incumbent run dir> [--no-cache]
+  .\.venv\Scripts\python.exe scripts\verify_phase3.py --configs configs\experiments\p3-001.json configs\experiments\p3-004.json --runs reports\phase03\p3-001 ... reports\phase03\p3-ab1   # 48/48 PASS
+  ```
+- **Incumbent:** p3-002, OOF macro-F1 **0.9631** and Accuracy **0.9603**. That is +0.1173 / +0.1162 over baseline_v2, and every class improves.
+- **Class F1:** healthy 0.9436, imbalance 0.9549, misalignment 0.9739, bearing_fault 0.9657, looseness 0.9775
+- **Reproducibility:** bit-identical rerun on the same machine
+- **Confirmation holdout:** NOT EVALUATED
+- **Caveat:** 7 configurations were selected on the same folds, so the incumbent's score is optimistic.
+- **Recommendation:** advance to Phase 4. Details in `phases/03_iterative_optimization/ITERATION_REPORT.md`.

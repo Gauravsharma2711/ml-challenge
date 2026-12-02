@@ -1,6 +1,6 @@
 # Phase 3 — Iterative optimization
 
-**Status:** NOT STARTED (requires separate authorization)
+**Status:** Iteration 1 COMPLETE (2026-12-02). Incumbent p3-002 (OOF macro-F1 0.9631, Accuracy 0.9603). See [ITERATION_PLAN.md](ITERATION_PLAN.md) and [ITERATION_REPORT.md](ITERATION_REPORT.md).
 
 **Objective:** Improve macro-F1 one hypothesis at a time (order-tracked harmonics, half-orders, envelope spectrum at bearing frequencies, machine-type normalization, alternative models).
 

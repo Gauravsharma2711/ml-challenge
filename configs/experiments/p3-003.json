@@ -1,0 +1,47 @@
+{
+  "name": "p3-003",
+  "version": 1,
+  "parent": "p3-002",
+  "hypothesis": "'Strong 1X' is relative to each machine type/mount's normal level; amplitudes normalized by training-fold group medians reduce imbalance<->healthy confusion (165 imbalance->healthy, 88 healthy->imbalance under p3-002).",
+  "change": "Model wrapper adds log(value / training-fold median per machine_type x sensor_mount) for rms, os_amp_o1x, os_amp_o2x, os_amp_o3x, os_floor, be_env_rms; features and HGB params otherwise unchanged. Replaces the planned p3-003 combination run, which p3-002 already covers.",
+  "features": {
+    "set": "composite",
+    "variant": "v2_true_rms",
+    "batch_rows": 1000,
+    "include_baseline": true,
+    "families": [
+      "order_spectrum",
+      "bearing_envelope"
+    ]
+  },
+  "model": {
+    "class": "factory_doctor.models.GroupNormalizedHGB",
+    "params": {
+      "value_cols": [
+        "rms",
+        "os_amp_o1x",
+        "os_amp_o2x",
+        "os_amp_o3x",
+        "os_floor",
+        "be_env_rms"
+      ],
+      "eps": 1e-06,
+      "min_group_rows": 50,
+      "hgb_params": {
+        "max_iter": 300,
+        "learning_rate": 0.06,
+        "class_weight": "balanced",
+        "random_state": 0
+      }
+    }
+  },
+  "split_hash": "58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548",
+  "class_order": [
+    "healthy",
+    "imbalance",
+    "misalignment",
+    "bearing_fault",
+    "looseness"
+  ],
+  "evaluation": "5-fold OOF on development partition (configs/evaluation.json)"
+}

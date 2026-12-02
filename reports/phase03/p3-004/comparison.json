@@ -1,0 +1,59 @@
+{
+  "candidate": "p3-004",
+  "incumbent": "reports/phase03/p3-002",
+  "hypothesis": "Time-domain shape indicators (peak-to-peak, asymmetry, pos/neg peak ratio, clip fraction, impulse/shape/margin factors) add information on clipped/lopsided (looseness) and impulsive (bearing) waveforms beyond spectral features.",
+  "change": "Add time_shape family (7 features) to p3-002 features; model unchanged.",
+  "incumbent_oof_macro_f1": 0.9631276766376156,
+  "candidate_oof_macro_f1": 0.9631040923873968,
+  "incumbent_oof_accuracy": 0.96025,
+  "candidate_oof_accuracy": 0.96025,
+  "paired": {
+    "cand_correct_inc_wrong": 39,
+    "inc_correct_cand_wrong": 39,
+    "mcnemar_exact_p": 1.0,
+    "bootstrap_delta_mean": -2.4867551144087062e-05,
+    "bootstrap_95ci": [
+      -0.0010217133188265225,
+      0.0009617267165558765
+    ]
+  },
+  "delta_oof_macro_f1": -2.3584250218755543e-05,
+  "delta_oof_accuracy": 0.0,
+  "fold_deltas": [
+    -0.0008742242433219527,
+    0.0002972098344541374,
+    0.0008014728263304738,
+    -0.0006242117489243526,
+    0.00027431188096915804
+  ],
+  "folds_improved": 3,
+  "class_f1_deltas": {
+    "healthy": 5.176431132414283e-05,
+    "imbalance": -0.00034990734302198234,
+    "misalignment": 0.0007407024166625753,
+    "bearing_fault": -0.00014329248420141827,
+    "looseness": -0.0004171881518565401
+  },
+  "cost_seconds": {
+    "incumbent": 73.142,
+    "candidate": 85.205,
+    "ratio": 1.16492576084876
+  },
+  "criteria": {
+    "delta_ge_min": false,
+    "ci_lower_gt_0": false,
+    "folds_improved_ge_4": false,
+    "no_class_drop_gt_0.01": true,
+    "cost_ok": true
+  },
+  "policy_decision": "reject",
+  "policy": {
+    "min_delta": 0.003,
+    "min_folds_improved": 4,
+    "max_class_drop": 0.01,
+    "max_cost_ratio": 5.0,
+    "large_delta_cost_exempt": 0.01,
+    "bootstrap": 2000,
+    "seed": 0
+  }
+}

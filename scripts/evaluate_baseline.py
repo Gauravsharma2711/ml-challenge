@@ -25,7 +25,7 @@ import pandas as pd  # noqa: E402
 
 from factory_doctor import evaluation as ev  # noqa: E402
 from factory_doctor.data import load_dataset  # noqa: E402
-from factory_doctor.features import FEATURE_CODE_VERSION, FEATURE_COLUMNS, load_or_extract  # noqa: E402
+from factory_doctor.features import COMPOSITE_CODE_VERSION, FEATURE_CODE_VERSION, feature_names_for, load_or_extract  # noqa: E402
 from factory_doctor.splits import config_hash  # noqa: E402
 
 
@@ -56,7 +56,7 @@ def main() -> int:
     t0 = time.perf_counter()
     feats, cache_info = load_or_extract(ds, "train", cfg["features"], manifest_hash, use_cache=not args.no_cache)
     feat_seconds = time.perf_counter() - t0
-    if list(feats.columns) != FEATURE_COLUMNS:
+    if list(feats.columns) != feature_names_for(cfg["features"]):
         raise ev.EvaluationError("feature columns differ from the documented order")
     labels = ds.meta.set_index("row_index")["label"]
 
@@ -89,6 +89,8 @@ def main() -> int:
             "config_path": cfg_path.as_posix() if not cfg_path.is_absolute() else cfg_path.name,
             "config_sha256": config_hash(cfg), "input_manifest_hash": manifest_hash,
             "split_hash": split_manifest["split_hash"], "feature_code_version": FEATURE_CODE_VERSION,
+            "composite_code_version": COMPOSITE_CODE_VERSION if cfg["features"].get("set") == "composite" else None,
+            "n_features": int(feats.shape[1]),
             "feature_cache_key": cache_info["cache_key"], "source_snapshot_sha256": ev.source_snapshot_hash(),
             "git": ev.git_state(), "seed_split": 42, "seed_model": cfg["model"].get("params", {}).get("random_state"),
             "python": sys.version.split()[0], "platform": platform.platform(),

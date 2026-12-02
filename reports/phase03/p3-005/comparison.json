@@ -1,0 +1,59 @@
+{
+  "candidate": "p3-005",
+  "incumbent": "reports/phase03/p3-002",
+  "hypothesis": "class_weight='balanced' is not optimal for macro-F1 at this feature level (classes are only moderately imbalanced: 15-29%).",
+  "change": "HGB class_weight='balanced' -> None; features (p3-002) and all other params unchanged.",
+  "incumbent_oof_macro_f1": 0.9631276766376156,
+  "candidate_oof_macro_f1": 0.9625796234428311,
+  "incumbent_oof_accuracy": 0.96025,
+  "candidate_oof_accuracy": 0.9598125,
+  "paired": {
+    "cand_correct_inc_wrong": 64,
+    "inc_correct_cand_wrong": 71,
+    "mcnemar_exact_p": 0.6057422651905522,
+    "bootstrap_delta_mean": -0.0005448599223902864,
+    "bootstrap_95ci": [
+      -0.0018636861360214086,
+      0.0007344573651202366
+    ]
+  },
+  "delta_oof_macro_f1": -0.0005480531947844591,
+  "delta_oof_accuracy": -0.0004375000000000906,
+  "fold_deltas": [
+    -0.0030491455281237423,
+    -0.0005240387682877712,
+    -0.0023783870578345523,
+    0.0017270734933720888,
+    0.0014857713329912148
+  ],
+  "folds_improved": 2,
+  "class_f1_deltas": {
+    "healthy": 2.2511368240940577e-05,
+    "imbalance": 0.0014077801545685498,
+    "misalignment": -0.0014390443452024781,
+    "bearing_fault": -0.0005734808831605598,
+    "looseness": -0.00215803226836897
+  },
+  "cost_seconds": {
+    "incumbent": 73.142,
+    "candidate": 20.315,
+    "ratio": 0.27774739547729077
+  },
+  "criteria": {
+    "delta_ge_min": false,
+    "ci_lower_gt_0": false,
+    "folds_improved_ge_4": false,
+    "no_class_drop_gt_0.01": true,
+    "cost_ok": true
+  },
+  "policy_decision": "reject",
+  "policy": {
+    "min_delta": 0.003,
+    "min_folds_improved": 4,
+    "max_class_drop": 0.01,
+    "max_cost_ratio": 5.0,
+    "large_delta_cost_exempt": 0.01,
+    "bootstrap": 2000,
+    "seed": 0
+  }
+}

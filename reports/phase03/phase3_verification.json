@@ -1,0 +1,331 @@
+{
+  "run_at": "2026-12-02T20:36:59+05:30",
+  "result": "PASS",
+  "checks_total": 48,
+  "failures": 0,
+  "confirmation_holdout": "NOT EVALUATED",
+  "configs": [
+    "configs/experiments/p3-001.json",
+    "configs/experiments/p3-004.json"
+  ],
+  "runs": [
+    "reports/phase03/p3-001",
+    "reports/phase03/p3-002",
+    "reports/phase03/p3-003",
+    "reports/phase03/p3-004",
+    "reports/phase03/p3-005",
+    "reports/phase03/p3-006",
+    "reports/phase03/p3-ab1"
+  ],
+  "checks": [
+    {
+      "check": "order: 1X amplitude of a 0.3 g tone at non-integer 25.5 Hz within Hann scalloping (0.25-0.31)",
+      "status": "PASS",
+      "expected": [
+        0.25,
+        0.31
+      ],
+      "observed": 0.2546485960483551
+    },
+    {
+      "check": "order: on-bin 2X (51 Hz) amplitude 0.1 g within 2%",
+      "status": "PASS",
+      "expected": 0.1,
+      "observed": 0.10000000149011612
+    },
+    {
+      "check": "order: 2X/1X ratio reflects 0.1/0.3 (0.30-0.40)",
+      "status": "PASS",
+      "expected": [
+        0.3,
+        0.4
+      ],
+      "observed": 0.3926964858453074
+    },
+    {
+      "check": "order: absent 5X near zero",
+      "status": "PASS",
+      "expected": "< 0.01",
+      "observed": 6.503920957356968e-08
+    },
+    {
+      "check": "order: 2X-to-hum distance = |51 - 50| = 1 Hz",
+      "status": "PASS",
+      "expected": 1.0,
+      "observed": 1.0
+    },
+    {
+      "check": "order: pure DC offset gives no order amplitude (mean removed; DC bin excluded)",
+      "status": "PASS",
+      "expected": "< 1e-6",
+      "observed": 0.0
+    },
+    {
+      "check": "order: Nyquist bin not doubled (unit Nyquist tone reads 1.0 with boxcar)",
+      "status": "PASS",
+      "expected": 1.0,
+      "observed": 1.0
+    },
+    {
+      "check": "order: window beyond Nyquist raises instead of reading wrong bins",
+      "status": "PASS",
+      "expected": "outside",
+      "observed": "frequency window outside [1, 1023] Hz for rows [0] (f = [1030.0] Hz)"
+    },
+    {
+      "check": "order: window touching DC raises",
+      "status": "PASS",
+      "expected": "outside",
+      "observed": "frequency window outside [1, 1023] Hz for rows [0] (f = [0.4] Hz)"
+    },
+    {
+      "check": "order: all features finite on a noise row",
+      "status": "PASS",
+      "expected": true,
+      "observed": "finite"
+    },
+    {
+      "check": "envelope: synthetic BPFO bursts give BPFO SNR > 5 and > 3x BPFI SNR",
+      "status": "PASS",
+      "expected": "> 5 and > 3x bpfi",
+      "observed": [
+        46.42207965835549,
+        1.9553114004278105
+      ]
+    },
+    {
+      "check": "envelope: plain noise BPFO SNR < 3",
+      "status": "PASS",
+      "expected": "< 3",
+      "observed": 1.709355564252967
+    },
+    {
+      "check": "envelope: band-pass gain ~1 at 700 Hz, about -3 dB at edges, < 0.01 at 100 Hz",
+      "status": "PASS",
+      "expected": "700:1, 400/1000:~0.707, 100:<0.01",
+      "observed": [
+        0.0021,
+        0.7071,
+        0.9999,
+        0.7071,
+        0.0007
+      ]
+    },
+    {
+      "check": "envelope: invalid band rejected",
+      "status": "PASS",
+      "expected": "must satisfy",
+      "observed": "band [400, 1100] must satisfy 0 < lo < hi < 1024.0"
+    },
+    {
+      "check": "envelope: highest target (incl. tolerance) at max train/test rpm stays below 1023 Hz",
+      "status": "PASS",
+      "expected": "< 1023",
+      "observed": 934.2
+    },
+    {
+      "check": "time_shape: clipped sine has larger clip fraction than a pure sine",
+      "status": "PASS",
+      "expected": "clip >> sine",
+      "observed": [
+        0.673828125,
+        0.126953125
+      ]
+    },
+    {
+      "check": "time_shape: lopsided waveform has |asymmetry| > pure sine",
+      "status": "PASS",
+      "expected": "larger",
+      "observed": [
+        0.08385741223213154,
+        0.0
+      ]
+    },
+    {
+      "check": "composite: unknown family rejected",
+      "status": "PASS",
+      "expected": "unknown",
+      "observed": "unknown feature family 'nope'; expected one of ('order_spectrum', 'bearing_envelope', 'time_shape')"
+    },
+    {
+      "check": "data[p3-001]: 50 finite float64 features, original row order",
+      "status": "PASS",
+      "expected": 50,
+      "observed": 50
+    },
+    {
+      "check": "data[p3-001]: no id/row_index/label/split predictors",
+      "status": "PASS",
+      "expected": [],
+      "observed": []
+    },
+    {
+      "check": "data[p3-004]: 76 finite float64 features, original row order",
+      "status": "PASS",
+      "expected": 76,
+      "observed": 76
+    },
+    {
+      "check": "data[p3-004]: no id/row_index/label/split predictors",
+      "status": "PASS",
+      "expected": [],
+      "observed": []
+    },
+    {
+      "check": "independence[p3-004]: identical features without labels and with scrambled ids",
+      "status": "PASS",
+      "expected": "identical",
+      "observed": "ok"
+    },
+    {
+      "check": "independence[p3-004]: batch size 613 vs 1000 identical",
+      "status": "PASS",
+      "expected": "identical",
+      "observed": "ok"
+    },
+    {
+      "check": "data[p3-004]: test features finite too (bounds hold on test rpm)",
+      "status": "PASS",
+      "expected": true,
+      "observed": "finite"
+    },
+    {
+      "check": "artifact[p3-001]: OOF coverage/leakage checks",
+      "status": "PASS",
+      "expected": [],
+      "observed": []
+    },
+    {
+      "check": "artifact[p3-001]: metrics recompute from saved OOF",
+      "status": "PASS",
+      "expected": 0.956529348482335,
+      "observed": 0.956529348482335
+    },
+    {
+      "check": "artifact[p3-001]: holdout NOT EVALUATED",
+      "status": "PASS",
+      "expected": true,
+      "observed": "NOT EVALUATED"
+    },
+    {
+      "check": "artifact[p3-002]: OOF coverage/leakage checks",
+      "status": "PASS",
+      "expected": [],
+      "observed": []
+    },
+    {
+      "check": "artifact[p3-002]: metrics recompute from saved OOF",
+      "status": "PASS",
+      "expected": 0.9631276766376156,
+      "observed": 0.9631276766376156
+    },
+    {
+      "check": "artifact[p3-002]: holdout NOT EVALUATED",
+      "status": "PASS",
+      "expected": true,
+      "observed": "NOT EVALUATED"
+    },
+    {
+      "check": "artifact[p3-003]: OOF coverage/leakage checks",
+      "status": "PASS",
+      "expected": [],
+      "observed": []
+    },
+    {
+      "check": "artifact[p3-003]: metrics recompute from saved OOF",
+      "status": "PASS",
+      "expected": 0.9642190549076567,
+      "observed": 0.9642190549076567
+    },
+    {
+      "check": "artifact[p3-003]: holdout NOT EVALUATED",
+      "status": "PASS",
+      "expected": true,
+      "observed": "NOT EVALUATED"
+    },
+    {
+      "check": "artifact[p3-004]: OOF coverage/leakage checks",
+      "status": "PASS",
+      "expected": [],
+      "observed": []
+    },
+    {
+      "check": "artifact[p3-004]: metrics recompute from saved OOF",
+      "status": "PASS",
+      "expected": 0.9631040923873968,
+      "observed": 0.9631040923873968
+    },
+    {
+      "check": "artifact[p3-004]: holdout NOT EVALUATED",
+      "status": "PASS",
+      "expected": true,
+      "observed": "NOT EVALUATED"
+    },
+    {
+      "check": "artifact[p3-005]: OOF coverage/leakage checks",
+      "status": "PASS",
+      "expected": [],
+      "observed": []
+    },
+    {
+      "check": "artifact[p3-005]: metrics recompute from saved OOF",
+      "status": "PASS",
+      "expected": 0.9625796234428311,
+      "observed": 0.9625796234428311
+    },
+    {
+      "check": "artifact[p3-005]: holdout NOT EVALUATED",
+      "status": "PASS",
+      "expected": true,
+      "observed": "NOT EVALUATED"
+    },
+    {
+      "check": "artifact[p3-006]: OOF coverage/leakage checks",
+      "status": "PASS",
+      "expected": [],
+      "observed": []
+    },
+    {
+      "check": "artifact[p3-006]: metrics recompute from saved OOF",
+      "status": "PASS",
+      "expected": 0.9630089679998461,
+      "observed": 0.9630089679998461
+    },
+    {
+      "check": "artifact[p3-006]: holdout NOT EVALUATED",
+      "status": "PASS",
+      "expected": true,
+      "observed": "NOT EVALUATED"
+    },
+    {
+      "check": "artifact[p3-ab1]: OOF coverage/leakage checks",
+      "status": "PASS",
+      "expected": [],
+      "observed": []
+    },
+    {
+      "check": "artifact[p3-ab1]: metrics recompute from saved OOF",
+      "status": "PASS",
+      "expected": 0.852252847359123,
+      "observed": 0.852252847359123
+    },
+    {
+      "check": "artifact[p3-ab1]: holdout NOT EVALUATED",
+      "status": "PASS",
+      "expected": true,
+      "observed": "NOT EVALUATED"
+    },
+    {
+      "check": "integrity: raw input SHA-256 unchanged",
+      "status": "PASS",
+      "expected": [],
+      "observed": []
+    },
+    {
+      "check": "integrity: split assignments unchanged",
+      "status": "PASS",
+      "expected": "58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548",
+      "observed": "58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548"
+    }
+  ]
+}

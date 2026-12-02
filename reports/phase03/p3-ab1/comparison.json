@@ -1,0 +1,59 @@
+{
+  "candidate": "p3-ab1",
+  "incumbent": "reports/phase03/p3-002",
+  "hypothesis": "Ablation (not a budget experiment): removing the order_spectrum family from the incumbent p3-002 loses most of its gain.",
+  "change": "p3-002 minus order_spectrum = baseline_v2 features + bearing_envelope; model unchanged.",
+  "incumbent_oof_macro_f1": 0.9631276766376156,
+  "candidate_oof_macro_f1": 0.852252847359123,
+  "incumbent_oof_accuracy": 0.96025,
+  "candidate_oof_accuracy": 0.8515625,
+  "paired": {
+    "cand_correct_inc_wrong": 117,
+    "inc_correct_cand_wrong": 1856,
+    "mcnemar_exact_p": 0.0,
+    "bootstrap_delta_mean": -0.11084731473620642,
+    "bootstrap_95ci": [
+      -0.11602474468136446,
+      -0.10584520529539426
+    ]
+  },
+  "delta_oof_macro_f1": -0.11087482927849257,
+  "delta_oof_accuracy": -0.10868750000000005,
+  "fold_deltas": [
+    -0.11289750995317338,
+    -0.10707734247234302,
+    -0.11178058837946026,
+    -0.11792225755060126,
+    -0.10489771063150322
+  ],
+  "folds_improved": 0,
+  "class_f1_deltas": {
+    "healthy": -0.13771550197452243,
+    "imbalance": -0.026132347263060907,
+    "misalignment": -0.12132219085518925,
+    "bearing_fault": -0.0029228846673036157,
+    "looseness": -0.2662812216323873
+  },
+  "cost_seconds": {
+    "incumbent": 73.142,
+    "candidate": 59.287000000000006,
+    "ratio": 0.8105739520385006
+  },
+  "criteria": {
+    "delta_ge_min": false,
+    "ci_lower_gt_0": false,
+    "folds_improved_ge_4": false,
+    "no_class_drop_gt_0.01": false,
+    "cost_ok": true
+  },
+  "policy_decision": "reject",
+  "policy": {
+    "min_delta": 0.003,
+    "min_folds_improved": 4,
+    "max_class_drop": 0.01,
+    "max_cost_ratio": 5.0,
+    "large_delta_cost_exempt": 0.01,
+    "bootstrap": 2000,
+    "seed": 0
+  }
+}

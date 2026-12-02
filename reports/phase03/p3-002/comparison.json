@@ -1,0 +1,59 @@
+{
+  "candidate": "p3-002",
+  "incumbent": "reports/phase03/p3-001",
+  "hypothesis": "Envelope-spectrum peaks at BPFO/BPFI/2xBSF (+2nd harmonic, shaft/cage sidebands) raise bearing_fault recall (0.909 under p3-001; 243 bearing_fault->healthy), especially at motor_base.",
+  "change": "Add bearing_envelope family (19 features) to the p3-001 incumbent; model unchanged.",
+  "incumbent_oof_macro_f1": 0.956529348482335,
+  "candidate_oof_macro_f1": 0.9631276766376156,
+  "incumbent_oof_accuracy": 0.953,
+  "candidate_oof_accuracy": 0.96025,
+  "paired": {
+    "cand_correct_inc_wrong": 191,
+    "inc_correct_cand_wrong": 75,
+    "mcnemar_exact_p": 7.679600381512009e-13,
+    "bootstrap_delta_mean": 0.006603126736891286,
+    "bootstrap_95ci": [
+      0.004665277221508205,
+      0.008364252827425202
+    ]
+  },
+  "delta_oof_macro_f1": 0.006598328155280608,
+  "delta_oof_accuracy": 0.00725000000000009,
+  "fold_deltas": [
+    0.009989699536946728,
+    0.005601679480184307,
+    0.008142072761770813,
+    0.0032162956511426755,
+    0.00605655609408573
+  ],
+  "folds_improved": 5,
+  "class_f1_deltas": {
+    "healthy": 0.010974198376170086,
+    "imbalance": -0.0006557858469112832,
+    "misalignment": -3.672494394169057e-05,
+    "bearing_fault": 0.022728734483458135,
+    "looseness": -1.8781292371983227e-05
+  },
+  "cost_seconds": {
+    "incumbent": 51.017,
+    "candidate": 73.142,
+    "ratio": 1.4336789697551795
+  },
+  "criteria": {
+    "delta_ge_min": true,
+    "ci_lower_gt_0": true,
+    "folds_improved_ge_4": true,
+    "no_class_drop_gt_0.01": true,
+    "cost_ok": true
+  },
+  "policy_decision": "accept",
+  "policy": {
+    "min_delta": 0.003,
+    "min_folds_improved": 4,
+    "max_class_drop": 0.01,
+    "max_cost_ratio": 5.0,
+    "large_delta_cost_exempt": 0.01,
+    "bootstrap": 2000,
+    "seed": 0
+  }
+}

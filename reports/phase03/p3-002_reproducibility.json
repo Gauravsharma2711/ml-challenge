@@ -1,0 +1,41 @@
+{
+  "run_at": "2026-12-02T20:28:48+05:30",
+  "config": "configs/experiments/p3-002.json",
+  "mode": "--no-cache full recompute",
+  "identical_predictions": true,
+  "max_abs_probability_diff": 0.0,
+  "oof_macro_f1": [
+    0.9631276766376156,
+    0.9631276766376156
+  ],
+  "oof_accuracy": [
+    0.96025,
+    0.96025
+  ],
+  "fold_macro_f1_identical": true,
+  "n_iter": [
+    [
+      65,
+      62,
+      71,
+      74,
+      59
+    ],
+    [
+      65,
+      62,
+      71,
+      74,
+      59
+    ]
+  ],
+  "rerun_runtime": {
+    "feature_seconds": 13.657,
+    "feature_cache_hit": false,
+    "cv_total_seconds": 65.171,
+    "fit_seconds_total": 64.338,
+    "predict_seconds_total": 0.376,
+    "peak_working_set_mb": 332.3
+  },
+  "limitation": "same machine/environment only"
+}

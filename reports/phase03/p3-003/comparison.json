@@ -1,0 +1,59 @@
+{
+  "candidate": "p3-003",
+  "incumbent": "reports/phase03/p3-002",
+  "hypothesis": "'Strong 1X' is relative to each machine type/mount's normal level; amplitudes normalized by training-fold group medians reduce imbalance<->healthy confusion (165 imbalance->healthy, 88 healthy->imbalance under p3-002).",
+  "change": "Model wrapper adds log(value / training-fold median per machine_type x sensor_mount) for rms, os_amp_o1x, os_amp_o2x, os_amp_o3x, os_floor, be_env_rms; features and HGB params otherwise unchanged. Replaces the planned p3-003 combination run, which p3-002 already covers.",
+  "incumbent_oof_macro_f1": 0.9631276766376156,
+  "candidate_oof_macro_f1": 0.9642190549076567,
+  "incumbent_oof_accuracy": 0.96025,
+  "candidate_oof_accuracy": 0.9615625,
+  "paired": {
+    "cand_correct_inc_wrong": 80,
+    "inc_correct_cand_wrong": 59,
+    "mcnemar_exact_p": 0.08945231499446941,
+    "bootstrap_delta_mean": 0.001091601592840222,
+    "bootstrap_95ci": [
+      -0.00021412122028968139,
+      0.0024327505062085
+    ]
+  },
+  "delta_oof_macro_f1": 0.0010913782700411323,
+  "delta_oof_accuracy": 0.0013124999999999387,
+  "fold_deltas": [
+    -0.0037564472678287553,
+    0.001122682462558089,
+    0.002676422621969876,
+    0.0027296191747777643,
+    0.002702184620863357
+  ],
+  "folds_improved": 4,
+  "class_f1_deltas": {
+    "healthy": 0.002280043574753865,
+    "imbalance": 0.003307803811061105,
+    "misalignment": -0.00036180673181762657,
+    "bearing_fault": 0.0008711313225078232,
+    "looseness": -0.0006402806262995053
+  },
+  "cost_seconds": {
+    "incumbent": 73.142,
+    "candidate": 80.039,
+    "ratio": 1.0942960269065654
+  },
+  "criteria": {
+    "delta_ge_min": false,
+    "ci_lower_gt_0": false,
+    "folds_improved_ge_4": true,
+    "no_class_drop_gt_0.01": true,
+    "cost_ok": true
+  },
+  "policy_decision": "retain_as_alternative",
+  "policy": {
+    "min_delta": 0.003,
+    "min_folds_improved": 4,
+    "max_class_drop": 0.01,
+    "max_cost_ratio": 5.0,
+    "large_delta_cost_exempt": 0.01,
+    "bootstrap": 2000,
+    "seed": 0
+  }
+}

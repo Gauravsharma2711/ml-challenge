@@ -21,6 +21,9 @@ Single-label classification of machine vibration (1 s, 2048 samples @ 2048 Hz, i
 | `scripts/evaluate_baseline.py --config <cfg>` | Runs one config → `reports/phase02/<name>/` |
 | `scripts/compare_baselines.py` / `verify_phase2.py` | Paired comparison; 61 Phase 2 checks including a reproducibility rerun |
 | `scripts/validate_submission.py <csv>` | Submission format validator (format only, not a score) |
+| `src/factory_doctor/{order_spectrum,bearing_envelope,time_shape}.py` | Phase 3 per-row feature families (composite sets in `features.py`) |
+| `scripts/run_experiment.py` | Runs one experiment and compares it with the incumbent (paired stats, pre-registered policy, slices) → `reports/phase03/<id>/` |
+| `scripts/verify_phase3.py` | Phase 3 checks (known signals, bounds, leakage, artifacts, integrity) |
 | `reports/` | Input manifest (SHA-256), setup verification JSON + summary |
 | `submissions/` | Future submission CSVs |
 | `phases/01…05/` | Phase objectives, deliverables, exit criteria |

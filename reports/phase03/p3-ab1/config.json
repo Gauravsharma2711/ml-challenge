@@ -1,0 +1,34 @@
+{
+  "name": "p3-ab1",
+  "version": 1,
+  "parent": "p3-002",
+  "hypothesis": "Ablation (not a budget experiment): removing the order_spectrum family from the incumbent p3-002 loses most of its gain.",
+  "change": "p3-002 minus order_spectrum = baseline_v2 features + bearing_envelope; model unchanged.",
+  "features": {
+    "set": "composite",
+    "variant": "v2_true_rms",
+    "batch_rows": 1000,
+    "include_baseline": true,
+    "families": [
+      "bearing_envelope"
+    ]
+  },
+  "model": {
+    "class": "sklearn.ensemble.HistGradientBoostingClassifier",
+    "params": {
+      "max_iter": 300,
+      "learning_rate": 0.06,
+      "class_weight": "balanced",
+      "random_state": 0
+    }
+  },
+  "split_hash": "58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548",
+  "class_order": [
+    "healthy",
+    "imbalance",
+    "misalignment",
+    "bearing_fault",
+    "looseness"
+  ],
+  "evaluation": "5-fold OOF on development partition (configs/evaluation.json)"
+}

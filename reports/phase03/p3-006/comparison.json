@@ -1,0 +1,59 @@
+{
+  "candidate": "p3-006",
+  "incumbent": "reports/phase03/p3-002",
+  "hypothesis": "With 69 features the HGB stops early after few steps at lr 0.06; a smaller step with more allowed iterations fits finer structure (step-size change only; early stopping rules unchanged).",
+  "change": "HGB learning_rate 0.06 -> 0.03 and max_iter 300 -> 1000; early stopping ('auto', 10% of training fold, patience 10) unchanged.",
+  "incumbent_oof_macro_f1": 0.9631276766376156,
+  "candidate_oof_macro_f1": 0.9630089679998461,
+  "incumbent_oof_accuracy": 0.96025,
+  "candidate_oof_accuracy": 0.96025,
+  "paired": {
+    "cand_correct_inc_wrong": 34,
+    "inc_correct_cand_wrong": 34,
+    "mcnemar_exact_p": 1.0,
+    "bootstrap_delta_mean": -0.00012204538891616085,
+    "bootstrap_95ci": [
+      -0.0010438819321643088,
+      0.0008748652021640294
+    ]
+  },
+  "delta_oof_macro_f1": -0.00011870863776941576,
+  "delta_oof_accuracy": 0.0,
+  "fold_deltas": [
+    -0.00020008419268890965,
+    -0.0015876771753446928,
+    0.00022681220313969241,
+    0.0005196090817205512,
+    0.0004611494423146789
+  ],
+  "folds_improved": 3,
+  "class_f1_deltas": {
+    "healthy": 0.00039667325746217674,
+    "imbalance": 0.0008090231179590512,
+    "misalignment": -0.0001531221241111158,
+    "bearing_fault": -0.00019096168628873755,
+    "looseness": -0.0014551557538685644
+  },
+  "cost_seconds": {
+    "incumbent": 73.142,
+    "candidate": 80.70700000000001,
+    "ratio": 1.103428946432966
+  },
+  "criteria": {
+    "delta_ge_min": false,
+    "ci_lower_gt_0": false,
+    "folds_improved_ge_4": false,
+    "no_class_drop_gt_0.01": true,
+    "cost_ok": true
+  },
+  "policy_decision": "reject",
+  "policy": {
+    "min_delta": 0.003,
+    "min_folds_improved": 4,
+    "max_class_drop": 0.01,
+    "max_cost_ratio": 5.0,
+    "large_delta_cost_exempt": 0.01,
+    "bootstrap": 2000,
+    "seed": 0
+  }
+}

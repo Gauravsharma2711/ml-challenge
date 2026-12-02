@@ -1,0 +1,59 @@
+{
+  "candidate": "p3-001",
+  "incumbent": "reports/phase02/baseline_v2",
+  "hypothesis": "Order-tracked amplitudes (0.5X-10X), ratios, concentration/flatness/entropy and 50/100 Hz hum controls separate healthy/looseness/misalignment better than wide fixed bands.",
+  "change": "Add order_spectrum family (28 features) to baseline_v2 features; model unchanged.",
+  "incumbent_oof_macro_f1": 0.8458174442830046,
+  "candidate_oof_macro_f1": 0.956529348482335,
+  "incumbent_oof_accuracy": 0.8440625,
+  "candidate_oof_accuracy": 0.953,
+  "paired": {
+    "cand_correct_inc_wrong": 1916,
+    "inc_correct_cand_wrong": 173,
+    "mcnemar_exact_p": 0.0,
+    "bootstrap_delta_mean": 0.11067950294574706,
+    "bootstrap_95ci": [
+      0.10573888327812563,
+      0.11593987953789911
+    ]
+  },
+  "delta_oof_macro_f1": 0.1107119041993303,
+  "delta_oof_accuracy": 0.10893749999999991,
+  "fold_deltas": [
+    0.10969054642814458,
+    0.11095497793776343,
+    0.10645415636047062,
+    0.126273687319726,
+    0.10022147865328068
+  ],
+  "folds_improved": 5,
+  "class_f1_deltas": {
+    "healthy": 0.13690881392864485,
+    "imbalance": 0.025161203530339016,
+    "misalignment": 0.11665764957472669,
+    "bearing_fault": 0.012108329005605545,
+    "looseness": 0.26272352495733475
+  },
+  "cost_seconds": {
+    "incumbent": 28.161,
+    "candidate": 51.017,
+    "ratio": 1.8116189055786371
+  },
+  "criteria": {
+    "delta_ge_min": true,
+    "ci_lower_gt_0": true,
+    "folds_improved_ge_4": true,
+    "no_class_drop_gt_0.01": true,
+    "cost_ok": true
+  },
+  "policy_decision": "accept",
+  "policy": {
+    "min_delta": 0.003,
+    "min_folds_improved": 4,
+    "max_class_drop": 0.01,
+    "max_cost_ratio": 5.0,
+    "large_delta_cost_exempt": 0.01,
+    "bootstrap": 2000,
+    "seed": 0
+  }
+}
