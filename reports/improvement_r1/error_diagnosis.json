@@ -1,0 +1,205 @@
+{
+  "run_at": "2026-12-03T11:24:26+05:30",
+  "scope": "16,000 development rows only",
+  "confirmation_holdout": "NOT USED",
+  "test": "NOT USED",
+  "recomputed": {
+    "oof_macro_f1": 0.9631276766376156,
+    "oof_accuracy": 0.96025,
+    "matches_saved": true,
+    "fold_n_iter": [
+      65,
+      62,
+      71,
+      74,
+      59
+    ],
+    "fold_early_stopping_active": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "errors_total": 636,
+  "error_pairs": {
+    "imbalance->healthy": 165,
+    "bearing_fault->healthy": 128,
+    "healthy->imbalance": 88,
+    "misalignment->healthy": 52,
+    "healthy->misalignment": 34,
+    "healthy->bearing_fault": 32,
+    "looseness->healthy": 26,
+    "bearing_fault->looseness": 21,
+    "looseness->misalignment": 21,
+    "looseness->bearing_fault": 15,
+    "imbalance->misalignment": 14,
+    "misalignment->imbalance": 13,
+    "misalignment->looseness": 13,
+    "healthy->looseness": 12,
+    "bearing_fault->imbalance": 1,
+    "misalignment->bearing_fault": 1
+  },
+  "confusion_matrix": [
+    [
+      4491,
+      88,
+      34,
+      32,
+      12
+    ],
+    [
+      165,
+      2977,
+      14,
+      0,
+      0
+    ],
+    [
+      52,
+      13,
+      2763,
+      1,
+      13
+    ],
+    [
+      128,
+      1,
+      0,
+      2790,
+      21
+    ],
+    [
+      26,
+      0,
+      21,
+      15,
+      2343
+    ]
+  ],
+  "slices": {
+    "sensor_mount": {
+      "motor_base": {
+        "n": 4749,
+        "error_rate": 0.0571
+      },
+      "bearing_housing": {
+        "n": 11251,
+        "error_rate": 0.0324
+      }
+    },
+    "machine_type": {
+      "fan": {
+        "n": 4132,
+        "error_rate": 0.0375
+      },
+      "pump": {
+        "n": 5135,
+        "error_rate": 0.0347
+      },
+      "conveyor_motor": {
+        "n": 3544,
+        "error_rate": 0.0415
+      },
+      "compressor": {
+        "n": 3189,
+        "error_rate": 0.0489
+      }
+    },
+    "1x_offset_from_bin_hz": {
+      "0.0-0.1": {
+        "n": 3001,
+        "error_rate": 0.0407
+      },
+      "0.1-0.2": {
+        "n": 3519,
+        "error_rate": 0.044
+      },
+      "0.2-0.3": {
+        "n": 3097,
+        "error_rate": 0.0375
+      },
+      "0.3-0.4": {
+        "n": 3432,
+        "error_rate": 0.0437
+      },
+      "0.4-0.5": {
+        "n": 2951,
+        "error_rate": 0.0315
+      }
+    },
+    "1x_within_1.5hz_of_50_or_100hz": {
+      "near": {
+        "n": 1003,
+        "error_rate": 0.0658
+      },
+      "other": {
+        "n": 14997,
+        "error_rate": 0.038
+      }
+    },
+    "2x_within_1.5hz_of_50_or_100hz": {
+      "near": {
+        "n": 1328,
+        "error_rate": 0.0572
+      },
+      "other": {
+        "n": 14672,
+        "error_rate": 0.0382
+      }
+    },
+    "3x_within_1.5hz_of_50_or_100hz": {
+      "near": {
+        "n": 727,
+        "error_rate": 0.0454
+      },
+      "other": {
+        "n": 15273,
+        "error_rate": 0.0395
+      }
+    }
+  },
+  "bearing_fault_to_healthy_rate": {
+    "bearing_housing": 0.021,
+    "motor_base": 0.0948
+  },
+  "label_noise_indicators": {
+    "rows_p_given_label_lt_0.01": 189,
+    "errors_with_max_prob_gt_0.99": 110,
+    "note": "consistent with the organizer's ~1% look-alike label noise; not proof of any individual mislabel"
+  },
+  "imbalance_missed_vs_healthy_auc": {
+    "raw_1x": 0.6463,
+    "p3-003_style_all_rows_group_median": 0.6813,
+    "healthy_group_median": 0.6825,
+    "healthy_regression_no_load": 0.682,
+    "healthy_regression_with_load": 0.741
+  },
+  "imbalance_vs_healthy_all_auc": {
+    "raw_1x": 0.9479,
+    "healthy_regression_with_load": 0.9703
+  },
+  "misalignment_missed_vs_healthy_auc": {
+    "raw_2x": 0.8296,
+    "healthy_regression_with_load_2x": 0.8727
+  },
+  "healthy_log_1x_corr": {
+    "load_pct": 0.406,
+    "age_years": 0.002,
+    "temperature_c": -0.002
+  },
+  "sinusoid_fit_r2_missed_imbalance_vs_healthy": {
+    "auc": 0.6298,
+    "median_r2_healthy": 0.9942,
+    "median_r2_missed_imbalance": 0.9958
+  },
+  "bearing_missed_motor_base_vs_healthy_auc": {
+    "n_missed": 85,
+    "n_healthy": 300,
+    "fixed_400_1000_h1_snr": 0.7222,
+    "fixed_400_1000_harmonic_sum_1_to_5": 0.6291,
+    "kurtosis_selected_band_max_kurtosis_60v60": 0.4925,
+    "kurtosis_selected_band_envelope_snr_60v60": 0.5903
+  }
+}

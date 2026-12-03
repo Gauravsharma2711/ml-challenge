@@ -2,7 +2,28 @@
 
 Update this file on every push. Keep earlier handoffs in the history section below; don't erase them.
 
-## Current state
+## Current state: improvement cycle 1, round 1 of 3 (architecture and diagnosis) COMPLETE
+
+- **Status:** design only. No model trained and no new score. Publishing is waiting for the owner's manual commit and push.
+- **Incumbent (unchanged):** the Phase 5 final pipeline (p3-002, `configs/final_pipeline.json`). Details below.
+- **Score ledger:**
+  - Public leaderboard macro-F1 **0.9733**: user reported. Its link to `submissions/factory_doctor_final-p3-002.csv` is **UNVERIFIED**; fill in `phases/05_final_submission/UPLOAD_RECORD.md`.
+  - Development OOF **0.9631 / 0.9603**: recomputed.
+  - Historical confirmation **0.9670 / 0.9645**: already used; never reuse it for selection.
+- **Plan:** `phases/03_iterative_optimization/IMPROVEMENT_PLAN.md`. Diagnosis: `scripts/diagnose_round1.py` → `reports/improvement_r1/error_diagnosis.json`. References and licenses: `phases/03_iterative_optimization/REFERENCE_REGISTER.md`.
+- **Next action (round 2, code-writer):** implement and run batch 1 in this order, within at most 8 configurations in total:
+  1. **C0:** explicit early stopping. Must reproduce p3-002 OOF byte-for-byte.
+  2. **E1:** load-aware, healthy-only, in-fold amplitude reference residuals (+ ablation without load).
+  3. **E2:** aeon MultiRocket raw-signal model and its equal blend. Needs a new pinned dependency; check Python 3.13 wheels first.
+  4. **E3:** capped, cross-fitted noisy-label zero-weighting.
+
+  Contracts are in plan §10.
+- **Pending manual actions:**
+  1. Make the GitHub repo private. It was still public at the Phase 5 check.
+  2. Commit and push this round.
+  3. Record the 0.9733 upload (file, SHA-256, time) in `UPLOAD_RECORD.md`.
+
+## Phase 5 state (final pipeline, still the incumbent)
 
 - **Current phase:** 5 of 5, Final Confirmation, Full-Data Training & Submission. **Implementation COMPLETE.**
 - **Git publishing:** PENDING (owner runs the manual commit and push).
@@ -78,3 +99,4 @@ If the team wants to use more of its upload allowance, any new model must go bac
 - 2026-12-02 · Gauravsharma2711 · p3 iteration 1: 6 experiments + ablation; incumbent p3-002, OOF macro-F1 0.9631 / Acc 0.9603; 48/48 checks; holdout NOT EVALUATED; recommend Phase 4.
 - 2026-12-02 · Gauravsharma2711 · p4: Phase 4 complete; nested cross-fitting of 6 configurations; single model p3-002 kept (0.9631 / 0.9603); 54/54 checks; holdout NOT EVALUATED.
 - 2026-12-02 · Gauravsharma2711 · p5: Phase 5 implementation complete; confirmation 0.9670 / 0.9645 (one-time); final fit on 20,000 rows; submission validated (sha256 3902c1c7…); 26/26 checks; Git push and upload PENDING.
+- 2026-12-03 · Gauravsharma2711 · improvement cycle 1 round 1: diagnosis and plan (no training); public 0.9733 user reported (mapping UNVERIFIED); next: C0 → E1 → E2 → E3.

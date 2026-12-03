@@ -313,3 +313,30 @@ artifacts:            # paths (large binaries stay local/ignored)
 - **Source hashes (SHA-256, first 16 hex characters):** `final_pipeline.py` 38bfa2300faaf515, `train_final.py` e41b30912b1c50e6, `predict.py` a74ca77a400e2726, `verify_phase5.py` 70be1404450d4492
 - **Leaderboard:** nothing uploaded. Public score PENDING; private score UNKNOWN.
 - **Report:** `phases/05_final_submission/FINAL_REPORT.md`
+
+---
+
+## Improvement cycle 1, round 1: architecture and error diagnosis (no training)
+
+- **Author:** Gauravsharma2711
+- **Timestamp:** 2026-12-03 (diagnosis run recorded in `reports/improvement_r1/error_diagnosis.json`)
+- **Starting commit:** `5bee7af` (main = origin/main)
+- **Hashes:** data-manifest `e6e64f9c…` and split `58b330a4…a548`, both unchanged
+- **Score ledger (kept separate):**
+  - Public leaderboard macro-F1 **0.9733**: user reported. Its link to `submissions/factory_doctor_final-p3-002.csv` (SHA-256 `3902c1c7…`) is **UNVERIFIED**, because the upload was never recorded in `UPLOAD_RECORD.md`.
+  - Development OOF **0.9631 / 0.9603**: recomputed from saved predictions, identical to the saved metrics.
+  - Historical confirmation **0.9670 / 0.9645**: already used; not used for selection.
+- **Command:** `.\.venv\Scripts\python.exe scripts\diagnose_round1.py`. Read-only: development rows only, no classifier trained.
+- **Findings** (single-feature AUCs, descriptive):
+  - **Error pairs (636 errors):** imbalance↔healthy 253, bearing_fault↔healthy 160, misalignment↔healthy 86.
+  - **Missed imbalance vs healthy (1X):** raw 0.646; p3-003-style median 0.681; healthy-only reference without load 0.682; **with load 0.741**. Missed misalignment (2X): 0.830 raw, 0.873 with the reference.
+  - **Sinusoid-fit R² at 1X:** 0.630. No information beyond amplitude; healthy 1X is also a clean sine.
+  - **Scalloping:** no error trend against 1X bin offset.
+  - **Hum coincidence:** 1X within 1.5 Hz of 50/100 Hz gives 6.6% error (n = 1,003), against 3.8% elsewhere.
+  - **Missed bearing faults at motor_base** (9.5% missed, against 2.1% at bearing_housing): fixed-band envelope SNR 0.722; harmonic sum 0.629; kurtosis-selected band 0.49 / 0.59.
+  - **Label noise:** 189 rows (1.2%) have p(given) < 0.01, consistent with the organizer's ~1% noise. No exact score ceiling is implied.
+- **Plan:** `phases/03_iterative_optimization/IMPROVEMENT_PLAN.md`; references in `REFERENCE_REGISTER.md`.
+  - **Budget:** at most 8 configurations.
+  - **Batch 1 order:** C0 (explicit early stopping; byte-identity control) → E1 (load-aware healthy-reference amplitude residuals) → E2 (MultiRocket raw-signal model plus equal blend) → E3 (capped, cross-fitted noisy-label zero-weighting).
+  - **Deferred:** spectral-kurtosis or multi-band demodulation (diagnostic negative), envelope harmonic summation, sinusoid cleanliness, CatBoost, hum-resolved fit (reserve), relearned blends or calibration.
+- **Status:** design complete; no configuration run; no new scores.
