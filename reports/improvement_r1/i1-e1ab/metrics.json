@@ -1,0 +1,550 @@
+{
+  "experiment": "i1-e1ab",
+  "run_started": "2026-12-03T11:37:58+05:30",
+  "status": "COMPLETE",
+  "confirmation_holdout": "NOT EVALUATED",
+  "oof_macro_f1": 0.9634486312602967,
+  "oof_accuracy": 0.9606875,
+  "cv_macro_f1_mean_folds": 0.9634459083343652,
+  "cv_macro_f1_std_folds": 0.004006254128158886,
+  "cv_accuracy_mean_folds": 0.9606875,
+  "cv_accuracy_std_folds": 0.0043492546056766905,
+  "class_order": [
+    "healthy",
+    "imbalance",
+    "misalignment",
+    "bearing_fault",
+    "looseness"
+  ],
+  "oof_per_class": {
+    "healthy": {
+      "precision": 0.9246913580246914,
+      "recall": 0.964998926347434,
+      "f1": 0.9444152569086897,
+      "support": 4657
+    },
+    "imbalance": {
+      "precision": 0.9690956408588158,
+      "recall": 0.9439163498098859,
+      "f1": 0.9563402889245586,
+      "support": 3156
+    },
+    "misalignment": {
+      "precision": 0.973943661971831,
+      "recall": 0.9732582688247713,
+      "f1": 0.9736008447729673,
+      "support": 2842
+    },
+    "bearing_fault": {
+      "precision": 0.9831045406546991,
+      "recall": 0.95,
+      "f1": 0.9662688116242865,
+      "support": 2940
+    },
+    "looseness": {
+      "precision": 0.9807127882599581,
+      "recall": 0.9725571725571726,
+      "f1": 0.9766179540709812,
+      "support": 2405
+    }
+  },
+  "oof_confusion_matrix": [
+    [
+      4494,
+      80,
+      38,
+      32,
+      13
+    ],
+    [
+      162,
+      2979,
+      15,
+      0,
+      0
+    ],
+    [
+      48,
+      14,
+      2766,
+      1,
+      13
+    ],
+    [
+      125,
+      1,
+      1,
+      2793,
+      20
+    ],
+    [
+      31,
+      0,
+      20,
+      15,
+      2339
+    ]
+  ],
+  "folds": [
+    {
+      "macro_f1": 0.957164293610876,
+      "accuracy": 0.9540625,
+      "per_class": {
+        "healthy": {
+          "precision": 0.9182194616977226,
+          "recall": 0.9527389903329753,
+          "f1": 0.9351607801792303,
+          "support": 931
+        },
+        "imbalance": {
+          "precision": 0.9538216560509554,
+          "recall": 0.9492868462757528,
+          "f1": 0.9515488482922955,
+          "support": 631
+        },
+        "misalignment": {
+          "precision": 0.9734513274336283,
+          "recall": 0.9666080843585237,
+          "f1": 0.9700176366843033,
+          "support": 569
+        },
+        "bearing_fault": {
+          "precision": 0.9804270462633452,
+          "recall": 0.9370748299319728,
+          "f1": 0.9582608695652174,
+          "support": 588
+        },
+        "looseness": {
+          "precision": 0.9728601252609603,
+          "recall": 0.9688149688149689,
+          "f1": 0.9708333333333333,
+          "support": 481
+        }
+      },
+      "confusion_matrix": [
+        [
+          887,
+          23,
+          8,
+          8,
+          5
+        ],
+        [
+          29,
+          599,
+          3,
+          0,
+          0
+        ],
+        [
+          10,
+          6,
+          550,
+          1,
+          2
+        ],
+        [
+          31,
+          0,
+          0,
+          551,
+          6
+        ],
+        [
+          9,
+          0,
+          4,
+          2,
+          466
+        ]
+      ],
+      "fold": 0
+    },
+    {
+      "macro_f1": 0.9627451535710871,
+      "accuracy": 0.959375,
+      "per_class": {
+        "healthy": {
+          "precision": 0.9145473041709054,
+          "recall": 0.9656283566058003,
+          "f1": 0.9393939393939394,
+          "support": 931
+        },
+        "imbalance": {
+          "precision": 0.9816360601001669,
+          "recall": 0.9318541996830428,
+          "f1": 0.9560975609756097,
+          "support": 631
+        },
+        "misalignment": {
+          "precision": 0.972027972027972,
+          "recall": 0.9771528998242531,
+          "f1": 0.9745836985100789,
+          "support": 569
+        },
+        "bearing_fault": {
+          "precision": 0.984070796460177,
+          "recall": 0.9455782312925171,
+          "f1": 0.9644405897658282,
+          "support": 588
+        },
+        "looseness": {
+          "precision": 0.9792099792099792,
+          "recall": 0.9792099792099792,
+          "f1": 0.9792099792099792,
+          "support": 481
+        }
+      },
+      "confusion_matrix": [
+        [
+          899,
+          11,
+          11,
+          9,
+          1
+        ],
+        [
+          42,
+          588,
+          1,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          556,
+          0,
+          3
+        ],
+        [
+          26,
+          0,
+          0,
+          556,
+          6
+        ],
+        [
+          6,
+          0,
+          4,
+          0,
+          471
+        ]
+      ],
+      "fold": 1
+    },
+    {
+      "macro_f1": 0.9636351015817446,
+      "accuracy": 0.9609375,
+      "per_class": {
+        "healthy": {
+          "precision": 0.9259259259259259,
+          "recall": 0.966702470461869,
+          "f1": 0.9458749343142406,
+          "support": 931
+        },
+        "imbalance": {
+          "precision": 0.9658536585365853,
+          "recall": 0.939873417721519,
+          "f1": 0.9526864474739375,
+          "support": 632
+        },
+        "misalignment": {
+          "precision": 0.9751332149200711,
+          "recall": 0.9665492957746479,
+          "f1": 0.9708222811671088,
+          "support": 568
+        },
+        "bearing_fault": {
+          "precision": 0.9842657342657343,
+          "recall": 0.9574829931972789,
+          "f1": 0.9706896551724138,
+          "support": 588
+        },
+        "looseness": {
+          "precision": 0.9811715481171548,
+          "recall": 0.975051975051975,
+          "f1": 0.9781021897810219,
+          "support": 481
+        }
+      },
+      "confusion_matrix": [
+        [
+          900,
+          17,
+          6,
+          6,
+          2
+        ],
+        [
+          33,
+          594,
+          5,
+          0,
+          0
+        ],
+        [
+          12,
+          3,
+          549,
+          0,
+          4
+        ],
+        [
+          21,
+          1,
+          0,
+          563,
+          3
+        ],
+        [
+          6,
+          0,
+          3,
+          3,
+          469
+        ]
+      ],
+      "fold": 2
+    },
+    {
+      "macro_f1": 0.9660871382640579,
+      "accuracy": 0.9640625,
+      "per_class": {
+        "healthy": {
+          "precision": 0.934020618556701,
+          "recall": 0.9721030042918455,
+          "f1": 0.9526813880126183,
+          "support": 932
+        },
+        "imbalance": {
+          "precision": 0.9724473257698542,
+          "recall": 0.9508716323296355,
+          "f1": 0.9615384615384616,
+          "support": 631
+        },
+        "misalignment": {
+          "precision": 0.9703315881326352,
+          "recall": 0.9788732394366197,
+          "f1": 0.9745836985100789,
+          "support": 568
+        },
+        "bearing_fault": {
+          "precision": 0.9806338028169014,
+          "recall": 0.9472789115646258,
+          "f1": 0.9636678200692042,
+          "support": 588
+        },
+        "looseness": {
+          "precision": 0.9872881355932204,
+          "recall": 0.9688149688149689,
+          "f1": 0.9779643231899265,
+          "support": 481
+        }
+      },
+      "confusion_matrix": [
+        [
+          906,
+          14,
+          7,
+          5,
+          0
+        ],
+        [
+          28,
+          600,
+          3,
+          0,
+          0
+        ],
+        [
+          7,
+          3,
+          556,
+          0,
+          2
+        ],
+        [
+          26,
+          0,
+          1,
+          557,
+          4
+        ],
+        [
+          3,
+          0,
+          6,
+          6,
+          466
+        ]
+      ],
+      "fold": 3
+    },
+    {
+      "macro_f1": 0.96759785464406,
+      "accuracy": 0.965,
+      "per_class": {
+        "healthy": {
+          "precision": 0.9308565531475749,
+          "recall": 0.9678111587982833,
+          "f1": 0.9489742240925828,
+          "support": 932
+        },
+        "imbalance": {
+          "precision": 0.9723577235772358,
+          "recall": 0.9477020602218701,
+          "f1": 0.9598715890850722,
+          "support": 631
+        },
+        "misalignment": {
+          "precision": 0.9788359788359788,
+          "recall": 0.977112676056338,
+          "f1": 0.9779735682819384,
+          "support": 568
+        },
+        "bearing_fault": {
+          "precision": 0.9860627177700348,
+          "recall": 0.9625850340136054,
+          "f1": 0.9741824440619621,
+          "support": 588
+        },
+        "looseness": {
+          "precision": 0.9831578947368421,
+          "recall": 0.9708939708939709,
+          "f1": 0.9769874476987448,
+          "support": 481
+        }
+      },
+      "confusion_matrix": [
+        [
+          902,
+          15,
+          6,
+          4,
+          5
+        ],
+        [
+          30,
+          598,
+          3,
+          0,
+          0
+        ],
+        [
+          9,
+          2,
+          555,
+          0,
+          2
+        ],
+        [
+          21,
+          0,
+          0,
+          566,
+          1
+        ],
+        [
+          7,
+          0,
+          3,
+          4,
+          467
+        ]
+      ],
+      "fold": 4
+    }
+  ],
+  "fold_runtime": [
+    {
+      "fold": 0,
+      "n_train": 12800,
+      "n_valid": 3200,
+      "fit_seconds": 12.72,
+      "predict_seconds": 0.071,
+      "n_iter": 61,
+      "early_stopping_active": true
+    },
+    {
+      "fold": 1,
+      "n_train": 12800,
+      "n_valid": 3200,
+      "fit_seconds": 13.879,
+      "predict_seconds": 0.073,
+      "n_iter": 67,
+      "early_stopping_active": true
+    },
+    {
+      "fold": 2,
+      "n_train": 12800,
+      "n_valid": 3200,
+      "fit_seconds": 11.764,
+      "predict_seconds": 0.069,
+      "n_iter": 62,
+      "early_stopping_active": true
+    },
+    {
+      "fold": 3,
+      "n_train": 12800,
+      "n_valid": 3200,
+      "fit_seconds": 13.923,
+      "predict_seconds": 0.09,
+      "n_iter": 78,
+      "early_stopping_active": true
+    },
+    {
+      "fold": 4,
+      "n_train": 12800,
+      "n_valid": 3200,
+      "fit_seconds": 12.271,
+      "predict_seconds": 0.088,
+      "n_iter": 68,
+      "early_stopping_active": true
+    }
+  ],
+  "runtime": {
+    "feature_seconds": 0.161,
+    "feature_cache_hit": true,
+    "cv_total_seconds": 65.405,
+    "fit_seconds_total": 64.557,
+    "predict_seconds_total": 0.391,
+    "peak_working_set_mb": 213.7
+  },
+  "resolved_estimator_params": {
+    "covariates": "['log_rpm', 'log_power_kw']",
+    "eps": 1e-06,
+    "hgb_params": "{'max_iter': 300, 'learning_rate': 0.06, 'class_weight': 'balanced', 'random_state': 0, 'early_stopping': True, 'validation_fraction': 0.1, 'n_iter_no_change': 10, 'scoring': 'loss', 'tol': 1e-07}",
+    "min_group_rows": 150,
+    "reference_label": "healthy",
+    "value_cols": "['os_amp_o1x', 'os_amp_o2x', 'os_amp_o3x', 'rms']"
+  },
+  "oof_checks": "PASS",
+  "provenance": {
+    "config_path": "configs/experiments/i1-e1ab.json",
+    "config_sha256": "57fd48da120c5d8d433a63bb6f15a53d77176582d3d9b9f938432fb4994d0e92",
+    "input_manifest_hash": "e6e64f9c2998f72401b0a5bd374e3899e9cda8c2bf64152286fbbe8eec583c31",
+    "split_hash": "58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548",
+    "feature_code_version": "baseline-features-1",
+    "composite_code_version": "p3-features-1",
+    "n_features": 69,
+    "feature_cache_key": "6d680dd56bf81086820ad19543093c45adce9b1677fcb707bf80aa43e7ef431c",
+    "source_snapshot_sha256": "e8309e63313bc1ab9359323bc791819976c978af4f530b44ef57f1db2d14101c",
+    "git": {
+      "commit": "8c396c0b2b265a2a9220ada29c3099f65596d451",
+      "branch": "main",
+      "dirty": true
+    },
+    "seed_split": 42,
+    "seed_model": null,
+    "python": "3.13.5",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "versions": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1"
+    }
+  }
+}

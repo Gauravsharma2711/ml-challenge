@@ -31,6 +31,9 @@ Single-label classification of machine vibration (1 s, 2048 samples @ 2048 Hz, i
 | `scripts/train_final.py confirm\|full` | One-time confirmation-holdout evaluation; final fit on all 20,000 rows → `models/phase05/` (git-ignored) |
 | `scripts/predict.py` | Test inference with the saved model → validated `submissions/factory_doctor_final-p3-002.csv` |
 | `scripts/diagnose_round1.py` | Improvement cycle 1 read-only error diagnosis on development rows → `reports/improvement_r1/error_diagnosis.json` |
+| `src/factory_doctor/label_quality.py` / `models.py::HealthyReferenceHGB` | Improvement cycle 1: capped suspected-label flagging; in-fold healthy-reference residual wrapper |
+| `scripts/run_multirocket.py` | Cycle 1 E2a MultiRocket OOF run (isolated `.venv-e2`, `requirements-e2.txt`) |
+| `scripts/run_blend.py` / `run_noise_weighting.py` / `verify_improvement.py` | Cycle 1 fixed equal blend; nested noisy-label down-weighting; round-2 verification |
 | `scripts/verify_phase5.py` | Phase 5 checks (submission contract, fresh-process reproduction, refit determinism, integrity) |
 | `reports/` | Input manifest (SHA-256), setup verification JSON + summary |
 | `submissions/` | Future submission CSVs |

@@ -1,0 +1,266 @@
+{
+  "run_at": "2026-12-03T12:10:41+05:30",
+  "result": "PASS",
+  "checks_total": 41,
+  "failures": 0,
+  "checks": [
+    {
+      "check": "C0: OOF byte-identical to p3-002 (explicit early stopping changes nothing at 12,800 rows)",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "C0: identical n_iter per fold",
+      "status": "PASS",
+      "expected": [
+        65,
+        62,
+        71,
+        74,
+        59
+      ],
+      "observed": [
+        65,
+        62,
+        71,
+        74,
+        59
+      ]
+    },
+    {
+      "check": "i1-c0: 16000 unique development rows, no holdout rows",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "i1-c0: probabilities finite, in [0,1], rows sum to 1",
+      "status": "PASS",
+      "expected": "valid",
+      "observed": 9.699999914403179e-09
+    },
+    {
+      "check": "i1-c0: prediction equals argmax of saved probabilities",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "i1-c0: id/row_index/fold mapping matches the saved split",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "i1-c0: macro-F1 recomputes from saved predictions",
+      "status": "PASS",
+      "expected": 0.9631276766376156,
+      "observed": 0.9631276766376156
+    },
+    {
+      "check": "i1-e1: 16000 unique development rows, no holdout rows",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "i1-e1: probabilities finite, in [0,1], rows sum to 1",
+      "status": "PASS",
+      "expected": "valid",
+      "observed": 1.2300000129528144e-08
+    },
+    {
+      "check": "i1-e1: prediction equals argmax of saved probabilities",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "i1-e1: id/row_index/fold mapping matches the saved split",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "i1-e1: macro-F1 recomputes from saved predictions",
+      "status": "PASS",
+      "expected": 0.9631262928686615,
+      "observed": 0.9631262928686615
+    },
+    {
+      "check": "i1-e1ab: 16000 unique development rows, no holdout rows",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "i1-e1ab: probabilities finite, in [0,1], rows sum to 1",
+      "status": "PASS",
+      "expected": "valid",
+      "observed": 1.2499999924031613e-08
+    },
+    {
+      "check": "i1-e1ab: prediction equals argmax of saved probabilities",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "i1-e1ab: id/row_index/fold mapping matches the saved split",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "i1-e1ab: macro-F1 recomputes from saved predictions",
+      "status": "PASS",
+      "expected": 0.9634486312602967,
+      "observed": 0.9634486312602967
+    },
+    {
+      "check": "i1-e2a: 16000 unique development rows, no holdout rows",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "i1-e2a: probabilities finite, in [0,1], rows sum to 1",
+      "status": "PASS",
+      "expected": "valid",
+      "observed": 2.0880948492507656e-07
+    },
+    {
+      "check": "i1-e2a: prediction equals argmax of saved probabilities",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "i1-e2a: id/row_index/fold mapping matches the saved split",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "i1-e2a: macro-F1 recomputes from saved predictions",
+      "status": "PASS",
+      "expected": 0.85527485844871,
+      "observed": 0.85527485844871
+    },
+    {
+      "check": "i1-e2b: 16000 unique development rows, no holdout rows",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "i1-e2b: probabilities finite, in [0,1], rows sum to 1",
+      "status": "PASS",
+      "expected": "valid",
+      "observed": 1.2100000001957767e-08
+    },
+    {
+      "check": "i1-e2b: prediction equals argmax of saved probabilities",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "i1-e2b: id/row_index/fold mapping matches the saved split",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "i1-e2b: macro-F1 recomputes from saved predictions",
+      "status": "PASS",
+      "expected": 0.9228111241093166,
+      "observed": 0.9228111241093166
+    },
+    {
+      "check": "i1-e3: 16000 unique development rows, no holdout rows",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "i1-e3: probabilities finite, in [0,1], rows sum to 1",
+      "status": "PASS",
+      "expected": "valid",
+      "observed": 9.169999870550782e-09
+    },
+    {
+      "check": "i1-e3: prediction equals argmax of saved probabilities",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "i1-e3: id/row_index/fold mapping matches the saved split",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "i1-e3: macro-F1 recomputes from saved predictions",
+      "status": "PASS",
+      "expected": 0.9636488773493059,
+      "observed": 0.9636488773493059
+    },
+    {
+      "check": "E1: healthy reference ignores non-healthy rows",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "E3: flags capped at 1% and only confident disagreements",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "E3: scrambling outer fold 0 labels leaves its flagged set unchanged",
+      "status": "PASS",
+      "expected": 128,
+      "observed": 128
+    },
+    {
+      "check": "E3: saved fold-0 flags equal a recomputation",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "E3: no flagged row is in its own outer validation fold",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "E3: inner 9,600-row fits had early stopping active",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "dependencies: main requirements.txt unchanged (aeon isolated in .venv-e2)",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "integrity: raw input SHA-256 unchanged",
+      "status": "PASS",
+      "expected": [],
+      "observed": []
+    },
+    {
+      "check": "integrity: split assignments unchanged",
+      "status": "PASS",
+      "expected": "58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548",
+      "observed": "58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548"
+    }
+  ]
+}

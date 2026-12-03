@@ -1,0 +1,59 @@
+{
+  "candidate": "i1-e1",
+  "incumbent": "reports/improvement_r1/i1-c0",
+  "hypothesis": "Missed imbalance/misalignment rows are high relative to a healthy machine of the same type, mount, load, speed and rating; load-aware healthy-reference residuals of 1X/2X/3X/rms expose this (diagnostic AUC on missed imbalance 0.646 raw -> 0.741).",
+  "change": "In-fold OLS reference fitted on healthy training rows only: log(v) ~ type x mount one-hot + load_pct + log rpm + log power_kw for os_amp_o1x/o2x/o3x/rms; 4 residual columns appended; HGB params as i1-c0.",
+  "incumbent_oof_macro_f1": 0.9631276766376156,
+  "candidate_oof_macro_f1": 0.9631262928686615,
+  "incumbent_oof_accuracy": 0.96025,
+  "candidate_oof_accuracy": 0.960375,
+  "paired": {
+    "cand_correct_inc_wrong": 86,
+    "inc_correct_cand_wrong": 84,
+    "mcnemar_exact_p": 0.9388949735923947,
+    "bootstrap_delta_mean": 3.976082135438208e-06,
+    "bootstrap_95ci": [
+      -0.0014335846071077546,
+      0.0014509112744048723
+    ]
+  },
+  "delta_oof_macro_f1": -1.3837689540885378e-06,
+  "delta_oof_accuracy": 0.00012499999999993072,
+  "fold_deltas": [
+    -0.0031782254828325307,
+    1.7278728486114225e-05,
+    0.0006166531927710439,
+    0.0007943332849437157,
+    0.0017537643156128047
+  ],
+  "folds_improved": 4,
+  "class_f1_deltas": {
+    "healthy": 0.00048413641487765613,
+    "imbalance": 0.0018266517412449668,
+    "misalignment": -0.0006860979982848958,
+    "bearing_fault": -0.0003701197871649464,
+    "looseness": -0.0012614892154425572
+  },
+  "cost_seconds": {
+    "incumbent": 57.313,
+    "candidate": 67.884,
+    "ratio": 1.1844433200146562
+  },
+  "criteria": {
+    "delta_ge_min": false,
+    "ci_lower_gt_0": false,
+    "folds_improved_ge_4": true,
+    "no_class_drop_gt_0.01": true,
+    "cost_ok": true
+  },
+  "policy_decision": "reject",
+  "policy": {
+    "min_delta": 0.003,
+    "min_folds_improved": 4,
+    "max_class_drop": 0.01,
+    "max_cost_ratio": 5.0,
+    "large_delta_cost_exempt": 0.01,
+    "bootstrap": 2000,
+    "seed": 0
+  }
+}

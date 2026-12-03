@@ -340,3 +340,30 @@ artifacts:            # paths (large binaries stay local/ignored)
   - **Batch 1 order:** C0 (explicit early stopping; byte-identity control) → E1 (load-aware healthy-reference amplitude residuals) → E2 (MultiRocket raw-signal model plus equal blend) → E3 (capped, cross-fitted noisy-label zero-weighting).
   - **Deferred:** spectral-kurtosis or multi-band demodulation (diagnostic negative), envelope harmonic summation, sinusoid cleanliness, CatBoost, hum-resolved fit (reserve), relearned blends or calibration.
 - **Status:** design complete; no configuration run; no new scores.
+
+---
+
+## Improvement cycle 1, round 2: implementation and measurement (batch 1)
+
+- **Author:** Gauravsharma2711
+- **Run date:** 2026-12-03, 11:30–12:10 IST
+- **Starting commit:** `8c396c0`
+- **Hashes:** data-manifest `e6e64f9c…` and split `58b330a4…a548`, both unchanged
+- **Seeds:** split 42, model 0, MultiRocket 0, bootstrap 0
+- **Environment:** main `.venv` unchanged (Python 3.13.5, numpy 2.5.5, pandas 3.1.2, scipy 1.18.1, scikit-learn 1.9.1). E2a ran in an isolated `.venv-e2` (`requirements-e2.txt`: aeon 1.6.0, numba 0.63.1, numpy 2.3.5, pandas 3.0.6, scipy 1.17.1, scikit-learn 1.9.1).
+- **Source hashes (SHA-256, first 16):** `models.py` cda42fb79f186a30, `label_quality.py` 16a8fd4e9050aa67, `run_multirocket.py` aaa2887a7b7d6871, `run_blend.py` f733a22f020418e9, `run_noise_weighting.py` 6bee9f759f30f500, `verify_improvement.py` 2d55f150fda122f0
+- **Results** (OOF on 16,000 development rows, compared with i1-c0):
+
+  | Run | Macro-F1 | Accuracy | Δ macro-F1 (CI) | Folds | Decision |
+  |---|---|---|---|---|---|
+  | **i1-c0** explicit early stopping | 0.9631 | 0.9603 | byte-identical OOF to p3-002 | — | control PASS; incumbent |
+  | **i1-e1** healthy-reference residuals with load | 0.9631 | 0.9604 | −0.0000 (−0.0014, +0.0015) | 4/5 | **reject** |
+  | **i1-e1ab** without load | 0.9634 | 0.9607 | +0.0003 (−0.0010, +0.0017) | 3/5 | not promoted |
+  | **i1-e2a** MultiRocket raw-signal model | 0.8553 | 0.8528 | −0.1079 | 0/5 | diagnostic: weak standalone; error overlap with incumbent 0.20, oracle 0.9690 |
+  | **i1-e2b** equal blend with i1-e2a | 0.9228 | 0.9193 | −0.0403 | 0/5 | **reject** (16.8× inference); learned blend not run (oracle gap 0.87 pp < 1.0 pp rule) |
+  | **i1-e3** nested 1%-capped noisy-label zero-weighting, scored on original labels | 0.9636 | 0.9609 | +0.0005 (−0.0009, +0.0019) | 3/5 | not promoted (5.0× training cost) |
+
+- **Verification:** `scripts/verify_improvement.py` 41/41 PASS
+- **Not run:** reserve configurations (E4 hum fit; final combination); final full-data training; submission; upload. The confirmation holdout was not used.
+- **Report:** `phases/03_iterative_optimization/IMPLEMENTATION_REPORT_R2.md`
+- **Decision:** the incumbent is unchanged (p3-002 ≡ i1-c0). 19 configurations have now been scored on these development folds.

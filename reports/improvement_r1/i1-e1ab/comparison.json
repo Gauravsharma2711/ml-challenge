@@ -1,0 +1,59 @@
+{
+  "candidate": "i1-e1ab",
+  "incumbent": "reports/improvement_r1/i1-c0",
+  "hypothesis": "Ablation of i1-e1: tests whether the load covariate drives any gain (diagnostic: without load 0.682 vs with load 0.741).",
+  "change": "Identical to i1-e1 except load_pct is removed from the reference design.",
+  "incumbent_oof_macro_f1": 0.9631276766376156,
+  "candidate_oof_macro_f1": 0.9634486312602967,
+  "incumbent_oof_accuracy": 0.96025,
+  "candidate_oof_accuracy": 0.9606875,
+  "paired": {
+    "cand_correct_inc_wrong": 73,
+    "inc_correct_cand_wrong": 66,
+    "mcnemar_exact_p": 0.6109736899560245,
+    "bootstrap_delta_mean": 0.0003250726846797217,
+    "bootstrap_95ci": [
+      -0.0010089736830414726,
+      0.001650221223486345
+    ]
+  },
+  "delta_oof_macro_f1": 0.0003209546226811133,
+  "delta_oof_accuracy": 0.00043749999999997957,
+  "fold_deltas": [
+    -0.002525495320004123,
+    -0.0007106101167222434,
+    0.0009083790503147116,
+    0.001809340486175648,
+    0.0021274107508988394
+  ],
+  "folds_improved": 3,
+  "class_f1_deltas": {
+    "healthy": 0.0008287457205395921,
+    "imbalance": 0.0014084525171809137,
+    "misalignment": -0.0003152637924187518,
+    "bearing_fault": 0.0005367243968721347,
+    "looseness": -0.0008538857287685442
+  },
+  "cost_seconds": {
+    "incumbent": 57.313,
+    "candidate": 64.718,
+    "ratio": 1.129202798666969
+  },
+  "criteria": {
+    "delta_ge_min": false,
+    "ci_lower_gt_0": false,
+    "folds_improved_ge_4": false,
+    "no_class_drop_gt_0.01": true,
+    "cost_ok": true
+  },
+  "policy_decision": "retain_as_alternative",
+  "policy": {
+    "min_delta": 0.003,
+    "min_folds_improved": 4,
+    "max_class_drop": 0.01,
+    "max_cost_ratio": 5.0,
+    "large_delta_cost_exempt": 0.01,
+    "bootstrap": 2000,
+    "seed": 0
+  }
+}

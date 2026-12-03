@@ -1,0 +1,57 @@
+{
+  "candidate": "i1-e2a",
+  "incumbent": "reports/improvement_r1/i1-c0",
+  "hypothesis": "A raw-waveform random-convolution model (MultiRocket) makes errors different from the feature-based trees, so it can complement them (diagnostic standalone run; promotion is decided on the equal blend i1-e2b).",
+  "change": "Standalone model on raw float32 signals: aeon 1.6.0 MultiRocket (n_kernels 2500 -> ~20,000 features, normalise=False to keep amplitude, random_state 0, fitted per training fold) + in-fold StandardScaler + LogisticRegression(C=1.0, max_iter=1000). Runs in the isolated .venv-e2.",
+  "candidate_oof_macro_f1": 0.85527485844871,
+  "incumbent_oof_macro_f1": 0.9631276766376156,
+  "paired": {
+    "cand_correct_inc_wrong": 140,
+    "inc_correct_cand_wrong": 1859,
+    "mcnemar_exact_p": 0.0,
+    "bootstrap_delta_mean": -0.1077952841625332,
+    "bootstrap_95ci": [
+      -0.11296883610665505,
+      -0.10289736355992254
+    ]
+  },
+  "delta_oof_macro_f1": -0.10785281818890557,
+  "delta_oof_accuracy": -0.10743750000000007,
+  "fold_deltas": [
+    -0.1177869750619921,
+    -0.11116230653548609,
+    -0.09848034653605175,
+    -0.10576832751532239,
+    -0.10604222686755682
+  ],
+  "folds_improved": 0,
+  "class_f1_deltas": {
+    "healthy": -0.13774529358222654,
+    "imbalance": -0.042173712507905914,
+    "misalignment": -0.10145703319211741,
+    "bearing_fault": -0.04479861456980372,
+    "looseness": -0.21308943709247397
+  },
+  "cost_seconds": {
+    "incumbent": 57.313,
+    "candidate": 791.607,
+    "ratio": 13.811997278104442
+  },
+  "criteria": {
+    "delta_ge_min": false,
+    "ci_lower_gt_0": false,
+    "folds_improved_ge_4": false,
+    "no_class_drop_gt_0.01": false,
+    "cost_ok": false
+  },
+  "policy_decision": "reject",
+  "policy": {
+    "min_delta": 0.003,
+    "min_folds_improved": 4,
+    "max_class_drop": 0.01,
+    "max_cost_ratio": 5.0,
+    "large_delta_cost_exempt": 0.01,
+    "bootstrap": 2000,
+    "seed": 0
+  }
+}

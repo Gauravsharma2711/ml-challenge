@@ -1,0 +1,35 @@
+{
+  "name": "i1-e2a",
+  "version": 1,
+  "parent": null,
+  "hypothesis": "A raw-waveform random-convolution model (MultiRocket) makes errors different from the feature-based trees, so it can complement them (diagnostic standalone run; promotion is decided on the equal blend i1-e2b).",
+  "change": "Standalone model on raw float32 signals: aeon 1.6.0 MultiRocket (n_kernels 2500 -> ~20,000 features, normalise=False to keep amplitude, random_state 0, fitted per training fold) + in-fold StandardScaler + LogisticRegression(C=1.0, max_iter=1000). Runs in the isolated .venv-e2.",
+  "features": {
+    "set": "raw_signal",
+    "input": "float32 signals 2048 samples, no per-series normalization"
+  },
+  "model": {
+    "class": "aeon MultiRocket + sklearn StandardScaler + LogisticRegression",
+    "params": {
+      "n_kernels": 2500,
+      "max_dilations_per_kernel": 32,
+      "n_features_per_kernel": 4,
+      "normalise": false,
+      "n_jobs": 4,
+      "random_state": 0,
+      "logreg_C": 1.0,
+      "logreg_max_iter": 1000,
+      "chunk_rows": 1000
+    }
+  },
+  "split_hash": "58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548",
+  "class_order": [
+    "healthy",
+    "imbalance",
+    "misalignment",
+    "bearing_fault",
+    "looseness"
+  ],
+  "evaluation": "5-fold OOF on development partition (configs/evaluation.json)",
+  "fallback_rule": "If the 1,000-row pilot projects > 60 min for the 5-fold run, use n_kernels 1250 (~10,000 features). Fixed before running."
+}

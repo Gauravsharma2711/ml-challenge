@@ -1,0 +1,55 @@
+{
+  "name": "i1-e1ab",
+  "version": 1,
+  "parent": "i1-c0",
+  "hypothesis": "Ablation of i1-e1: tests whether the load covariate drives any gain (diagnostic: without load 0.682 vs with load 0.741).",
+  "change": "Identical to i1-e1 except load_pct is removed from the reference design.",
+  "features": {
+    "set": "composite",
+    "variant": "v2_true_rms",
+    "batch_rows": 1000,
+    "include_baseline": true,
+    "families": [
+      "order_spectrum",
+      "bearing_envelope"
+    ]
+  },
+  "model": {
+    "class": "factory_doctor.models.HealthyReferenceHGB",
+    "params": {
+      "value_cols": [
+        "os_amp_o1x",
+        "os_amp_o2x",
+        "os_amp_o3x",
+        "rms"
+      ],
+      "covariates": [
+        "log_rpm",
+        "log_power_kw"
+      ],
+      "reference_label": "healthy",
+      "eps": 1e-06,
+      "min_group_rows": 150,
+      "hgb_params": {
+        "max_iter": 300,
+        "learning_rate": 0.06,
+        "class_weight": "balanced",
+        "random_state": 0,
+        "early_stopping": true,
+        "validation_fraction": 0.1,
+        "n_iter_no_change": 10,
+        "scoring": "loss",
+        "tol": 1e-07
+      }
+    }
+  },
+  "split_hash": "58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548",
+  "class_order": [
+    "healthy",
+    "imbalance",
+    "misalignment",
+    "bearing_fault",
+    "looseness"
+  ],
+  "evaluation": "5-fold OOF on development partition (configs/evaluation.json)"
+}

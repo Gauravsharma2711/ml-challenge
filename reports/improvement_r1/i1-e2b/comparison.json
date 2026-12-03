@@ -1,0 +1,47 @@
+{
+  "candidate": "i1-e2b",
+  "incumbent": "reports/improvement_r1/i1-c0",
+  "delta_oof_macro_f1": -0.04031655252829891,
+  "delta_oof_accuracy": -0.04093750000000007,
+  "paired": {
+    "cand_correct_inc_wrong": 121,
+    "inc_correct_cand_wrong": 776,
+    "mcnemar_exact_p": 1.1124334610674599e-117,
+    "bootstrap_delta_mean": -0.04031488029224579,
+    "bootstrap_95ci": [
+      -0.043834565225258026,
+      -0.036752184824078084
+    ]
+  },
+  "fold_deltas": [
+    -0.04161559993957975,
+    -0.041690051865525546,
+    -0.03201897274304566,
+    -0.04121801616342491,
+    -0.04502529611964212
+  ],
+  "folds_improved": 0,
+  "class_f1_deltas": {
+    "healthy": -0.05460658492842041,
+    "imbalance": -0.020484535636169476,
+    "misalignment": -0.03441941036799179,
+    "bearing_fault": -0.016686385949179372,
+    "looseness": -0.07538584575973273
+  },
+  "inference_cost_ratio": 16.817440441790275,
+  "criteria": {
+    "delta_ge_0.003": false,
+    "ci_lower_gt_0": false,
+    "folds_improved_ge_4": false,
+    "no_class_drop_gt_0.01": false,
+    "inference_cost_ok": false
+  },
+  "policy": {
+    "min_delta": 0.003,
+    "min_folds_improved": 4,
+    "max_class_drop": 0.01,
+    "max_inference_ratio": 3.0,
+    "large_delta_cost_exempt": 0.01
+  },
+  "policy_decision": "reject"
+}

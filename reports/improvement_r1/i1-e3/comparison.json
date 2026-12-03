@@ -1,0 +1,57 @@
+{
+  "candidate": "i1-e3",
+  "incumbent": "reports/improvement_r1/i1-c0",
+  "hypothesis": "Training on the ~1% look-alike mislabels shifts boundaries between look-alike classes; zero-weighting only the most confidently suspected training rows (inner cross-fitted, capped) improves held-out macro-F1 measured on the ORIGINAL labels.",
+  "change": "Model and features as i1-c0. Per outer fold: inner 4-fold OOF on outer-training rows (explicit early stopping), flag p(given)<0.01 and max p>=0.9, ranked by self-confidence, capped at 1.0% of rows and 2% of any class; flagged rows get sample_weight 0; refit; outer fold scored on original labels.",
+  "candidate_oof_macro_f1": 0.9636488773493059,
+  "incumbent_oof_macro_f1": 0.9631276766376156,
+  "paired": {
+    "cand_correct_inc_wrong": 80,
+    "inc_correct_cand_wrong": 70,
+    "mcnemar_exact_p": 0.46254951786682985,
+    "bootstrap_delta_mean": 0.0005317780884036417,
+    "bootstrap_95ci": [
+      -0.0008682164123081426,
+      0.0018970882706786341
+    ]
+  },
+  "delta_oof_macro_f1": 0.0005212007116903727,
+  "delta_oof_accuracy": 0.0006249999999999867,
+  "fold_deltas": [
+    0.0008454981705874332,
+    -0.00010128711479628905,
+    -0.0014646412478533932,
+    0.001027222404959005,
+    0.0023072868435296545
+  ],
+  "folds_improved": 3,
+  "class_f1_deltas": {
+    "healthy": 0.0013118755707017815,
+    "imbalance": 0.0007521712997514696,
+    "misalignment": 0.0014012398126111991,
+    "bearing_fault": -0.00039413228807294587,
+    "looseness": -0.0004651508365389745
+  },
+  "cost_seconds": {
+    "incumbent": 57.313,
+    "candidate": 288.19,
+    "ratio": 5.028353078708146
+  },
+  "criteria": {
+    "delta_ge_min": false,
+    "ci_lower_gt_0": false,
+    "folds_improved_ge_4": false,
+    "no_class_drop_gt_0.01": true,
+    "cost_ok": false
+  },
+  "policy_decision": "retain_as_alternative",
+  "policy": {
+    "min_delta": 0.003,
+    "min_folds_improved": 4,
+    "max_class_drop": 0.01,
+    "max_cost_ratio": 5.0,
+    "large_delta_cost_exempt": 0.01,
+    "bootstrap": 2000,
+    "seed": 0
+  }
+}

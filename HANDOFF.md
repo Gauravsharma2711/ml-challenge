@@ -2,26 +2,34 @@
 
 Update this file on every push. Keep earlier handoffs in the history section below; don't erase them.
 
-## Current state: improvement cycle 1, round 1 of 3 (architecture and diagnosis) COMPLETE
+## Current state: improvement cycle 1, round 2 of 3 (implementation and measurement) COMPLETE
 
-- **Status:** design only. No model trained and no new score. Publishing is waiting for the owner's manual commit and push.
-- **Incumbent (unchanged):** the Phase 5 final pipeline (p3-002, `configs/final_pipeline.json`). Details below.
-- **Score ledger:**
-  - Public leaderboard macro-F1 **0.9733**: user reported. Its link to `submissions/factory_doctor_final-p3-002.csv` is **UNVERIFIED**; fill in `phases/05_final_submission/UPLOAD_RECORD.md`.
-  - Development OOF **0.9631 / 0.9603**: recomputed.
-  - Historical confirmation **0.9670 / 0.9645**: already used; never reuse it for selection.
-- **Plan:** `phases/03_iterative_optimization/IMPROVEMENT_PLAN.md`. Diagnosis: `scripts/diagnose_round1.py` → `reports/improvement_r1/error_diagnosis.json`. References and licenses: `phases/03_iterative_optimization/REFERENCE_REGISTER.md`.
-- **Next action (round 2, code-writer):** implement and run batch 1 in this order, within at most 8 configurations in total:
-  1. **C0:** explicit early stopping. Must reproduce p3-002 OOF byte-for-byte.
-  2. **E1:** load-aware, healthy-only, in-fold amplitude reference residuals (+ ablation without load).
-  3. **E2:** aeon MultiRocket raw-signal model and its equal blend. Needs a new pinned dependency; check Python 3.13 wheels first.
-  4. **E3:** capped, cross-fitted noisy-label zero-weighting.
+```
+Current public leaderboard macro-F1: 0.9733 — historical user report (file mapping UNVERIFIED)
+New candidate development macro-F1: none promoted (incumbent 0.9631; best non-promoted i1-e3 0.9636, delta +0.0005, CI includes 0)
+New candidate public macro-F1: NOT UPLOADED
+Candidate configuration: configs/experiments/i1-c0.json (incumbent p3-002 with explicit early stopping; byte-identical OOF)
+Reproduction: run_experiment.py --config configs\experiments\i1-c0.json -> OOF byte-identical to p3-002; verify_improvement.py 41/41 PASS
+Review status: PENDING
+Final full-data training: NOT RUN in this round
+Git publishing: Awaiting manual commands
+```
 
-  Contracts are in plan §10.
+- **Batch 1 results** (details in `phases/03_iterative_optimization/IMPLEMENTATION_REPORT_R2.md`):
+  - E1 healthy-reference residuals: Δ −0.0000, rejected.
+  - E1 ablation: +0.0003, not promoted.
+  - E2a MultiRocket standalone: 0.8553. Errors are complementary but the model is weak.
+  - E2b equal blend: −0.0403, rejected.
+  - E3 noisy-label zero-weighting: +0.0005, CI includes 0, not promoted.
+- **Budget:** 6 of 8 configurations used. The reserve (E4 hum-resolved fit, final combination) was not run.
+- **Environment:** aeon lives only in the isolated `.venv-e2` (`requirements-e2.txt`). Installing it in `.venv` would downgrade numpy, pandas and scipy. The main `requirements.txt` is unchanged.
+- **Early stopping:** explicit in all new configs; inner 9,600-row fits now stop early. When the final pipeline is next refitted, switch `configs/final_pipeline.json` to the i1-c0 parameters. This is behavior-identical above 10,000 rows. It was not edited now because it is hash-pinned to the saved model.
+- **The deployed submission is unchanged:** `submissions/factory_doctor_final-p3-002.csv`.
+- **Next action:** round 3 (code review) of the round-2 code and decisions. Any further modelling needs a new architecture decision; candidate ideas are in the report's last section.
 - **Pending manual actions:**
-  1. Make the GitHub repo private. It was still public at the Phase 5 check.
+  1. Make the GitHub repo private (still publicly reachable).
   2. Commit and push this round.
-  3. Record the 0.9733 upload (file, SHA-256, time) in `UPLOAD_RECORD.md`.
+  3. Record the 0.9733 upload in `UPLOAD_RECORD.md`.
 
 ## Phase 5 state (final pipeline, still the incumbent)
 
@@ -100,3 +108,4 @@ If the team wants to use more of its upload allowance, any new model must go bac
 - 2026-12-02 · Gauravsharma2711 · p4: Phase 4 complete; nested cross-fitting of 6 configurations; single model p3-002 kept (0.9631 / 0.9603); 54/54 checks; holdout NOT EVALUATED.
 - 2026-12-02 · Gauravsharma2711 · p5: Phase 5 implementation complete; confirmation 0.9670 / 0.9645 (one-time); final fit on 20,000 rows; submission validated (sha256 3902c1c7…); 26/26 checks; Git push and upload PENDING.
 - 2026-12-03 · Gauravsharma2711 · improvement cycle 1 round 1: diagnosis and plan (no training); public 0.9733 user reported (mapping UNVERIFIED); next: C0 → E1 → E2 → E3.
+- 2026-12-03 · Gauravsharma2711 · improvement cycle 1 round 2: batch 1 (C0, E1, E1-ab, E2a, E2b, E3) measured; no promotion; incumbent unchanged; 41/41 checks; review PENDING.
