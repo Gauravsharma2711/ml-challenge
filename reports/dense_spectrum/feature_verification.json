@@ -1,0 +1,173 @@
+{
+  "run_at": "2026-12-03T12:49:18+05:30",
+  "result": "PASS",
+  "checks_total": 24,
+  "failures": 0,
+  "checks": [
+    {
+      "check": "order tone: 0.5 g at order 2, rpm 900 -> cell 2.00 reads 0.5 g within 2%",
+      "status": "PASS",
+      "expected": 0.5,
+      "observed": 0.5
+    },
+    {
+      "check": "order tone: rpm 900, cells whose bins are >= 2 bins from the line stay < 5% of it",
+      "status": "PASS",
+      "expected": "< 0.025",
+      "observed": 0.0
+    },
+    {
+      "check": "order tone: 0.5 g at order 2, rpm 1800 -> cell 2.00 reads 0.5 g within 2%",
+      "status": "PASS",
+      "expected": 0.5,
+      "observed": 0.5
+    },
+    {
+      "check": "order tone: rpm 1800, cells whose bins are >= 2 bins from the line stay < 5% of it",
+      "status": "PASS",
+      "expected": "< 0.025",
+      "observed": 0.0
+    },
+    {
+      "check": "order tone: 0.5 g at order 2, rpm 3000 -> cell 2.00 reads 0.5 g within 2%",
+      "status": "PASS",
+      "expected": 0.5,
+      "observed": 0.5
+    },
+    {
+      "check": "order tone: rpm 3000, cells whose bins are >= 2 bins from the line stay < 5% of it",
+      "status": "PASS",
+      "expected": "< 0.025",
+      "observed": 0.0
+    },
+    {
+      "check": "order tones 1X/3X/5.5X at rpm 1500 read 0.3/0.2/(0.1 x Hann half-bin scalloping 0.85)",
+      "status": "PASS",
+      "expected": [
+        0.3,
+        0.2,
+        0.085
+      ],
+      "observed": [
+        0.3,
+        0.2,
+        0.0849
+      ]
+    },
+    {
+      "check": "envelope: 700 Hz carrier modulated at BPFO (order 3.585) peaks within 0.05 order of 3.585",
+      "status": "PASS",
+      "expected": 3.585,
+      "observed": 3.55
+    },
+    {
+      "check": "band-pass (forward-backward) power gain 0.5 at 400/1000 Hz, 1 at 700 Hz, < 0.06 at 300 Hz",
+      "status": "PASS",
+      "expected": [
+        0.05,
+        0.5,
+        1.0,
+        0.5
+      ],
+      "observed": [
+        0.051,
+        0.5,
+        1.0,
+        0.5
+      ]
+    },
+    {
+      "check": "frequency bounds: rpm 4000 (grid leaves 1-1023 Hz) raises instead of padding",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "frequency bounds: rpm 200 (grid leaves 1-1023 Hz) raises instead of padding",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "non-float32 batch is rejected",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "batch-size invariance (1000 / 137 / 2000 rows per batch)",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "determinism: identical on a second extraction",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "finite outputs on 2,000 real rows",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "column order equals feature_names() (552 = 316 order + 236 envelope)",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "index is the original row_index 0..1999",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "row alignment: row 1234 from its own signal row equals the batch result",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "independence: permuted ids and removed labels give identical features",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "no identifier/label/fold/row_index column among predictors",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "envelope spectrum is the verified bearing_envelope one (be_shaft_1x reproduced on 200 rows)",
+      "status": "PASS",
+      "expected": 0,
+      "observed": 0.0
+    },
+    {
+      "check": "cache key changes with grid, representation set and split",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "cache key is bound to the source version (dense_spectrum, order_spectrum, bearing_envelope)",
+      "status": "PASS",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "check": "default grids lie inside 1-1023 Hz for every supplied train and test rpm",
+      "status": "PASS",
+      "expected": "inside",
+      "observed": {
+        "rpm_min": 696.0,
+        "rpm_max": 3613.0
+      }
+    }
+  ]
+}

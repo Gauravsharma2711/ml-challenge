@@ -1,0 +1,24 @@
+{
+  "label": "SCREENING ONLY - one fold; not comparable with full CV and never used for promotion",
+  "fold": 0,
+  "n_features": 621,
+  "n_train": 12800,
+  "n_valid": 3200,
+  "fit_seconds": 113.333,
+  "predict_seconds": 0.16,
+  "n_iter": 63,
+  "early_stopping_active": true,
+  "peak_working_set_mb": 621.6,
+  "feature_timing": {
+    "incumbent_feature_seconds": 0.018,
+    "incumbent_feature_cache_hit": true,
+    "dense_feature_seconds": 5.555,
+    "dense_feature_cache_hit": false,
+    "dense_cache_key": "d71c5b6081bae9434f430d3989a1230a2f7213b859a786c6bd867f3f612259ab",
+    "incumbent_cache_key": "6d680dd56bf81086820ad19543093c45adce9b1677fcb707bf80aa43e7ef431c"
+  },
+  "fold_macro_f1": 0.9593763692334081,
+  "fold_accuracy": 0.9565625,
+  "incumbent_fold_macro_f1": 0.9596897889308801,
+  "incumbent_fold_accuracy": 0.956875
+}

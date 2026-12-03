@@ -1,0 +1,69 @@
+{
+  "created": "2026-12-03T12:46:51+05:30",
+  "purpose": "incumbent protection before the dense-spectrum experiment; re-check with --check",
+  "incumbent": {
+    "name": "p3-002 (final pipeline; i1-c0 is its explicit-early-stopping restatement)",
+    "public_macro_f1": "0.9733 user-reported; link to the submission file not recorded in UPLOAD_RECORD.md (UNVERIFIED)",
+    "train": ".\\.venv\\Scripts\\python.exe scripts\\train_final.py full",
+    "predict": ".\\.venv\\Scripts\\python.exe scripts\\predict.py"
+  },
+  "git": {
+    "commit": "e21df7931f50b1fa7345d96f203d1efd24bae4f0",
+    "protected_and_source_files_equal_commit": true,
+    "note": "only this new script was untracked when the manifest was written"
+  },
+  "incumbent_train_feature_cache_key": "6d680dd56bf81086820ad19543093c45adce9b1677fcb707bf80aa43e7ef431c",
+  "files": {
+    "submissions/factory_doctor_final-p3-002.csv": "3902c1c72853b922f71a4aae00aaa50049b6b2e17539de7ff014ee71cb386585",
+    "models/phase05/final_model.joblib": "206d7774d16ef938f0d02261e53590259aa2a8da0df9536f9e5d65cb5b5a0e09",
+    "configs/final_pipeline.json": "f06da8a9ce4d95fd6f6fbfdc09c92ee60c68462ff758a059cea1b10ced033695",
+    "configs/experiments/p3-002.json": "3b8b0becf6ce094df6bf6f0e94b66b0a0ac5a0ebeabcf9bb061c28f59c97a99a",
+    "configs/experiments/i1-c0.json": "deb727a020f6fdead1fa7aa1fd13041dfda8afbdc7a74343900a595f530a638b",
+    "configs/evaluation.json": "1d3ed087ea68ee9ddb94c7fd6a26d4c64f6081460477d06fae4df9e9e136cf59",
+    "requirements.txt": "53090bdca6acd0dc917e54f052e61f4c5c92c6c158ec4801e2caada8ee6d6a82",
+    "requirements-e2.txt": "2d9be6971bf84e5f6a2c7ecc9796ade64b3bfb349122967c657bee22aa8ac39a",
+    "reports/input_manifest.json": "14af9307ce78c19224c0b3bca27e8028969c50805322d94f01c9f432abbda15c",
+    "reports/splits/manifest.json": "0e6b06d6c128e00559aa71ee0810348ad0f769a13e274d6936e50e7c4e7e5372",
+    "reports/phase05/test_probabilities.csv": "ea151ef0ed5d29b73a5dfc0201e4d238a15fc140e936bf8d974a8c442e4e872d",
+    "reports/phase05/final_artifact_manifest.json": "ab962a4d63445e059eca2f50b9251c8c7ab01991c7decd6003424a173196c203",
+    "reports/phase05/submission_validation.json": "04c135d426f93242178c02d6543d9049ca99ff34c5bc75dcb58936623df0403a",
+    "reports/phase03/p3-002/oof_predictions.csv": "ecec5cb83c102caed0dcc0785ec226d5bc2d8e08efe73e15fb3b3aa6e0a44780",
+    "reports/phase03/p3-002/metrics.json": "4b1051a37055722b1d755b621abaeefd1cc81f5d3075adcb7988cb68e1ed9d8b",
+    "reports/improvement_r1/i1-c0/oof_predictions.csv": "ecec5cb83c102caed0dcc0785ec226d5bc2d8e08efe73e15fb3b3aa6e0a44780",
+    "reports/improvement_r1/i1-c0/metrics.json": "1f5a8bbc7d03a715ee93ff9daf768c2e01767fc3f11f7b9c89b99a3c8b1f2fd9",
+    "scripts/train_final.py": "e41b30912b1c50e6b68d2c755c011560c49c2a524cb045f6752a1022478162ef",
+    "scripts/predict.py": "a74ca77a400e2726ac549d45b3de671270e44cdede0c7af73654871da53204b8",
+    "scripts/validate_submission.py": "ae030cdf92fc1c346e63f64a18f66883836685e1960dbcf8d7ca0525a7f4db0a",
+    "scripts/run_experiment.py": "27b2cba54c6636a35cbd3cbaa7d524060e02410ec45d4348918446e391b1ad03",
+    "src/factory_doctor/__init__.py": "5d68954f669eee4455dbc3234feb83f21278cf0bf5154712416c2b708597df91",
+    "src/factory_doctor/bearing_envelope.py": "d062c2db834f10b859261e8a55ad4fc5ef0e31d3842c5fb5512645ebb3eb7b34",
+    "src/factory_doctor/comparison.py": "81966ce3c0efa22806e953173f503cd74c7e5c34152b2bbd08d63398155c63d9",
+    "src/factory_doctor/data.py": "2dc2ea4112f2c0519adb67fb54e3c6f8f3543ed41fd822c817f435f392af687e",
+    "src/factory_doctor/ensemble.py": "0d74831fea385403a9878f47ef6df7e61da132edd0ceb87e3a283d81c4c1dcf3",
+    "src/factory_doctor/evaluation.py": "05b3327a6aa7e0ae615e285ca1415e2761cb59159acd41c3d787da6b8bb00640",
+    "src/factory_doctor/features.py": "dd8c6ced8e0d7e459dcfc5cd8cdf06f07c7ca75d1090e747f0c730392ae8edec",
+    "src/factory_doctor/final_pipeline.py": "38bfa2300faaf5154c4f8f6776bedbd12644b8f840de38e828ecad07a8ad3773",
+    "src/factory_doctor/label_quality.py": "16a8fd4e9050aa67796f5ea1616d6be944a39be9bc8f8c5d8ac64691f4c861af",
+    "src/factory_doctor/models.py": "cda42fb79f186a306dab522ceee4ec4e3a8251250ba887e376825a62ecb130db",
+    "src/factory_doctor/order_spectrum.py": "b9e8740b341676c168076ca133b3f8e534cb95836309cab261e8451a0f8789e7",
+    "src/factory_doctor/paths.py": "9d091a08ca6e4813a7bdba6bc426f3d3a4f705d2c7744b79b4efd883e0c2670f",
+    "src/factory_doctor/splits.py": "4f9d7f94722542976d41ab90c9d3913fc23a35942abf200639966033d2efdf28",
+    "src/factory_doctor/submission.py": "a74ffe6d3fd8bb9e4bf9cfd816f2160069d22a1a7719b7f2750cbcd362ebe49b",
+    "src/factory_doctor/time_shape.py": "37a037ac59f92105f68687c5f7ea07f8944b4597012e229b8e0481bc901919bb"
+  },
+  "backups": {
+    "models/phase05/final_model.joblib": {
+      "backup": "models/backups/incumbent_p3-002/final_model.joblib",
+      "sha256": "206d7774d16ef938f0d02261e53590259aa2a8da0df9536f9e5d65cb5b5a0e09"
+    },
+    "submissions/factory_doctor_final-p3-002.csv": {
+      "backup": "models/backups/incumbent_p3-002/factory_doctor_final-p3-002.csv",
+      "sha256": "3902c1c72853b922f71a4aae00aaa50049b6b2e17539de7ff014ee71cb386585"
+    },
+    "git_archive": {
+      "backup": "models/backups/incumbent_p3-002/source_e21df79.zip",
+      "sha256": "bffc5f4cdc4e6b761e1fc21b64d5c9f4d4a6cf427219bec219fae4c1381b192b",
+      "commit": "e21df7931f50b1fa7345d96f203d1efd24bae4f0"
+    }
+  }
+}

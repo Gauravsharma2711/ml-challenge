@@ -1,0 +1,83 @@
+{
+  "name": "ds-001",
+  "version": 1,
+  "parent": "i1-c0",
+  "hypothesis": "Dense speed-normalized (shaft-order) amplitude spectra and bearing-envelope spectra retain information that the incumbent's selected peaks and summary statistics discard, especially for healthy versus mild-fault rows.",
+  "change": "Features = the incumbent's 69 (unchanged, same cache) + 552 dense values: 316 max-pooled order-spectrum cells (0.25-16 orders, step 0.05) and 236 max-pooled envelope-spectrum cells (0.25-12 orders, step 0.05), log1p(amplitude / 1e-3 g). Model, parameters, seeds, folds unchanged from i1-c0.",
+  "features": {
+    "set": "composite",
+    "variant": "v2_true_rms",
+    "batch_rows": 1000,
+    "include_baseline": true,
+    "families": [
+      "order_spectrum",
+      "bearing_envelope"
+    ]
+  },
+  "dense": {
+    "representations": [
+      "order",
+      "envelope"
+    ],
+    "order_grid": {
+      "start": 0.25,
+      "stop": 16.0,
+      "step": 0.05
+    },
+    "envelope_grid": {
+      "start": 0.25,
+      "stop": 12.0,
+      "step": 0.05
+    },
+    "log_ref_g": 0.001,
+    "batch_rows": 1000
+  },
+  "model": {
+    "class": "sklearn.ensemble.HistGradientBoostingClassifier",
+    "params": {
+      "max_iter": 300,
+      "learning_rate": 0.06,
+      "class_weight": "balanced",
+      "random_state": 0,
+      "early_stopping": true,
+      "validation_fraction": 0.1,
+      "n_iter_no_change": 10,
+      "scoring": "loss",
+      "tol": 1e-07
+    }
+  },
+  "split_hash": "58b330a454af7c4eb18776d9e2efe6c058f578d2e41b32cd7001c7d66fa8a548",
+  "class_order": [
+    "healthy",
+    "imbalance",
+    "misalignment",
+    "bearing_fault",
+    "looseness"
+  ],
+  "evaluation": "5-fold OOF on the saved development partition (configs/evaluation.json); confirmation holdout not used",
+  "comparator": "reports/improvement_r1/i1-c0 (p3-002 with explicit early stopping; OOF byte-identical to p3-002)",
+  "decision_rule": {
+    "fixed_before_run": true,
+    "require_no_lower": [
+      "oof_macro_f1",
+      "oof_accuracy"
+    ],
+    "credible_improvement_in_at_least_one": "paired bootstrap 95% CI lower bound > 0 (2,000 resamples of development rows, seed 0) AND improved in >= 4 of 5 folds, for that metric",
+    "max_class_f1_drop": 0.01,
+    "outcomes": {
+      "all_met": "PROMOTE AFTER REVIEW (after one ablation and a reproduction rerun)",
+      "delta_positive_not_credible": "EXPERIMENTAL CANDIDATE (incumbent stays selected)",
+      "otherwise": "KEEP INCUMBENT"
+    },
+    "also_reported": "Phase 3 policy (delta >= 0.003, CI > 0, >= 4/5 folds, no class drop > 0.01, cost <= 5x unless delta >= 0.01) for continuity"
+  },
+  "budget": {
+    "screening": "fold 0 only, SCREENING ONLY: measures extraction, memory and one-fold training cost; never used for promotion",
+    "full_runs_max": 3,
+    "plan": [
+      "ds-001 full 5-fold",
+      "if ds-001 meets the rule: one ablation ds-002 (order spectrum only) and one reproduction rerun of the winner",
+      "if not: stop and report"
+    ]
+  }
+}

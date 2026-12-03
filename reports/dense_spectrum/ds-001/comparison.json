@@ -1,0 +1,166 @@
+{
+  "candidate": "ds-001",
+  "incumbent": "reports/improvement_r1/i1-c0",
+  "hypothesis": "Dense speed-normalized (shaft-order) amplitude spectra and bearing-envelope spectra retain information that the incumbent's selected peaks and summary statistics discard, especially for healthy versus mild-fault rows.",
+  "decision_rule": {
+    "fixed_before_run": true,
+    "require_no_lower": [
+      "oof_macro_f1",
+      "oof_accuracy"
+    ],
+    "credible_improvement_in_at_least_one": "paired bootstrap 95% CI lower bound > 0 (2,000 resamples of development rows, seed 0) AND improved in >= 4 of 5 folds, for that metric",
+    "max_class_f1_drop": 0.01,
+    "outcomes": {
+      "all_met": "PROMOTE AFTER REVIEW (after one ablation and a reproduction rerun)",
+      "delta_positive_not_credible": "EXPERIMENTAL CANDIDATE (incumbent stays selected)",
+      "otherwise": "KEEP INCUMBENT"
+    },
+    "also_reported": "Phase 3 policy (delta >= 0.003, CI > 0, >= 4/5 folds, no class drop > 0.01, cost <= 5x unless delta >= 0.01) for continuity"
+  },
+  "rule_result": {
+    "delta_macro_f1": -0.0010070092915370754,
+    "delta_accuracy": -0.0010625000000000773,
+    "fold_delta_macro_f1": [
+      -0.00031341969747200604,
+      -0.0014491249029642272,
+      -0.0013424739749752224,
+      -0.0008436700621827775,
+      -0.0010853961265736567
+    ],
+    "fold_delta_accuracy": [
+      -0.00031250000000004885,
+      -0.0015624999999999112,
+      -0.0015624999999999112,
+      -0.0009375000000000355,
+      -0.0009375000000000355
+    ],
+    "folds_improved_macro_f1": 0,
+    "folds_improved_accuracy": 0,
+    "class_f1_deltas": {
+      "healthy": -0.0014117783157427954,
+      "imbalance": -0.0014023300558742013,
+      "misalignment": -0.0007238687064794469,
+      "bearing_fault": -1.186562076616049e-05,
+      "looseness": -0.0014852037588225508
+    },
+    "criteria": {
+      "macro_f1_not_lower": false,
+      "accuracy_not_lower": false,
+      "credible_improvement_macro_f1": false,
+      "credible_improvement_accuracy": false,
+      "no_class_f1_drop_gt_0.01": true
+    },
+    "decision": "KEEP INCUMBENT"
+  },
+  "bootstrap": {
+    "n_boot": 2000,
+    "seed": 0,
+    "macro_f1_ci95": [
+      -0.0023088330917660437,
+      0.00031731275825234675
+    ],
+    "accuracy_ci95": [
+      -0.0025000000000000577,
+      0.0003750000000000142
+    ]
+  },
+  "paired": {
+    "cand_correct_inc_wrong": 56,
+    "inc_correct_cand_wrong": 73,
+    "mcnemar_exact_p": 0.15865371419232277,
+    "bootstrap_delta_mean": -0.0010146420019471775,
+    "bootstrap_95ci": [
+      -0.0023088330917660437,
+      0.00031731275825234675
+    ]
+  },
+  "error_counts": {
+    "inc": {
+      "imbalance->healthy": 165,
+      "healthy->imbalance": 88,
+      "bearing_fault->healthy": 128,
+      "healthy->bearing_fault": 32
+    },
+    "cand": {
+      "imbalance->healthy": 178,
+      "healthy->imbalance": 83,
+      "bearing_fault->healthy": 128,
+      "healthy->bearing_fault": 32
+    }
+  },
+  "bearing_fault_by_mount": {
+    "inc": {
+      "bearing_housing": {
+        "support": 2043,
+        "precision": 0.991504247876062,
+        "recall": 0.9711209006363192,
+        "f1": 0.9812067260138477,
+        "bearing_fault->healthy": 43
+      },
+      "motor_base": {
+        "support": 897,
+        "precision": 0.9629629629629629,
+        "recall": 0.8985507246376812,
+        "f1": 0.9296424452133795,
+        "bearing_fault->healthy": 85
+      }
+    },
+    "cand": {
+      "bearing_housing": {
+        "support": 2043,
+        "precision": 0.991495747873937,
+        "recall": 0.9701419481155164,
+        "f1": 0.9807026224641268,
+        "bearing_fault->healthy": 44
+      },
+      "motor_base": {
+        "support": 897,
+        "precision": 0.96415770609319,
+        "recall": 0.8996655518394648,
+        "f1": 0.930795847750865,
+        "bearing_fault->healthy": 84
+      }
+    }
+  },
+  "phase3_policy": {
+    "delta_oof_macro_f1": -0.0010070092915370754,
+    "delta_oof_accuracy": -0.0010625000000000773,
+    "fold_deltas": [
+      -0.00031341969747200604,
+      -0.0014491249029642272,
+      -0.0013424739749752224,
+      -0.0008436700621827775,
+      -0.0010853961265736567
+    ],
+    "folds_improved": 0,
+    "class_f1_deltas": {
+      "healthy": -0.0014117783157427954,
+      "imbalance": -0.0014023300558742013,
+      "misalignment": -0.0007238687064794469,
+      "bearing_fault": -1.186562076616049e-05,
+      "looseness": -0.0014852037588225508
+    },
+    "cost_seconds": {
+      "incumbent": 57.313,
+      "candidate": 553.74,
+      "ratio": 9.661682340830177
+    },
+    "criteria": {
+      "delta_ge_min": false,
+      "ci_lower_gt_0": false,
+      "folds_improved_ge_4": false,
+      "no_class_drop_gt_0.01": true,
+      "cost_ok": false
+    },
+    "policy_decision": "reject",
+    "policy": {
+      "min_delta": 0.003,
+      "min_folds_improved": 4,
+      "max_class_drop": 0.01,
+      "max_cost_ratio": 5.0,
+      "large_delta_cost_exempt": 0.01,
+      "bootstrap": 2000,
+      "seed": 0
+    }
+  }
+}

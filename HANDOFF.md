@@ -2,7 +2,39 @@
 
 Update this file on every push. Keep earlier handoffs in the history section below; don't erase them.
 
-## Current state: improvement cycle 1, round 3 of 3 (review and release) COMPLETE: NO PROMOTION
+## Current state: dense-spectrum experiment ds-001 COMPLETE: KEEP INCUMBENT
+
+```
+Historical public macro-F1: 0.9733 — user reported (link to the submission file not yet recorded)
+Candidate public macro-F1: NOT UPLOADED
+Incumbent artifacts unchanged: VERIFIED (protect_incumbent.py --check: 36/36 files, 3/3 backups, cache key unchanged)
+Candidate local result: ds-001 development OOF macro-F1 0.9621 (−0.0010), Accuracy 0.9592 (−0.0011); lower in 5/5 folds
+Decision: KEEP INCUMBENT
+Code review: NOT REQUESTED (no candidate to promote)
+Candidate submission: NOT CREATED
+Original submission: submissions/factory_doctor_final-p3-002.csv (SHA-256 3902c1c72853b922f71a4aae00aaa50049b6b2e17539de7ff014ee71cb386585)
+Git publishing: Awaiting user-run commands
+```
+
+- **What was tested:** the incumbent's 69 features plus 552 dense values (316 max-pooled shaft-order spectrum cells and 236 envelope-spectrum cells), with the model unchanged. The rule was fixed before the run. Details are in `EXPERIMENT_LOG.md` and `reports/dense_spectrum/ds-001/comparison.md`.
+- **Result:**
+  - Imbalance → healthy errors rose from 165 to 178; bearing_fault → healthy stayed at 128.
+  - Training cost was ×9.7.
+  - No ablation was run and nothing escalated (no neural network): the plan stops on a negative result.
+- **Production is unchanged:** `configs/final_pipeline.json`, `models/phase05/final_model.joblib` and `submissions/factory_doctor_final-p3-002.csv`. The new code is additive: `src/factory_doctor/dense_spectrum.py` and `scripts/{protect_incumbent,verify_dense_spectrum,run_dense_spectrum}.py`.
+- **Rollback / reproduce the original pipeline** (nothing needs rolling back; for reference):
+  - Rebuild the model: `.\.venv\Scripts\python.exe scripts\train_final.py full`
+  - Regenerate the submission: `.\.venv\Scripts\python.exe scripts\predict.py`
+  - Verify: `.\.venv\Scripts\python.exe scripts\verify_phase5.py`
+  - Local backups: `models/backups/incumbent_p3-002/` (model, submission, `source_e21df79.zip`)
+  - Confirm integrity: `.\.venv\Scripts\python.exe scripts\protect_incumbent.py --check`
+- **Selection bias:** 20 configurations have now been scored on the same development folds.
+- **Pending manual actions (owner):**
+  1. Make the GitHub repository private: it was public on 2026-12-03; rule line 134.
+  2. Commit and push this experiment.
+  3. Fill in upload #1 in `UPLOAD_RECORD.md`.
+
+## Improvement cycle 1, round 3 state (superseded by ds-001)
 
 ```
 Review verdict: NO PROMOTION
@@ -143,3 +175,4 @@ If the team wants to use more of its upload allowance, any new model must go bac
 - 2026-12-03 · Gauravsharma2711 · improvement cycle 1 round 1: diagnosis and plan (no training); public 0.9733 user reported (mapping UNVERIFIED); next: C0 → E1 → E2 → E3.
 - 2026-12-03 · Gauravsharma2711 · improvement cycle 1 round 2: batch 1 (C0, E1, E1-ab, E2a, E2b, E3) measured; no promotion; incumbent unchanged; 41/41 checks; review PENDING.
 - 2026-12-03 · Gauravsharma2711 · improvement cycle 1 round 3: independent review; NO PROMOTION; incumbent p3-002 and submission 3902c1c7… kept; no refit; 3 P3 fixes; P0 public-repository owner action.
+- 2026-12-03 · Gauravsharma2711 · ds-001 dense order/envelope spectra (+552 features): OOF 0.9621 / 0.9592 vs 0.9631 / 0.9603, lower in 5/5 folds; KEEP INCUMBENT; protected artifacts verified unchanged; no submission.

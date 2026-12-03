@@ -38,6 +38,8 @@ Single-label classification of machine vibration (1 s, 2048 samples @ 2048 Hz, i
 | `src/factory_doctor/label_quality.py` / `models.py::HealthyReferenceHGB` | Improvement cycle 1: capped suspected-label flagging; in-fold healthy-reference residual wrapper |
 | `scripts/run_multirocket.py` | Cycle 1 E2a MultiRocket OOF run (isolated `.venv-e2`, `requirements-e2.txt`) |
 | `scripts/run_blend.py` / `run_noise_weighting.py` / `verify_improvement.py` | Cycle 1 fixed equal blend; nested noisy-label down-weighting; round-2 verification |
+| `scripts/protect_incumbent.py [--check]` | Records / re-checks SHA-256 of the production pipeline → `reports/dense_spectrum/incumbent_protection.json`; local backups in `models/backups/` (git-ignored) |
+| `src/factory_doctor/dense_spectrum.py` / `scripts/run_dense_spectrum.py` / `verify_dense_spectrum.py` | Experiment ds-001: dense shaft-order and envelope spectra (not in production; result: keep incumbent) → `reports/dense_spectrum/` |
 | `scripts/verify_phase5.py` | Phase 5 checks (submission contract, fresh-process reproduction, refit determinism, integrity) |
 | `reports/` | Input manifest (SHA-256), setup verification JSON + summary |
 | `submissions/` | Validated submission CSVs; current release `factory_doctor_final-p3-002.csv` (see `phases/05_final_submission/UPLOAD_RECORD.md`) |

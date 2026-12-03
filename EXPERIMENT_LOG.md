@@ -403,3 +403,63 @@ artifacts:            # paths (large binaries stay local/ignored)
   - Public 0.9733: user-reported; its link to the submission file is still not recorded in `UPLOAD_RECORD.md`.
   - Development 0.9631 / 0.9603: selection-biased, 19 configurations scored on the same folds.
   - Historical confirmation 0.9670 / 0.9645: already used, not re-scored.
+
+---
+
+## Dense-spectrum experiment ds-001 (negative result)
+
+- **Author:** Gauravsharma2711
+- **Run date:** 2026-12-03
+- **Starting commit:** `e21df79` (= origin/main, clean)
+- **Hashes:** data-manifest `e6e64f9c…` and split `58b330a4…a548`, both unchanged
+- **Seeds:** split 42, model 0, bootstrap 0
+- **Comparator:** `reports/improvement_r1/i1-c0`, which is p3-002 with explicit early stopping (OOF byte-identical to p3-002). Development OOF recomputed: 0.9631 / 0.9603.
+- **Incumbent protection:**
+  - `scripts/protect_incumbent.py` wrote `reports/dense_spectrum/incumbent_protection.json` before any change: SHA-256 of 36 files (submission, model, frozen and experiment configs, both locks, manifests, Phase 5 reports, incumbent OOF, `src/factory_doctor/*.py`, train/predict scripts) and the incumbent feature-cache key.
+  - Git-ignored backups in `models/backups/incumbent_p3-002/`: model, submission, and a `git archive` of `e21df79`.
+  - `--check` after the run: 36/36 unchanged, 3/3 backups intact, cache key unchanged.
+- **Records check (brief vs repository):** "correcting off-bin 1X amplitude bias did not help" is a round-1 *diagnostic*. Error rate showed no trend with 1X bin offset; no amplitude-correction model was trained. MultiRocket's complementary errors are recorded (i1-e2a, error overlap 0.20).
+- **Hypothesis:** dense shaft-order amplitude spectra and bearing-envelope spectra keep information that selected peaks and summary statistics discard.
+- **Change:** the incumbent's 69 features plus 552 dense values, with the model unchanged (i1-c0 parameters). Code is in `src/factory_doctor/dense_spectrum.py`, a new module; no production file was edited.
+  - **Order spectrum, 316 cells (0.25–16 orders, step 0.05):** mean removed, periodic Hann window, amplitude-normalized `order_spectrum.amplitude_spectrum`. Each grid cell is the max over the FFT bins enclosing its Hz interval, so narrow lines keep their height. There is no interpolation and no claimed extra resolution: 1 Hz = 0.017–0.086 order.
+  - **Envelope spectrum, 236 cells (0.25–12 orders):** the verified bearing_envelope procedure (sosfiltfilt band-pass 400–1000 Hz, |hilbert|, the same spectrum), max-pooled the same way.
+  - **Compression:** log1p(A / 1e-3 g). Nothing is learned across machines.
+  - **Out-of-range cells:** raise an error instead of padding. The grids are inside 1–1023 Hz for every train and test rpm (696–3613).
+  - **Cache:** `cache/features/dense_*`, keyed by manifest hash, split, config, code version and the SHA-256 of the three source modules.
+- **Feature verification:** `scripts/verify_dense_spectrum.py`, 24/24 PASS (`reports/dense_spectrum/feature_verification.json`):
+  - known tones at 3 RPMs read 0.5 g in the right cell
+  - 1X/3X and half-bin 5.5X amplitudes correct
+  - envelope BPFO detected
+  - band-pass gains correct
+  - bounds raise
+  - finite, deterministic, batch-size invariant, row-aligned
+  - permuted ids and removed labels give identical features
+  - envelope equals the bearing_envelope family (`be_shaft_1x` reproduced)
+  - cache key sensitive to config, split and source
+  - One check was corrected during development: "cells 0.10 order away are near zero" is wrong at 900 rpm, where 0.10 order is 1.5 bins and the Hann main lobe covers ±1 bin. It is now expressed in bins.
+- **Decision rule (fixed in `configs/experiments/ds-001.json` before the run):** macro-F1 and Accuracy both no lower; a credible improvement in at least one (paired bootstrap CI lower bound > 0 and ≥ 4/5 folds); no class F1 drop > 0.01.
+- **Screening (fold 0 only, SCREENING ONLY, cost):**
+  - dense extraction 5.6 s for 20,000 rows
+  - fit 113 s (incumbent about 11 s)
+  - peak working set 622 MB
+  - fold-0 macro-F1 0.9594 vs 0.9597 (not used for the decision)
+- **Result (5-fold OOF, 16,000 development rows, original labels):**
+
+  | Metric | Incumbent i1-c0 | ds-001 | Difference |
+  |---|---|---|---|
+  | Development macro-F1 | 0.9631 | 0.9621 | −0.0010 (95% CI −0.0023 to +0.0003) |
+  | Development Accuracy | 0.9603 | 0.9592 | −0.0011 (95% CI −0.0025 to +0.0004) |
+  | imbalance → healthy errors | 165 | 178 | +13 |
+  | healthy → imbalance errors | 88 | 83 | −5 |
+  | bearing_fault → healthy errors | 128 | 128 | 0 |
+  | healthy → bearing_fault errors | 32 | 32 | 0 |
+
+  - **Folds:** lower on both metrics in all 5 folds (−0.0003 to −0.0016).
+  - **Paired rows:** 56 fixed, 73 broken (McNemar p = 0.16).
+  - **Class F1:** every class −0.0000 to −0.0015.
+  - **bearing_fault by mount:** motor_base recall 0.8986 → 0.8997; bearing_housing 0.9711 → 0.9701.
+  - **Cost:** 5-fold fit 553.6 s vs 57.2 s (×9.7); 621 features.
+  - Metrics recomputed independently from the saved OOF.
+- **Decision:** **KEEP INCUMBENT.** No ablation and no reproduction run: the plan stops on a negative result. No refit, no candidate submission, no upload. 20 configurations have now been scored on the same development folds.
+- **Interpretation (hypothesis, not tested):** the 69 engineered features already contain the order and envelope peaks the trees use. 552 extra correlated columns mostly add split candidates, and the remaining healthy-vs-mild-fault errors are not resolved by more spectral detail at 1 Hz resolution.
+- **Report:** `reports/dense_spectrum/ds-001/comparison.md`
