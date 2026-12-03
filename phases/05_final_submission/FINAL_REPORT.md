@@ -151,3 +151,17 @@ $env:FACTORY_DOCTOR_DATA_DIR = "<folder with the organizer files>"
 - **Weak spots:** imbalance and bearing_fault rows predicted as healthy remain the largest error sources.
 - **Reproducibility:** verified on one Windows machine with pinned versions. Other BLAS or OS builds were not tested.
 - **Model storage:** the model binary is not in Git. It is regenerated deterministically.
+
+## 9. Post-release review: improvement cycle 1, round 3 (2026-12-03)
+
+- **Verdict:** NO PROMOTION. The pipeline, model and submission in sections 1–5 remain the release artifacts. Nothing was refitted, no new submission was generated, and the confirmation holdout was **not** re-scored.
+- **Candidates reviewed** (5-fold development OOF, 16,000 rows; selection-biased, 19 configurations scored on the same folds):
+  - i1-c0 (p3-002 with explicit early stopping): 0.9631 / 0.9603, byte-identical to p3-002.
+  - Best alternative i1-e3 (nested noisy-label zero-weighting): 0.9636 / 0.9609. Δ +0.0005, CI −0.0009 to +0.0019, 3/5 folds, 5.03× training cost. Not promoted.
+  - The other runs (E1, E1-ab, E2a, E2b) were rejected or not promoted. See `phases/03_iterative_optimization/IMPLEMENTATION_REPORT_R2.md`.
+- **Independent re-verification of this release:**
+  - The saved model reproduced `submissions/factory_doctor_final-p3-002.csv` exactly in a fresh process without the feature cache: 10,000/10,000 labels; probabilities within 5e-9 of `reports/phase05/test_probabilities.csv`.
+  - The file has 10,000 rows, columns `id,label`, test ids in `test_machines.csv` order, no duplicates or blanks, and the five allowed labels only. SHA-256 unchanged (`3902c1c7…b386585`).
+  - Raw-input and split hashes match their manifests. Feature code is unchanged since p3-002, and known-signal checks of the harmonic, filter and envelope features pass.
+- **Public leaderboard:** 0.9733 is user-reported. Which file produced it is not yet recorded in `UPLOAD_RECORD.md`. No new public score exists.
+- **Compliance (owner action):** the GitHub repository was publicly reachable on 2026-12-03. PROBLEM_STATEMENT.md line 134 forbids sharing code, predictions or labels between teams. Make it private.

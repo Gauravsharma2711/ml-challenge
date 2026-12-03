@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-03T12:10:41+05:30",
+  "run_at": "2026-12-03T12:32:26+05:30",
   "result": "PASS",
   "checks_total": 41,
   "failures": 0,
@@ -245,10 +245,10 @@
       "observed": null
     },
     {
-      "check": "dependencies: main requirements.txt unchanged (aeon isolated in .venv-e2)",
+      "check": "dependencies: main requirements.txt identical to the pre-round lock at 8c396c0 (aeon isolated in .venv-e2)",
       "status": "PASS",
-      "expected": null,
-      "observed": null
+      "expected": "git diff exit 0",
+      "observed": "git diff exit 0"
     },
     {
       "check": "integrity: raw input SHA-256 unchanged",

@@ -110,7 +110,7 @@ The final pipeline config (`configs/final_pipeline.json`) was **not edited**: it
 .\.venv\Scripts\python.exe scripts\run_experiment.py --config configs\experiments\i1-e1.json --incumbent reports\improvement_r1\i1-c0 --out-dir reports\improvement_r1\i1-e1
 .\.venv\Scripts\python.exe scripts\run_experiment.py --config configs\experiments\i1-e1ab.json --incumbent reports\improvement_r1\i1-c0 --out-dir reports\improvement_r1\i1-e1ab
 # E2a needs the isolated environment:
-<Python 3.13.5 executable> -m venv .venv-e2; .\.venv-e2\Scripts\python.exe -m pip install -r requirements-e2.txt
+py -3.13 -m venv .venv-e2; .\.venv-e2\Scripts\python.exe -m pip install -r requirements-e2.txt
 .\.venv-e2\Scripts\python.exe scripts\run_multirocket.py --config configs\experiments\i1-e2a.json --incumbent reports\improvement_r1\i1-c0 --out-dir reports\improvement_r1\i1-e2a
 .\.venv\Scripts\python.exe scripts\run_blend.py --name i1-e2b --a reports\improvement_r1\i1-c0 --b reports\improvement_r1\i1-e2a --out-dir reports\improvement_r1\i1-e2b --a-feature-seconds 11.251
 .\.venv\Scripts\python.exe scripts\run_noise_weighting.py --config configs\experiments\i1-e3.json --incumbent reports\improvement_r1\i1-c0 --out-dir reports\improvement_r1\i1-e3

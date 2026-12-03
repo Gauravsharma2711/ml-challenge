@@ -4,7 +4,11 @@ Single-label classification of machine vibration (1 s, 2048 samples @ 2048 Hz, i
 `healthy`, `imbalance`, `misalignment`, `bearing_fault`, `looseness`.
 
 - **Primary metric:** macro-F1 over all five labels. **Secondary:** Accuracy.
-- **Current model metrics:** NOT RUN (setup only; see `EXPERIMENT_LOG.md`).
+- **Current model:** p3-002 (69 features, HistGradientBoosting), unchanged after improvement cycle 1 (round 3 review: no promotion).
+  - Development 5-fold OOF (16,000 rows, selection-biased): macro-F1 0.9631, Accuracy 0.9603.
+  - Confirmation holdout (4,000 rows, used once): macro-F1 0.9670, Accuracy 0.9645.
+  - Public leaderboard: 0.9733 user-reported; its link to the submission file is not yet recorded in `UPLOAD_RECORD.md`.
+  - Details: `EXPERIMENT_LOG.md`, `phases/05_final_submission/FINAL_REPORT.md`.
 
 ## Layout
 
@@ -36,7 +40,7 @@ Single-label classification of machine vibration (1 s, 2048 samples @ 2048 Hz, i
 | `scripts/run_blend.py` / `run_noise_weighting.py` / `verify_improvement.py` | Cycle 1 fixed equal blend; nested noisy-label down-weighting; round-2 verification |
 | `scripts/verify_phase5.py` | Phase 5 checks (submission contract, fresh-process reproduction, refit determinism, integrity) |
 | `reports/` | Input manifest (SHA-256), setup verification JSON + summary |
-| `submissions/` | Future submission CSVs |
+| `submissions/` | Validated submission CSVs; current release `factory_doctor_final-p3-002.csv` (see `phases/05_final_submission/UPLOAD_RECORD.md`) |
 | `phases/01…05/` | Phase objectives, deliverables, exit criteria |
 | `EXPERIMENT_LOG.md` / `HANDOFF.md` | Relay logs: append, never erase |
 

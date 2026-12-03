@@ -2,7 +2,40 @@
 
 Update this file on every push. Keep earlier handoffs in the history section below; don't erase them.
 
-## Current state: improvement cycle 1, round 2 of 3 (implementation and measurement) COMPLETE
+## Current state: improvement cycle 1, round 3 of 3 (review and release) COMPLETE: NO PROMOTION
+
+```
+Review verdict: NO PROMOTION
+Material findings: P0 public GitHub repository (owner action; rule line 134); 3 × P3 fixed (verifier lock check, report placeholder, stale README)
+Incumbent development macro-F1: 0.9631 (Accuracy 0.9603), independently recomputed
+Candidate development macro-F1: 0.9631 (i1-c0, byte-identical to incumbent); best alternative i1-e3 0.9636 not promoted
+Final refit: NOT RUN (no promoted candidate; saved Phase 5 model kept)
+Submission: no new file; release file stays submissions/factory_doctor_final-p3-002.csv
+SHA-256: 3902c1c72853b922f71a4aae00aaa50049b6b2e17539de7ff014ee71cb386585
+Historical public macro-F1: 0.9733 — user reported (file mapping not yet recorded)
+New public macro-F1: NOT UPLOADED (no new submission)
+Git publishing: Awaiting manual commands
+```
+
+- **Why no promotion:** i1-c0 only restates p3-002 with explicit early stopping, and its predictions are byte-identical. i1-e3 (+0.0005; CI −0.0009 to +0.0019; 3/5 folds; 5.03× cost) fails the fixed policy. 19 configurations have been scored on the same folds, so gains this small are noise.
+- **What was verified independently** (details in `EXPERIMENT_LOG.md`, round 3):
+  - all OOF metrics and CIs
+  - row, id, fold and original-label alignment
+  - raw-data and split hashes
+  - known-signal feature tests
+  - leakage boundaries
+  - exact fresh-process, no-cache reproduction of the released submission from the saved model
+- **The deployed pipeline is unchanged:**
+  - `configs/final_pipeline.json` (still `'auto'` early stopping; it resolves to the i1-c0 settings at 20,000 rows)
+  - `models/phase05/final_model.joblib`
+  - `submissions/factory_doctor_final-p3-002.csv`
+- **Next action:** none required for Round 1. Any further modelling needs a new architecture decision and a new development evaluation. The confirmation holdout cannot be reused as an untouched check.
+- **Pending manual actions (owner):**
+  1. **Make the GitHub repository private now.** It was still public on 2026-12-03 and contains code, test predictions and training labels; rule line 134 forbids sharing these between teams.
+  2. Commit and push the round-3 record and fixes.
+  3. Fill in upload #1 in `phases/05_final_submission/UPLOAD_RECORD.md` with what was actually observed (time, uploader, accepted, public score).
+
+## Improvement cycle 1, round 2 state (superseded by round 3)
 
 ```
 Current public leaderboard macro-F1: 0.9733 — historical user report (file mapping UNVERIFIED)
@@ -109,3 +142,4 @@ If the team wants to use more of its upload allowance, any new model must go bac
 - 2026-12-02 · Gauravsharma2711 · p5: Phase 5 implementation complete; confirmation 0.9670 / 0.9645 (one-time); final fit on 20,000 rows; submission validated (sha256 3902c1c7…); 26/26 checks; Git push and upload PENDING.
 - 2026-12-03 · Gauravsharma2711 · improvement cycle 1 round 1: diagnosis and plan (no training); public 0.9733 user reported (mapping UNVERIFIED); next: C0 → E1 → E2 → E3.
 - 2026-12-03 · Gauravsharma2711 · improvement cycle 1 round 2: batch 1 (C0, E1, E1-ab, E2a, E2b, E3) measured; no promotion; incumbent unchanged; 41/41 checks; review PENDING.
+- 2026-12-03 · Gauravsharma2711 · improvement cycle 1 round 3: independent review; NO PROMOTION; incumbent p3-002 and submission 3902c1c7… kept; no refit; 3 P3 fixes; P0 public-repository owner action.

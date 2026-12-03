@@ -29,4 +29,6 @@ The result must equal the SHA-256 above (PowerShell prints it in upper case).
 |---|---|---|---|---|---|---|---|
 | 1 | factory_doctor_final-p3-002.csv | 3902c1c7…b386585 | PENDING | PENDING | PENDING | PENDING | |
 
+**Improvement cycle 1 (2026-12-03):** the round 3 review found no promotable candidate, so **no new submission was created**. The validated file above remains the release file. A user-reported public score of 0.9733 exists; upload #1 stays PENDING until the owner records what was actually observed.
+
 **Private leaderboard score:** UNKNOWN (published by the organizer after the competition).

@@ -33,6 +33,7 @@ from factory_doctor.paths import resolve_data_dir  # noqa: E402
 
 R1 = REPO_ROOT / "reports" / "improvement_r1"
 RUNS = ["i1-c0", "i1-e1", "i1-e1ab", "i1-e2a", "i1-e2b", "i1-e3"]
+PRE_ROUND_LOCK_COMMIT = "8c396c0"   # last commit before improvement cycle 1 round 2 (main lock reference)
 checks: list[dict] = []
 
 
@@ -122,8 +123,13 @@ def e3_independence(feats, labels, dev):
 
 
 def integrity():
-    diff = subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "requirements.txt"], cwd=REPO_ROOT).returncode
-    check("dependencies: main requirements.txt unchanged (aeon isolated in .venv-e2)", diff == 0)
+    # Compare with the lock as it was before improvement cycle 1 round 2 (not HEAD, which would pass even if a
+    # changed lock had been committed). git diff normalizes line endings (autocrlf), so a raw byte hash is not used.
+    # Exit codes: 0 identical, 1 differs, 128 base commit unavailable (e.g. shallow clone) -> FAIL either way.
+    diff = subprocess.run(["git", "diff", "--quiet", PRE_ROUND_LOCK_COMMIT, "--", "requirements.txt"],
+                          cwd=REPO_ROOT, capture_output=True).returncode
+    check(f"dependencies: main requirements.txt identical to the pre-round lock at {PRE_ROUND_LOCK_COMMIT} "
+          "(aeon isolated in .venv-e2)", diff == 0, "git diff exit 0", f"git diff exit {diff}")
     im = json.loads(ev.INPUT_MANIFEST.read_text(encoding="utf-8"))
     sm = json.loads(ev.SPLIT_MANIFEST.read_text(encoding="utf-8"))
     d, _ = resolve_data_dir(None)

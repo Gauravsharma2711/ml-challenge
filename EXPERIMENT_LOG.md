@@ -367,3 +367,39 @@ artifacts:            # paths (large binaries stay local/ignored)
 - **Not run:** reserve configurations (E4 hum fit; final combination); final full-data training; submission; upload. The confirmation holdout was not used.
 - **Report:** `phases/03_iterative_optimization/IMPLEMENTATION_REPORT_R2.md`
 - **Decision:** the incumbent is unchanged (p3-002 ≡ i1-c0). 19 configurations have now been scored on these development folds.
+
+---
+
+## Improvement cycle 1, round 3: review and release decision
+
+- **Author:** Gauravsharma2711
+- **Review date:** 2026-12-03
+- **Reviewed commit:** `925d436` (round 2), base `8c396c0`
+- **Verdict:** **NO PROMOTION.** The incumbent p3-002 stays the release pipeline. No refit, no new submission, no upload.
+- **Candidate:** `configs/experiments/i1-c0.json` is byte-identical to p3-002 (OOF macro-F1 0.9631, Accuracy 0.9603), so promoting it would change nothing.
+- **Best alternative:** i1-e3 at 0.9636 / 0.9609. Δ +0.0005 (bootstrap 95% CI −0.0009 to +0.0019), 3/5 folds, training cost 5.03×. It fails the fixed policy (Δ ≥ +0.003, CI lower bound > 0, ≥ 4/5 folds, cost ≤ 5×).
+- **Independent checks (scratch scripts outside the repository; nothing in the repository changed):**
+  - Macro-F1 and Accuracy for p3-002 and all 6 round-2 runs recomputed with separate code: every saved value matches exactly.
+  - A separate bootstrap (seed 12345, 3,000 resamples) reproduces the reported CIs.
+  - Every run: 16,000 unique development rows, no holdout rows; id and fold match the split; labels equal the raw supplied labels; probabilities valid; prediction equals argmax.
+  - Raw inputs (8 files) and split assignments match their manifests. Feature, data and evaluation code are unchanged since the p3-002 commit.
+  - Known-signal tests of the incumbent features passed:
+    - integer-bin 1X/2X/3X amplitudes 0.8/0.3/0.1 recovered exactly
+    - half-bin Hann scalloping 0.679
+    - no 50 Hz hum leakage into 1X
+    - band-pass |H|² 0.5 at 400 and 1000 Hz, 1.0 at 700 Hz
+    - synthetic BPFO amplitude modulation detected at the BPFO order
+  - Leakage review: the E1 reference, E3 flags (inner folds on outer-training rows only) and MultiRocket transform/scaler are all fitted on training rows only. No network access, test data, external labelled data or pretrained weights in round-2 code.
+  - The saved model (`models/phase05/final_model.joblib`, SHA-256 `206d7774…`; early stopping active, 79 iterations) reproduces `submissions/factory_doctor_final-p3-002.csv` exactly in a fresh process without the feature cache (10,000/10,000 labels; probabilities within 5e-9 of `reports/phase05/test_probabilities.csv`).
+- **Findings:**
+  - **P0 (owner action):** the GitHub repository was publicly reachable (GitHub API `visibility: public`, 0 forks, checked 2026-12-03). It contains code, test predictions and the 22 OOF files that carry training labels. PROBLEM_STATEMENT.md line 134 forbids sharing code, predictions or labels between teams.
+  - **P3, fixed:** `scripts/verify_improvement.py` compared `requirements.txt` with HEAD; it now compares with the pre-round lock at `8c396c0`.
+  - **P3, fixed:** the E2a reproduction placeholder in `IMPLEMENTATION_REPORT_R2.md` is now `py -3.13`.
+  - **P3, fixed:** stale `README.md` lines (current metrics; submissions row).
+- **Verification after fixes:** `scripts/verify_improvement.py` rerun, **41/41 PASS** (`reports/improvement_r1/verification.json`).
+  - The lock check now runs `git diff --quiet 8c396c0 -- requirements.txt`. This normalizes CRLF; a raw byte hash would differ under autocrlf.
+  - The failure paths were exercised: a changed file gives exit 1 and a missing base commit gives exit 128; both count as FAIL.
+- **Scores (kept separate):**
+  - Public 0.9733: user-reported; its link to the submission file is still not recorded in `UPLOAD_RECORD.md`.
+  - Development 0.9631 / 0.9603: selection-biased, 19 configurations scored on the same folds.
+  - Historical confirmation 0.9670 / 0.9645: already used, not re-scored.
